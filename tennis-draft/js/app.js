@@ -43,6 +43,11 @@ const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const headerEl = document.getElementById("header");
 const viewEl = document.getElementById("view");
+const hoverEl = document.getElementById("hovercard");
+const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+let hoverAnchor = null;
+let hoverHideTimer = 0;
+let viewScroll = 0;
 const bannerEl = document.getElementById("banner");
 const scrimEl = document.getElementById("scrim");
 const sheetEl = document.getElementById("sheet");
@@ -252,6 +257,7 @@ function currentOffer() {
 }
 
 function render() {
+  closeTip();
   renderHeader();
   if (state.view === "sim") renderSim();
   else if (state.view === "result") renderResult();
@@ -299,7 +305,7 @@ function renderDraft() {
         <span class="slot-sub">Open</span>
       </button>`;
     }
-    return `<button class="slot filled ${active}" data-slot="${i}">
+    return `<button class="slot filled ${active}" data-slot="${i}" data-player-id="${esc(slot.playerId)}" data-surface="${esc(slot.surface)}" data-attr="${esc(slot.attr)}">
       <span class="dot ${slot.surface.toLowerCase()}" aria-hidden="true"></span>
       <span class="slot-k">${esc(meta.name)}</span>
       <span class="slot-v ${slot.rating >= 94 ? "hot" : ""}">${slot.rating}</span>
@@ -343,6 +349,7 @@ function renderDraft() {
   if (sim) sim.onclick = startSim;
   const era = document.getElementById("era-btn");
   if (era) era.onclick = rerollEra;
+  bindTips(viewEl);
   if (anim === "spin" && !reduceMotion) spinEra(rowsCount(offer));
   const flip = draft.flip;
   draft.flip = null;
@@ -383,12 +390,98 @@ function cardHTML(card, index, deal) {
   const rating = player.surface[card.surface][key];
   const delay = deal && !reduceMotion ? `style="animation-delay:${index * 42}ms"` : "";
   const line = achievementLine(player.name);
-  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" ${delay} aria-label="${esc(`${player.name}, ${card.surface}, ${rating}. ${line}`)}">
+  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" data-player-id="${esc(card.playerId)}" data-surface="${esc(card.surface)}" data-attr="${esc(key)}" ${delay} aria-label="${esc(`${player.name}, ${card.surface}, ${rating}. ${line}`)}">
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
     <span class="pcard-meta">${flagHTML(player.country)} <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
     <strong class="pcard-rate ${rating >= 94 ? "hot" : ""}">${rating}</strong>
   </button>`;
+}
+
+function bindTips(root) {
+  root.querySelectorAll("[data-player-id]").forEach((el) => {
+    el.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      if (!fineHover.matches) return;
+      openTip(el);
+    });
+    el.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      if (hoverAnchor === el) closeTip();
+    });
+    el.addEventListener("focus", () => {
+      if (el.matches(":focus-visible")) openTip(el);
+    });
+    el.addEventListener("blur", () => {
+      if (hoverAnchor === el) closeTip();
+    });
+  });
+}
+
+function openTip(el) {
+  const player = playerOf(el.dataset.playerId);
+  const surface = el.dataset.surface;
+  if (!player || !surface || !player.surface?.[surface]) return;
+  clearTimeout(hoverHideTimer);
+  if (hoverAnchor && hoverAnchor !== el) hoverAnchor.removeAttribute("aria-describedby");
+  hoverAnchor = el;
+  el.setAttribute("aria-describedby", "hovercard");
+  hoverEl.innerHTML = tipHTML(player, surface, el.dataset.attr || "");
+  hoverEl.style.left = "8px";
+  hoverEl.style.top = "8px";
+  hoverEl.hidden = false;
+  placeTip(el);
+  if (reduceMotion) hoverEl.classList.add("on");
+  else requestAnimationFrame(() => { if (hoverAnchor === el) hoverEl.classList.add("on"); });
+}
+
+function closeTip() {
+  if (hoverAnchor) hoverAnchor.removeAttribute("aria-describedby");
+  hoverAnchor = null;
+  if (!hoverEl) return;
+  hoverEl.classList.remove("on");
+  const hide = () => { if (!hoverAnchor) hoverEl.hidden = true; };
+  if (reduceMotion) hide();
+  else {
+    clearTimeout(hoverHideTimer);
+    hoverHideTimer = setTimeout(hide, 180);
+  }
+}
+
+function placeTip(el) {
+  const margin = 8;
+  const box = el.getBoundingClientRect();
+  const width = hoverEl.offsetWidth;
+  const height = hoverEl.offsetHeight;
+  let left = box.right + margin;
+  let top = box.top;
+  if (left + width > window.innerWidth - margin) left = box.left - width - margin;
+  if (left < margin) left = Math.max(margin, window.innerWidth - width - margin);
+  if (top + height > window.innerHeight - margin) top = window.innerHeight - height - margin;
+  if (top < margin) top = margin;
+  hoverEl.style.left = `${Math.round(left)}px`;
+  hoverEl.style.top = `${Math.round(top)}px`;
+}
+
+function tipHTML(player, surface, attr) {
+  const line = achievementLine(player.name);
+  const mods = ATTRS.map((key, i) => {
+    const delta = player.surface[surface][key] - player.base[key];
+    if (!delta) return "";
+    const sign = delta > 0 ? `+${delta}` : String(delta);
+    return `${ATTR_META[i].name} ${sign}`;
+  }).filter(Boolean).join(" · ");
+  const rows = ATTRS.map((key, i) => {
+    const value = player.surface[surface][key];
+    const delta = value - player.base[key];
+    const sign = delta === 0 ? "0" : delta > 0 ? `+${delta}` : String(delta);
+    return `<div class="tip-row ${key === attr ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><b>${value}</b><small>${sign}</small></div>`;
+  }).join("");
+  return `<p class="tip-name">${esc(player.name)}</p>
+    <p class="tip-meta">${esc(player.era)} · ${esc(surface)}</p>
+    ${line ? `<p class="tip-achieve">${achievementHTML(player.name)}</p>` : ""}
+    <p class="tip-mods">${mods ? esc(mods) : "Even across every attribute"}</p>
+    <div class="tip-rows">${rows}</div>`;
 }
 
 function renderSheet() {
@@ -648,29 +741,34 @@ function renderResult() {
   }
   const scored = { score: r.seasonScore ?? 0, label: r.scoreLabel || "Rough year", parts: r.scoreParts };
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
+  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}"><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
-    <p class="kicker">Season complete</p>
-    <div class="score-hero">
-      <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
-      <p class="score-label">${esc(scored.label || "")}</p>
+    <div class="result-lead">
+      <p class="kicker">Season complete</p>
+      <div class="score-hero">
+        <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
+        <p class="score-label">${esc(scored.label || "")}</p>
+      </div>
+      <h1 class="headline">${esc(r.headline)}</h1>
+      <div class="stats">
+        <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
+        <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
+        <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+      </div>
+      <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
+      <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
     </div>
-    <h1 class="headline">${esc(r.headline)}</h1>
-    <div class="stats">
-      <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
-      <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
-      <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+    <div class="result-detail">
+      <h2 class="section-title">Famous seasons</h2>
+      <div class="cmp-list">${rows}</div>
+      <h2 class="section-title">Your build</h2>
+      <div class="build">${build}</div>
+      <details class="summary" id="summary">
+        <summary>Season summary</summary>
+        ${scoreBreakdown(r)}
+        ${r.tournaments.map(stopHTML).join("")}
+      </details>
     </div>
-    <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
-    <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
-    <h2 class="section-title">Famous seasons</h2>
-    <div class="cmp-list">${rows}</div>
-    <h2 class="section-title">Your build</h2>
-    <div class="build">${(r.slots || []).map((s) => `<div><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("")}</div>
-    <details class="summary" id="summary">
-      <summary>Season summary</summary>
-      ${scoreBreakdown(r)}
-      ${r.tournaments.map(stopHTML).join("")}
-    </details>
     <div class="row-actions">
       <button class="btn" id="again-btn">Play again</button>
       <button class="btn" id="submit-btn">${r.submitted ? "Submitted" : "Submit score"}</button>
@@ -685,6 +783,7 @@ function renderResult() {
     state.animatedScoreId = r.id;
     animateScore(document.getElementById("score-num"), scored.score);
   }
+  bindTips(viewEl);
 }
 
 function scoreBreakdown(r) {
@@ -976,6 +1075,28 @@ async function boot() {
     }
   }
   bannerEl.hidden = !!state.save.adsRemoved;
+  viewEl.addEventListener("scroll", () => {
+    viewScroll = viewEl.scrollTop;
+    if (!hoverAnchor) return;
+    const box = hoverAnchor.getBoundingClientRect();
+    const frame = viewEl.getBoundingClientRect();
+    if (box.bottom < frame.top || box.top > frame.bottom) closeTip();
+    else placeTip(hoverAnchor);
+  }, { passive: true });
+  let lastHeight = window.innerHeight;
+  window.addEventListener("resize", () => {
+    const next = window.innerHeight;
+    const turned = Math.abs(next - lastHeight) > 80;
+    lastHeight = next;
+    if (turned) {
+      const y = viewScroll;
+      requestAnimationFrame(() => { viewEl.scrollTop = y; });
+    }
+    if (hoverAnchor) placeTip(hoverAnchor);
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && hoverAnchor) closeTip();
+  });
   render();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -25,7 +25,7 @@ The typeface is [Outfit](https://fonts.google.com/specimen/Outfit), used under t
 
 The night colours are the default. A phone set to light mode gets a day-court version of the same layout. The brand colour is the single token `--accent` (optic yellow `#dff25a`). No one pink can reach 4.5:1 on both the night court `#08110d` and the day paper `#f6f4ef`. The pink that clears WCAG AA for large text and buttons on both is `#e11970` (4.2:1 on each). A softer blush, `#f0b7cf`, is 11.3:1 at night and too light by day; small day-mode text in that hue should use `#9d3d68` (5.8:1 on `#f6f4ef`).
 
-`node tennis-draft/tools/layout-check.mjs` checks that nothing scrolls sideways and that text still clears WCAG AA, at eight widths in light and dark. It needs `playwright-core` and Chrome.
+`node tennis-draft/tools/layout-check.mjs` checks that nothing scrolls sideways and that text still clears WCAG AA, in light and dark, for phone portrait and landscape, iPad portrait and landscape, and desktop up to 1920×1080. It needs `playwright-core` and Chrome. On a mouse or trackpad, hovering a dealt card or a drafted player opens that player's surface ratings.
 
 ## Season score
 

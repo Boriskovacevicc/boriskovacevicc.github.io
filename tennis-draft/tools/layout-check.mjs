@@ -5,14 +5,21 @@
 //   CHROME=/usr/local/bin/google-chrome node tennis-draft/tools/layout-check.mjs
 //
 // Asserts document.scrollWidth <= innerWidth, and that the main scroller
-// does not scroll sideways, at phone and desktop widths in light and dark.
+// does not scroll sideways, in portrait and landscape at phone, tablet and
+// desktop sizes, in light and dark. The shell (header and banner) must stay
+// inside the viewport. On wide screens a hover card must stay on screen.
 
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { makeRng, simulateSeason } from "../js/engine.js";
 
-const WIDTHS = [320, 360, 384, 390, 412, 768, 1024, 1280];
+const VIEWPORTS = [
+  [320, 568], [360, 740], [384, 824], [390, 844], [412, 915],
+  [568, 320], [740, 360], [844, 390], [915, 412],
+  [768, 1024], [820, 1180], [1024, 768], [1180, 820],
+  [1280, 800], [1366, 768], [1920, 1080],
+];
 const SCHEMES = ["dark", "light"];
 const CHROME = process.env.CHROME || "/usr/local/bin/google-chrome";
 const PORT = 8771;
@@ -93,10 +100,11 @@ async function measure(page, label) {
       return [8 / 255, 17 / 255, 13 / 255];
     }
     const samples = [];
-    for (const sel of [".brand-name", ".brand-sub", ".headline", ".score-num", ".score-label", ".stop-name", ".stop-detail", ".stop-round", ".kicker", ".slot-k", ".chip", ".btn.primary", ".fine", ".who"]) {
+    for (const sel of [".brand-name", ".brand-sub", ".headline", ".score-num", ".score-label", ".stop-name", ".stop-detail", ".stop-round", ".kicker", ".slot-k", ".chip", ".btn.primary", ".fine", ".who", ".tip-name", ".tip-meta", ".tip-achieve", ".tip-mods", ".tip-row"]) {
       const el = document.querySelector(sel);
       if (!el) continue;
       const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") continue;
       const fg = parse(style.color);
       if (!fg) continue;
       const size = parseFloat(style.fontSize);
@@ -104,10 +112,27 @@ async function measure(page, label) {
       const large = size >= 24 || (bold && size >= 18.66);
       samples.push({ sel, contrast: 0, need: large ? 3 : 4.5, fg: fg.rgb, bg: bgOf(el) });
     }
-    return { docOverflow, viewOverflow, doc: document.documentElement.scrollWidth, inner: window.innerWidth, viewW: view ? view.scrollWidth : 0, viewC: view ? view.clientWidth : 0, samples };
+    const app = document.querySelector(".app");
+    const header = document.querySelector(".top").getBoundingClientRect();
+    const banner = document.querySelector(".ad-slot");
+    const bannerHidden = !banner || banner.hidden || getComputedStyle(banner).display === "none";
+    const bb = banner ? banner.getBoundingClientRect() : null;
+    const shell = app.getBoundingClientRect().height > window.innerHeight + 2
+      || header.top < -1 || header.bottom > window.innerHeight + 1 || header.right > window.innerWidth + 1
+      || (!bannerHidden && bb && (bb.top < -1 || bb.bottom > window.innerHeight + 1 || bb.right > window.innerWidth + 1));
+    return {
+      docOverflow, viewOverflow, shell,
+      doc: document.documentElement.scrollWidth, inner: window.innerWidth,
+      viewW: view ? view.scrollWidth : 0, viewC: view ? view.clientWidth : 0,
+      appH: Math.round(app.getBoundingClientRect().height), viewportH: window.innerHeight,
+      samples,
+    };
   });
   if (report.docOverflow || report.viewOverflow) {
     failures.push(`${label} overflow doc ${report.doc}/${report.inner} view ${report.viewW}/${report.viewC}`);
+  }
+  if (report.shell) {
+    failures.push(`${label} shell outside viewport app ${report.appH}/${report.viewportH}`);
   }
   for (const sample of report.samples) {
     const ratio = contrast(sample.fg, sample.bg);
@@ -119,12 +144,19 @@ const page = await browser.newPage();
 for (const scheme of SCHEMES) {
   await page.emulateMedia({ colorScheme: scheme });
   await page.addInitScript((value) => { document.documentElement.dataset.theme = value; }, scheme);
-  for (const width of WIDTHS) {
-    await page.setViewportSize({ width, height: width >= 768 ? 900 : 820 });
-    const tag = `${scheme} ${width}`;
+  for (const [width, height] of VIEWPORTS) {
+    await page.setViewportSize({ width, height });
+    const tag = `${scheme} ${width}x${height}`;
     await prepare(page, save);
     await page.waitForSelector(".score-num");
     await measure(page, `${tag} result`);
+    if (width >= 1024 && height > 520) {
+      const cols = await page.evaluate(() => getComputedStyle(document.querySelector(".result")).gridTemplateColumns.split(" ").length);
+      if (cols < 2) failures.push(`${tag} result is not two columns`);
+      await page.hover(".build-card");
+      await page.waitForSelector("#hovercard.on");
+      await assertTip(page, tag);
+    }
     await page.click("#summary");
     await page.waitForSelector(".stop");
     await measure(page, `${tag} history`);
@@ -142,6 +174,15 @@ for (const scheme of SCHEMES) {
     await page.click("[data-slot='0']");
     await page.waitForSelector(".pcard");
     await measure(page, `${tag} deal`);
+    const draftCols = await page.evaluate(() => getComputedStyle(document.querySelector(".draft")).gridTemplateColumns.split(" ").filter(Boolean).length);
+    const wantTwo = (width >= 1024 && height > 520) || (width >= 560 && height <= 520);
+    if (wantTwo && draftCols < 2) failures.push(`${tag} draft is not two columns`);
+    if (width >= 1024) {
+      await page.hover(".pcard");
+      await page.waitForSelector("#hovercard.on");
+      await assertTip(page, `${tag} card`);
+      await measure(page, `${tag} hover`);
+    }
     await page.click(".pcard");
     await page.waitForSelector(".achieve");
     await measure(page, `${tag} sheet`);
@@ -168,4 +209,19 @@ if (failures.length) {
   console.error(`${failures.length} layout checks failed`);
   process.exit(1);
 }
-console.log(`layout check passed (${WIDTHS.length} widths × ${SCHEMES.length} themes)`);
+console.log(`layout check passed (${VIEWPORTS.length} viewports × ${SCHEMES.length} themes)`);
+
+async function assertTip(page, label) {
+  const box = await page.evaluate(() => {
+    const el = document.getElementById("hovercard");
+    const r = el.getBoundingClientRect();
+    return {
+      left: r.left, right: r.right, top: r.top, bottom: r.bottom,
+      w: window.innerWidth, h: window.innerHeight, text: el.innerText,
+    };
+  });
+  if (box.left < -1 || box.top < -1 || box.right > box.w + 1 || box.bottom > box.h + 1) {
+    failures.push(`${label} hover offscreen ${Math.round(box.left)},${Math.round(box.top)} ${Math.round(box.right)}x${Math.round(box.bottom)}`);
+  }
+  if (!box.text.includes("Serve") || !box.text.includes("·")) failures.push(`${label} hover missing stats`);
+}
