@@ -1,0 +1,780 @@
+import {
+  ATTRS,
+  ATTR_META,
+  FAMOUS_SEASONS,
+  SURFACES,
+  makeRng,
+  opponentText,
+  roundLabel,
+  simulateSeason,
+} from "./engine.js";
+import { loadSave, writeSave } from "./storage.js";
+
+const ISO = {
+  USA: "US", ESP: "ES", FRA: "FR", AUS: "AU", SWE: "SE", ARG: "AR", CZE: "CZ", GER: "DE",
+  RUS: "RU", GBR: "GB", ITA: "IT", CRO: "HR", SUI: "CH", RSA: "ZA", SRB: "RS", ECU: "EC",
+  POL: "PL", AUT: "AT", CHI: "CL", CAN: "CA", NED: "NL", BRA: "BR", UKR: "UA", BUL: "BG",
+  BEL: "BE", GRE: "GR", PER: "PE", ROU: "RO", MEX: "MX", IND: "IN", SVK: "SK", CYP: "CY",
+  THA: "TH", JPN: "JP", LAT: "LV", NOR: "NO", DEN: "DK", GEO: "GE", URS: null,
+};
+const COUNTRY = {
+  USA: "United States", ESP: "Spain", FRA: "France", AUS: "Australia", SWE: "Sweden",
+  ARG: "Argentina", CZE: "Czechia", GER: "Germany", RUS: "Russia", GBR: "Great Britain",
+  ITA: "Italy", CRO: "Croatia", SUI: "Switzerland", RSA: "South Africa", SRB: "Serbia",
+  ECU: "Ecuador", POL: "Poland", AUT: "Austria", CHI: "Chile", CAN: "Canada",
+  NED: "Netherlands", BRA: "Brazil", UKR: "Ukraine", BUL: "Bulgaria", BEL: "Belgium",
+  GRE: "Greece", PER: "Peru", ROU: "Romania", MEX: "Mexico", IND: "India", SVK: "Slovakia",
+  CYP: "Cyprus", THA: "Thailand", JPN: "Japan", LAT: "Latvia", NOR: "Norway", DEN: "Denmark",
+  GEO: "Georgia", URS: "Soviet Union",
+};
+const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", "#3a3424", "#16382f"];
+const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const headerEl = document.getElementById("header");
+const viewEl = document.getElementById("view");
+const bannerEl = document.getElementById("banner");
+const scrimEl = document.getElementById("scrim");
+const sheetEl = document.getElementById("sheet");
+const toastEl = document.getElementById("toast");
+
+const save0 = loadSave();
+const state = {
+  players: [],
+  byId: new Map(),
+  eras: ERAS,
+  save: save0,
+  draft: save0.draft || freshDraft(),
+  view: "draft",
+  result: null,
+  sheet: null,
+  panel: null,
+  busy: false,
+  rng: seededRng(),
+  simTimer: null,
+};
+
+function freshDraft() {
+  return {
+    slots: Array(9).fill(null),
+    offers: Array(9).fill(null),
+    active: null,
+    eraRerollUsed: false,
+    surfaceRerollUsed: false,
+  };
+}
+
+function seededRng() {
+  const q = new URLSearchParams(location.search).get("seed");
+  const seed = q ? Number(q) >>> 0 : (Math.random() * 0x100000000) >>> 0;
+  return makeRng(seed);
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+function pid(player) {
+  return `${player.era}::${player.name}`;
+}
+
+function monogram(name) {
+  const clean = name.normalize("NFD").replace(/\p{M}/gu, "");
+  const skip = new Set(["de", "del", "van", "von", "da", "di", "la", "le", "st"]);
+  const parts = clean.replace(/[.'’]/g, "").split(/[\s-]+/).filter((p) => p && !skip.has(p.toLowerCase()));
+  const a = parts[0]?.[0] || "?";
+  const b = parts.length > 1 ? parts[parts.length - 1][0] : (parts[0]?.[1] || "");
+  return (a + b).toUpperCase();
+}
+
+function ink(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 33 + name.charCodeAt(i)) >>> 0;
+  return INKS[h % INKS.length];
+}
+
+function flagHTML(code) {
+  const iso = ISO[code];
+  if (!iso) return `<span class="flag-fallback">${esc(code || "")}</span>`;
+  const emoji = [...iso].map((c) => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
+  return `<span aria-hidden="true">${emoji}</span>`;
+}
+
+function attrMeta(key) {
+  return ATTR_META[ATTRS.indexOf(key)];
+}
+
+function filledCount() {
+  return state.draft.slots.filter(Boolean).length;
+}
+
+function persist() {
+  state.save.draft = state.draft;
+  state.save.adsRemoved = !!state.save.adsRemoved;
+  writeSave(state.save);
+  bannerEl.hidden = !!state.save.adsRemoved;
+}
+
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { toastEl.hidden = true; }, 1600);
+}
+
+function playerOf(id) {
+  return state.byId.get(id);
+}
+
+function rollOffer(index) {
+  const used = new Set(state.draft.slots.filter(Boolean).map((s) => s.playerId));
+  const rng = state.rng;
+  let era = ERAS[rng.int(ERAS.length)];
+  let pool = state.players.filter((p) => p.era === era && !used.has(pid(p)));
+  if (pool.length < 8) {
+    era = ERAS[rng.int(ERAS.length)];
+    pool = state.players.filter((p) => p.era === era && !used.has(pid(p)));
+  }
+  const bag = pool.slice();
+  rng.shuffle(bag);
+  const cards = bag.slice(0, 8).map((p) => ({
+    playerId: pid(p),
+    surface: SURFACES[rng.int(SURFACES.length)],
+  }));
+  state.draft.offers[index] = { era, cards };
+  state.draft.active = index;
+}
+
+function openSlot(index) {
+  const slot = state.draft.slots[index];
+  if (slot) {
+    state.sheet = { kind: "locked", index };
+    renderSheet();
+    return;
+  }
+  const fresh = !state.draft.offers[index];
+  if (fresh) rollOffer(index);
+  else state.draft.active = index;
+  state.draft.anim = fresh && !reduceMotion ? "spin" : null;
+  persist();
+  render();
+}
+
+function confirmCard(cardIndex) {
+  const offer = currentOffer();
+  if (!offer) return;
+  const card = offer.cards[cardIndex];
+  const player = playerOf(card.playerId);
+  const key = ATTRS[state.draft.active];
+  state.draft.slots[state.draft.active] = {
+    playerId: card.playerId,
+    name: player.name,
+    era: player.era,
+    country: player.country,
+    style: player.style,
+    surface: card.surface,
+    rating: player.surface[card.surface][key],
+    attr: key,
+  };
+  state.draft.offers[state.draft.active] = null;
+  scrubPlayer(card.playerId);
+  state.draft.active = null;
+  state.sheet = null;
+  state.draft.anim = null;
+  if (navigator.vibrate && !reduceMotion) navigator.vibrate(10);
+  persist();
+  render();
+}
+
+function rerollEra() {
+  if (state.draft.eraRerollUsed || state.draft.active == null) return;
+  state.draft.eraRerollUsed = true;
+  rollOffer(state.draft.active);
+  state.draft.anim = reduceMotion ? null : "spin";
+  state.sheet = null;
+  persist();
+  render();
+}
+
+function rerollSurface(cardIndex) {
+  if (state.draft.surfaceRerollUsed) return;
+  const offer = currentOffer();
+  if (!offer) return;
+  const card = offer.cards[cardIndex];
+  const others = SURFACES.filter((s) => s !== card.surface);
+  card.surface = others[state.rng.int(2)];
+  state.draft.surfaceRerollUsed = true;
+  state.draft.flip = cardIndex;
+  persist();
+  render();
+}
+
+function scrubPlayer(playerId) {
+  const taken = new Set(state.draft.slots.filter(Boolean).map((s) => s.playerId));
+  taken.add(playerId);
+  for (const offer of state.draft.offers) {
+    if (!offer) continue;
+    offer.cards = offer.cards.filter((c) => !taken.has(c.playerId));
+    const have = new Set(offer.cards.map((c) => c.playerId));
+    const pool = state.players.filter((p) => p.era === offer.era && !taken.has(pid(p)) && !have.has(pid(p)));
+    state.rng.shuffle(pool);
+    while (offer.cards.length < 8 && pool.length) {
+      const player = pool.pop();
+      offer.cards.push({ playerId: pid(player), surface: SURFACES[state.rng.int(3)] });
+    }
+  }
+}
+
+function currentOffer() {
+  const i = state.draft.active;
+  if (i == null) return null;
+  return state.draft.offers[i];
+}
+
+function render() {
+  renderHeader();
+  if (state.view === "sim") renderSim();
+  else if (state.view === "result") renderResult();
+  else renderDraft();
+  renderSheet();
+  bannerEl.hidden = !!state.save.adsRemoved || state.view === "sim";
+}
+
+function renderHeader() {
+  const n = filledCount();
+  const pips = ATTRS.map((_, i) => `<i class="pip ${state.draft.slots[i] ? "on" : ""}"></i>`).join("");
+  headerEl.innerHTML = `
+    <div class="brand">
+      <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <div>
+        <div class="brand-name">Tennis Draft</div>
+        <div class="brand-sub">${state.view === "result" ? "Season" : `${n} of 9`}</div>
+      </div>
+    </div>
+    <div class="pips" aria-hidden="true">${pips}</div>
+    <div class="top-gap"></div>
+    <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
+    <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
+  `;
+  document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
+  document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
+}
+
+function renderDraft() {
+  const draft = state.draft;
+  const offer = currentOffer();
+  const anim = draft.anim;
+  draft.anim = null;
+  const slots = draft.slots.map((slot, i) => {
+    const meta = ATTR_META[i];
+    const active = draft.active === i ? "active" : "";
+    const seen = draft.offers[i] && !slot ? "seen" : "";
+    if (!slot) {
+      return `<button class="slot ${active} ${seen}" data-slot="${i}" aria-pressed="${draft.active === i}">
+        <span class="slot-k">${esc(meta.name)}</span>
+        <span class="slot-v dim">—</span>
+        <span class="slot-sub">Open</span>
+      </button>`;
+    }
+    return `<button class="slot filled ${active}" data-slot="${i}">
+      <span class="dot ${slot.surface.toLowerCase()}" aria-hidden="true"></span>
+      <span class="slot-k">${esc(meta.name)}</span>
+      <span class="slot-v ${slot.rating >= 94 ? "hot" : ""}">${slot.rating}</span>
+      <span class="slot-sub">${esc(slot.name)}</span>
+    </button>`;
+  }).join("");
+
+  let stage = "";
+  if (filledCount() === 9) {
+    stage = `<div class="stage"><p class="ghost">Nine attributes, nine players. The season is ready when you are.</p>
+      <button class="go pulse" id="sim-btn">Simulate season</button></div>`;
+  } else if (!offer) {
+    stage = `<div class="stage"><p class="ghost">Tap an open attribute. A random era deals eight players, and you take that one number from one of them. Each slot is dealt once. You get one era reroll and one surface reroll for the whole draft.</p></div>`;
+  } else {
+    const rows = anim === "spin" ? eraRows(offer.era) : [offer.era];
+    const strip = rows.map((era) => `<div class="era-row">${esc(era)}</div>`).join("");
+    const cards = offer.cards.map((card, i) => cardHTML(card, i, anim === "spin" || anim === "deal")).join("");
+    const eraBtn = draft.eraRerollUsed
+      ? `<button class="reroll" disabled>Era used</button>`
+      : `<button class="reroll" id="era-btn">Reroll era</button>`;
+    stage = `<div class="stage">
+      <div class="stage-head">
+        <div class="era-window" aria-live="polite"><div class="era-strip" id="era-strip">${strip}</div></div>
+        ${eraBtn}
+      </div>
+      <div class="cards">${cards}</div>
+    </div>`;
+  }
+
+  viewEl.innerHTML = `<section class="draft"><div class="slots">${slots}</div>${stage}</section>`;
+  viewEl.querySelectorAll("[data-slot]").forEach((btn) => {
+    btn.onclick = () => openSlot(Number(btn.dataset.slot));
+  });
+  viewEl.querySelectorAll("[data-card]").forEach((btn) => {
+    btn.onclick = () => {
+      state.sheet = { kind: "pick", card: Number(btn.dataset.card) };
+      renderSheet();
+    };
+  });
+  const sim = document.getElementById("sim-btn");
+  if (sim) sim.onclick = startSim;
+  const era = document.getElementById("era-btn");
+  if (era) era.onclick = rerollEra;
+  if (anim === "spin" && !reduceMotion) spinEra(rowsCount(offer));
+  const flip = draft.flip;
+  draft.flip = null;
+  if (flip != null) {
+    const card = viewEl.querySelector(`[data-card="${flip}"]`);
+    if (card) card.classList.add("flipping");
+  }
+}
+
+function rowsCount(offer) {
+  return reduceMotion || !offer ? 1 : 18;
+}
+
+function eraRows(finalEra) {
+  if (reduceMotion) return [finalEra];
+  const rows = [];
+  for (let i = 0; i < 17; i++) rows.push(ERAS[state.rng.int(ERAS.length)]);
+  rows.push(finalEra);
+  return rows;
+}
+
+function spinEra() {
+  const strip = document.getElementById("era-strip");
+  if (!strip) return;
+  const rows = strip.children.length;
+  const h = 36;
+  strip.style.transition = "none";
+  strip.style.transform = "translateY(0)";
+  requestAnimationFrame(() => {
+    strip.style.transition = "transform 900ms cubic-bezier(.12,.72,.08,1)";
+    strip.style.transform = `translateY(-${(rows - 1) * h}px)`;
+  });
+}
+
+function cardHTML(card, index, deal) {
+  const player = playerOf(card.playerId);
+  const key = ATTRS[state.draft.active];
+  const rating = player.surface[card.surface][key];
+  const delay = deal && !reduceMotion ? `style="animation-delay:${index * 42}ms"` : "";
+  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" ${delay}>
+    <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
+    <span class="pcard-name">${esc(player.name)}</span>
+    <span class="pcard-meta">${flagHTML(player.country)} <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
+    <strong class="pcard-rate ${rating >= 94 ? "hot" : ""}">${rating}</strong>
+  </button>`;
+}
+
+function renderSheet() {
+  const open = state.sheet || state.panel;
+  scrimEl.hidden = !open;
+  sheetEl.hidden = !open;
+  document.body.classList.toggle("sheet-open", !!open);
+  if (!open) {
+    sheetEl.innerHTML = "";
+    return;
+  }
+  if (state.panel === "settings") sheetEl.innerHTML = settingsHTML();
+  else if (state.panel === "history") sheetEl.innerHTML = historyHTML();
+  else if (state.sheet?.kind === "locked") sheetEl.innerHTML = lockedHTML(state.sheet.index);
+  else if (state.sheet?.kind === "pick") sheetEl.innerHTML = pickHTML(state.sheet.card);
+  bindSheet();
+  const focus = sheetEl.querySelector(".btn.primary, .btn");
+  if (focus) focus.focus();
+}
+
+function pickHTML(cardIndex) {
+  const offer = currentOffer();
+  const card = offer.cards[cardIndex];
+  const player = playerOf(card.playerId);
+  const key = ATTRS[state.draft.active];
+  const meta = attrMeta(key);
+  const rating = player.surface[card.surface][key];
+  const reroll = state.draft.surfaceRerollUsed
+    ? `<button class="btn" disabled>Surface reroll used</button>`
+    : `<button class="btn" id="surf-btn">Reroll surface</button>`;
+  return `${handle()}
+    <div class="sheet-top">
+      <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
+      <div>
+        <div class="who">${esc(player.name)}</div>
+        <div class="who-sub">${flagHTML(player.country)} ${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
+      </div>
+    </div>
+    <div class="rate-block ${state.draft.flip === cardIndex ? "flipping" : ""}">
+      <div>
+        <div class="rate-label">${esc(meta.name)} on ${esc(card.surface)}</div>
+        <strong class="${rating >= 94 ? "hot" : ""}">${rating}</strong>
+      </div>
+      <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span>
+    </div>
+    ${bars(player, card.surface, key)}
+    <p class="note">${esc(player.note || "")}</p>
+    <div class="stack">
+      <button class="btn primary" id="confirm-btn">Confirm ${esc(meta.name.toLowerCase())}</button>
+      ${reroll}
+      <button class="btn" id="close-btn">Close</button>
+    </div>`;
+}
+
+function lockedHTML(index) {
+  const slot = state.draft.slots[index];
+  const meta = ATTR_META[index];
+  return `${handle()}
+    <p class="locked-tag">Locked in</p>
+    <div class="who">${esc(meta.name)} ${slot.rating}</div>
+    <p class="who-sub">${esc(slot.name)} · ${esc(slot.era)} · ${esc(slot.surface)}</p>
+    <div class="stack" style="margin-top:16px">
+      <button class="btn" id="close-btn">Close</button>
+    </div>`;
+}
+
+function bars(player, surface, key) {
+  return `<div class="bars">${ATTRS.map((attr, i) => {
+    const value = player.surface[surface][attr];
+    return `<div class="bar ${attr === key ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><i style="--w:${value}%"></i><b>${value}</b></div>`;
+  }).join("")}</div>`;
+}
+
+function settingsHTML() {
+  const on = !!state.save.adsRemoved;
+  return `${handle()}
+    <div class="who">Settings</div>
+    <div class="toggle">
+      <div>
+        <strong>Remove ads</strong>
+        <div class="fine">Hides the banner spot. Nothing is sold from this screen yet.</div>
+      </div>
+      <button class="switch ${on ? "on" : ""}" id="ads-btn" role="switch" aria-checked="${on}" aria-label="Remove ads"><i></i></button>
+    </div>
+    <div class="stack" style="margin-top:12px"><button class="btn" id="close-btn">Close</button></div>`;
+}
+
+function historyHTML() {
+  const rows = state.save.history.length
+    ? state.save.history.map((r) => `<button data-hist="${esc(r.id)}"><strong>${esc(r.headline)}</strong><br><small>${esc(when(r.date))}</small></button>`).join("")
+    : `<p class="fine">No seasons yet. Finish a draft to keep one here.</p>`;
+  return `${handle()}
+    <div class="who">Past seasons</div>
+    <div class="history-list">${rows}</div>
+    <div class="stack" style="margin-top:12px"><button class="btn" id="close-btn">Close</button></div>`;
+}
+
+function bindSheet() {
+  const close = () => { state.sheet = null; state.panel = null; renderSheet(); };
+  scrimEl.onclick = close;
+  const c = document.getElementById("close-btn");
+  if (c) c.onclick = close;
+  const confirm = document.getElementById("confirm-btn");
+  if (confirm) confirm.onclick = () => confirmCard(state.sheet.card);
+  const surf = document.getElementById("surf-btn");
+  if (surf) surf.onclick = () => rerollSurface(state.sheet.card);
+  const ads = document.getElementById("ads-btn");
+  if (ads) ads.onclick = () => {
+    state.save.adsRemoved = !state.save.adsRemoved;
+    persist();
+    renderSheet();
+  };
+  sheetEl.querySelectorAll("[data-hist]").forEach((btn) => {
+    btn.onclick = () => {
+      const found = state.save.history.find((r) => String(r.id) === btn.dataset.hist);
+      if (!found) return;
+      state.result = found;
+      state.view = "result";
+      state.save.screen = "result";
+      state.save.resultId = found.id;
+      state.panel = null;
+      state.sheet = null;
+      persist();
+      render();
+    };
+  });
+}
+
+function handle() {
+  return `<div class="handle" aria-hidden="true"></div>`;
+}
+
+async function startSim() {
+  if (state.busy || filledCount() < 9) return;
+  state.busy = true;
+  state.view = "sim";
+  state.sheet = null;
+  state.panel = null;
+  const slots = state.draft.slots.map((s) => ({ ...s }));
+  render();
+  await frame();
+  const t0 = performance.now();
+  let result;
+  try {
+    result = simulateSeason(slots.map((s) => s.rating), state.players, state.rng);
+  } catch (err) {
+    console.error(err);
+    state.busy = false;
+    state.view = "draft";
+    render();
+    toast("The season could not be simulated");
+    return;
+  }
+  result.slots = slots;
+  result.id = `${Date.now()}`;
+  result.date = new Date().toISOString();
+  result.computeMs = Math.round(performance.now() - t0);
+  state.pending = result;
+  const hold = reduceMotion ? 420 : 2600;
+  const started = performance.now();
+  const events = result.tournaments;
+  const tick = () => {
+    const p = Math.min(1, (performance.now() - started) / hold);
+    const idx = Math.min(events.length - 1, Math.floor(p * events.length));
+    const row = events[idx];
+    const name = document.getElementById("sim-event");
+    const sub = document.getElementById("sim-sub");
+    const bar = document.getElementById("sim-bar-fill");
+    if (name) name.textContent = row.name;
+    if (sub) sub.textContent = simLine(row);
+    if (bar) bar.style.width = `${Math.round(p * 100)}%`;
+    if (p < 1) state.simTimer = requestAnimationFrame(tick);
+    else finishSim();
+  };
+  state.simTimer = requestAnimationFrame(tick);
+}
+
+function simLine(row) {
+  if (row.skipped) return "Rest";
+  if (row.round === "DNQ") return "Did not qualify";
+  if (row.round === "W") return "Champion";
+  return roundLabel(row.round, row.tier);
+}
+
+function finishSim() {
+  const result = state.pending;
+  state.pending = null;
+  state.busy = false;
+  state.result = result;
+  state.view = "result";
+  state.draft = freshDraft();
+  state.save.history = [result, ...state.save.history].slice(0, 24);
+  state.save.screen = "result";
+  state.save.resultId = result.id;
+  state.save.draft = state.draft;
+  persist();
+  render();
+}
+
+function renderSim() {
+  viewEl.innerHTML = "";
+  let overlay = document.getElementById("sim-overlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "sim-overlay";
+    overlay.className = "sim";
+    overlay.setAttribute("role", "status");
+    overlay.setAttribute("aria-live", "polite");
+    overlay.innerHTML = `<div class="sim-card">
+      <div class="sim-ball" aria-hidden="true"></div>
+      <p class="sim-kicker">Simulating your season</p>
+      <p class="sim-event" id="sim-event">Australian Open</p>
+      <p class="sim-sub" id="sim-sub"></p>
+      <div class="sim-bar" aria-hidden="true"><span id="sim-bar-fill"></span></div>
+    </div>`;
+    document.body.appendChild(overlay);
+  }
+}
+
+function clearSim() {
+  document.getElementById("sim-overlay")?.remove();
+  if (state.simTimer) cancelAnimationFrame(state.simTimer);
+}
+
+function renderResult() {
+  clearSim();
+  const r = state.result;
+  if (!r) {
+    state.view = "draft";
+    renderDraft();
+    return;
+  }
+  const rate = r.wins + r.losses ? r.wins / (r.wins + r.losses) : 0;
+  const rows = comparisonRows(r, rate);
+  viewEl.innerHTML = `<article class="result">
+    <p class="kicker">Season complete</p>
+    <h1 class="headline">${esc(r.headline)}</h1>
+    <div class="stats">
+      <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
+      <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
+      <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+    </div>
+    <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
+    <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
+    <h2 class="section-title">Famous seasons</h2>
+    <div class="cmp-list">${rows}</div>
+    <h2 class="section-title">Your build</h2>
+    <div class="build">${(r.slots || []).map((s) => `<div><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("")}</div>
+    <details class="summary" id="summary">
+      <summary>Season summary</summary>
+      ${r.tournaments.map(stopHTML).join("")}
+    </details>
+    <div class="row-actions">
+      <button class="btn" id="again-btn">Play again</button>
+      <button class="btn primary" id="share-btn">Share result</button>
+    </div>
+  </article>`;
+  document.getElementById("again-btn").onclick = playAgain;
+  document.getElementById("share-btn").onclick = () => shareResult(r);
+}
+
+function comparisonRows(result, rate) {
+  const mine = {
+    label: "You",
+    sub: "This season",
+    wins: result.wins,
+    losses: result.losses,
+    rate,
+    slams: `${result.slamsWon} Slams`,
+    you: true,
+  };
+  const famous = FAMOUS_SEASONS.map((s) => ({
+    label: `${s.player.split(" ").slice(-1)[0]} ${s.year}`,
+    sub: s.slams,
+    wins: s.wins,
+    losses: s.losses,
+    rate: s.wins / (s.wins + s.losses),
+    slams: s.note,
+    you: false,
+  }));
+  return [mine, ...famous].sort((a, b) => b.rate - a.rate).map((row) => `
+    <div class="cmp ${row.you ? "you" : ""}">
+      <div class="who">${esc(row.label)}<small>${esc(row.sub)}</small></div>
+      <div class="wl">${row.wins}–${row.losses}</div>
+      <div class="track" title="${(row.rate * 100).toFixed(1)}%"><span class="fill" style="width:${(row.rate * 100).toFixed(1)}%"></span></div>
+    </div>`).join("");
+}
+
+function stopHTML(t) {
+  const cls = t.skipped ? "skip" : t.round === "W" ? "won" : "lost";
+  const round = t.skipped ? "Rest" : roundLabel(t.round, t.tier);
+  return `<div class="stop ${cls}">
+    <div class="stop-top">
+      <span class="stop-name">${esc(t.name)}</span>
+      <span class="chip ${t.surface.toLowerCase()}">${esc(t.surface)}</span>
+      <span class="stop-round">${esc(round)}</span>
+    </div>
+    <p class="stop-detail">${esc(detailLine(t))}</p>
+  </div>`;
+}
+
+function detailLine(t) {
+  if (t.skipped) return "Skipped to rest";
+  if (t.round === "DNQ") return "Did not qualify";
+  const who = opponentText(t.opponent);
+  if (t.round === "W") return who ? `def. ${who} ${t.score || ""}`.trim() : "Champion";
+  if (t.round === "RR") {
+    const record = t.rr ? `${t.rr} in the group` : "Round robin";
+    return who ? `${record}, lost to ${who} ${t.score || ""}`.trim() : record;
+  }
+  return who ? `lost to ${who} ${t.score || ""}`.trim() : roundLabel(t.round, t.tier);
+}
+
+function playAgain() {
+  clearSim();
+  state.view = "draft";
+  state.result = null;
+  state.draft = freshDraft();
+  state.sheet = null;
+  state.panel = null;
+  state.save.screen = "draft";
+  state.save.resultId = null;
+  state.rng = seededRng();
+  persist();
+  render();
+}
+
+async function shareResult(result) {
+  const text = shareText(result);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Tennis Draft", text });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Result copied");
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    toast("Result copied");
+  }
+}
+
+function shareText(result) {
+  const lines = ["Tennis Draft", result.headline, "", "Build"];
+  for (const slot of result.slots || []) {
+    lines.push(`${attrMeta(slot.attr).name} ${slot.rating} — ${slot.name} (${slot.era}), ${slot.surface.toLowerCase()}`);
+  }
+  return lines.join("\n");
+}
+
+function when(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function frame() {
+  return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
+
+function iconGear() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>`;
+}
+function iconClock() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`;
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    state.sheet = null;
+    state.panel = null;
+    renderSheet();
+  }
+});
+
+async function boot() {
+  try {
+    const res = await fetch("./data/atp-players.json");
+    if (!res.ok) throw new Error(String(res.status));
+    state.players = await res.json();
+  } catch (err) {
+    viewEl.innerHTML = `<p class="error">The player list didn't load. Check the connection and reload.</p>`;
+    console.error(err);
+    return;
+  }
+  for (const player of state.players) state.byId.set(pid(player), player);
+  if (!state.draft?.slots || state.draft.slots.length !== 9 || !state.draft.offers) state.draft = freshDraft();
+  if (state.save.screen === "result" && state.save.resultId && filledCount() === 0 && !state.draft.offers.some(Boolean)) {
+    const found = state.save.history.find((r) => r.id === state.save.resultId);
+    if (found) {
+      state.result = found;
+      state.view = "result";
+    }
+  }
+  bannerEl.hidden = !!state.save.adsRemoved;
+  render();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+}
+
+boot();
