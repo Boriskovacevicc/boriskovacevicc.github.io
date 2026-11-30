@@ -1,0 +1,8 @@
+{
+  "name": "tennis-draft",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "calibrate": "node test/calibrate.mjs"
+  }
+}
