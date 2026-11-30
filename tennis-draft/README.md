@@ -23,6 +23,10 @@ An in-progress draft and past seasons stay in `localStorage` under `tennis-draft
 
 The typeface is [Outfit](https://fonts.google.com/specimen/Outfit), used under the SIL Open Font License.
 
+The night colours are the default. A phone set to light mode gets a day-court version of the same layout. The brand colour is the single token `--accent` (optic yellow `#dff25a`). A future WTA build can set it to `#f0b7cf`, which is 11.3:1 on the night background. On the day paper that pink is too light, so accent text there should use `#9d3d68` (5.8:1 on `#f6f4ef`).
+
+`node tennis-draft/tools/layout-check.mjs` checks that nothing scrolls sideways and that text still clears WCAG AA, at eight widths in light and dark. It needs `playwright-core` and Chrome.
+
 ## Season score
 
 The result opens with a score from 0 to 100. Win rate is worth 30, the four Slams 40, the nine Masters 18 and the Finals 12. Titles at 500s and 250s can add up to 8, and the total stops at 100, so skipping those events does not cost points. 100 is an undefeated season that wins every event entered, including all four Slams, all nine Masters and the Finals. The Season summary shows the pieces.

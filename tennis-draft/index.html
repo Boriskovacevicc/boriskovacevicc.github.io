@@ -9,6 +9,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Tennis Draft" />
+  <script>
+    try {
+      var root = document.documentElement;
+      if (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
+    } catch (e) {}
+  </script>
   <title>Tennis Draft</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/icon-180.png" />
