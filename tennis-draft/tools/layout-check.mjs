@@ -32,6 +32,22 @@ result.slots = names.map((name, i) => {
   const player = db.find((item) => item.name === name);
   return { attr: attrs[i], name, era: player.era, country: player.country, surface: "Hard", rating: player.surface.Hard[attrs[i]], playerId: `${player.era}::${name}` };
 });
+for (const id of ["ao", "rg", "wim", "uso", "iw", "finals", "adelaide"]) {
+  const stop = result.tournaments.find((item) => item.id === id);
+  if (!stop) continue;
+  stop.skipped = false;
+  stop.round = "W";
+  stop.score = stop.tier === "GS" ? "6-4 6-3 6-4" : "6-4 6-3";
+  stop.opponent = { named: true, name: "Novak Djokovic", era: "2020s" };
+}
+result.slamsWon = Math.max(result.slamsWon || 0, 1);
+result.mastersWon = Math.max(result.mastersWon || 0, 1);
+if (result.scoreParts) {
+  result.scoreParts.slamTitles = Math.max(result.scoreParts.slamTitles || 0, 1);
+  result.scoreParts.masterTitles = Math.max(result.scoreParts.masterTitles || 0, 1);
+  result.scoreParts.smallTitles = Math.max(result.scoreParts.smallTitles || 0, 1);
+  result.scoreParts.finalsText = "Champion";
+}
 result.id = "layout-check";
 result.date = new Date().toISOString();
 const save = {

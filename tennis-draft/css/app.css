@@ -441,6 +441,7 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
 }
 .stat b { display: block; font-size: clamp(28px, 8vw, 40px); letter-spacing: -0.05em; line-height: 1; font-weight: 800; }
 .stat span { color: var(--faint); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.stat-label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 6px; min-width: 0; }
 .rank-line { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
 .rank-line em { font-style: normal; color: var(--accent-text); }
 .meta-line { margin: 0; color: var(--muted); font-size: 14px; }
@@ -500,6 +501,40 @@ details[open] summary::after { content: "▴"; }
 .stop-detail {
   margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+/* Generic cups. Not a real tournament trophy, plate, or logo. */
+.trophy {
+  width: 20px; height: 20px; flex: 0 0 20px;
+  display: inline-block; vertical-align: -5px; overflow: visible;
+}
+.stat .trophy { animation: trophy-pop 460ms cubic-bezier(.16, .84, .32, 1) both; }
+details.summary[open] .trophy {
+  animation: trophy-pop 460ms cubic-bezier(.16, .84, .32, 1) both;
+  animation-delay: calc(var(--pop, 0) * 36ms);
+}
+.score-line .trophy { margin-right: 4px; }
+.trophy-bronze { width: 16px; height: 16px; flex-basis: 16px; }
+.trophy-handle { fill: none; stroke: var(--cup-shade); stroke-width: 1.6; stroke-linecap: round; }
+.trophy-bowl { fill: var(--cup); stroke: var(--cup-shade); stroke-width: 0.7; }
+.trophy-shine { fill: none; stroke: var(--cup-shine); stroke-width: 1.15; stroke-linecap: round; }
+.trophy-stem, .trophy-base { fill: var(--cup-shade); }
+.trophy-gem { fill: var(--gem, transparent); }
+.trophy-gold { --cup: #e0b03a; --cup-shade: #8d6210; --cup-shine: #fff6d0; }
+.trophy-silver { --cup: #c5d0d8; --cup-shade: #5c6a74; --cup-shine: #ffffff; }
+.trophy-bronze { --cup: #d08a45; --cup-shade: #7a4520; --cup-shine: #ffe3c4; }
+.trophy-crystal { --cup: #b7dceb; --cup-shade: #3f6e84; --cup-shine: #ffffff; }
+.trophy-surface-hard { --gem: #3c78d8; }
+.trophy-surface-clay { --gem: #e06a32; }
+.trophy-surface-grass { --gem: #2e9a56; }
+.trophy-surface-hard .trophy-handle,
+.trophy-surface-clay .trophy-handle,
+.trophy-surface-grass .trophy-handle { stroke: var(--gem); stroke-width: 1.9; }
+.gem-ice { --gem: #7ec8e0; }
+@keyframes trophy-pop {
+  0% { transform: scale(0.55); opacity: 0; }
+  65% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 .row-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
 
@@ -773,6 +808,7 @@ details[open] summary::after { content: "▴"; }
   .era-window::before, .era-window::after { display: none; }
   .flag-sheen, .aurora i, .sim-wave { animation: none; }
   .flag-sheen, .sim-wave { opacity: 0; }
+  .trophy { animation: none; opacity: 1; transform: none; }
 }
 
 @media (max-height: 740px) {
