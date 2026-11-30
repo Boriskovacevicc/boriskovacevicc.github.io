@@ -41,8 +41,12 @@ const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", 
 const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const THEME_KEY = "tennis-draft-theme";
 const headerEl = document.getElementById("header");
 const viewEl = document.getElementById("view");
+const appEl = document.querySelector(".app");
+const infoPop = document.getElementById("info-pop");
+const infoScrim = document.getElementById("info-scrim");
 const hoverEl = document.getElementById("hovercard");
 const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 let hoverAnchor = null;
@@ -279,14 +283,93 @@ function renderHeader() {
       </div>
     </div>
     <div class="pips" aria-hidden="true">${pips}</div>
-    <div class="top-gap"></div>
-    <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
-    <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
-    <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
+    <div class="header-tools">
+      ${themeSwitchHTML()}
+      <button class="icon-btn" id="info-btn" aria-label="How to play">${iconInfo()}</button>
+      <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
+      <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
+      <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
+    </div>
   `;
   document.getElementById("board-btn").onclick = openBoard;
   document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
+  document.getElementById("info-btn").onclick = openInfo;
+  headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
+  });
+  const themeGroup = headerEl.querySelector(".theme-switch");
+  if (themeGroup) themeGroup.onkeydown = onThemeKey;
+}
+
+function themeChoice() {
+  const value = localStorage.getItem(THEME_KEY);
+  return value === "light" || value === "dark" ? value : "system";
+}
+
+function resolvedTheme(choice) {
+  if (choice === "light" || choice === "dark") return choice;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(choice, persist) {
+  const pick = choice === "light" || choice === "dark" ? choice : "system";
+  if (persist) localStorage.setItem(THEME_KEY, pick);
+  const theme = resolvedTheme(pick);
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.dataset.themeChoice = pick;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f6f4ef" : "#08110d");
+  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    const on = btn.dataset.themeChoice === pick;
+    btn.setAttribute("aria-checked", String(on));
+    btn.tabIndex = on ? 0 : -1;
+  });
+}
+
+function onThemeKey(event) {
+  const order = ["light", "dark", "system"];
+  const index = order.indexOf(themeChoice());
+  let next = index;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % 3;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + 2) % 3;
+  else return;
+  event.preventDefault();
+  applyTheme(order[next], true);
+  const chosen = headerEl.querySelector(`[data-theme-choice="${order[next]}"]`);
+  if (chosen) chosen.focus();
+}
+
+function themeSwitchHTML() {
+  const choice = themeChoice();
+  const btn = (id, label, icon) => `<button type="button" role="radio" data-theme-choice="${id}" aria-checked="${choice === id}" aria-label="${label}" tabindex="${choice === id ? "0" : "-1"}">${icon}</button>`;
+  return `<div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+    ${btn("light", "Light", iconSun())}
+    ${btn("dark", "Dark", iconMoon())}
+    ${btn("system", "System", iconSystem())}
+  </div>`;
+}
+
+function openInfo() {
+  closeTip();
+  infoScrim.hidden = false;
+  infoPop.hidden = false;
+  if (appEl) appEl.inert = true;
+  infoPop.focus();
+}
+
+function closeInfo() {
+  if (infoPop.hidden) return;
+  infoPop.hidden = true;
+  infoScrim.hidden = true;
+  if (appEl) appEl.inert = false;
+  const back = document.getElementById("info-btn");
+  if (back) back.focus();
+}
+
+function infoFocusables() {
+  return [infoPop, ...infoPop.querySelectorAll("button")];
 }
 
 function renderDraft() {
@@ -1046,9 +1129,39 @@ function iconTrophy() {
 function iconClock() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`;
 }
+function iconInfo() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/></svg>`;
+}
+function iconSun() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6"/></svg>`;
+}
+function iconMoon() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4.5A7 7 0 1 0 19.5 14 5.5 5.5 0 0 1 15 4.5Z"/></svg>`;
+}
+function iconSystem() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 19.5h6M12 16v3.5"/></svg>`;
+}
 
 document.addEventListener("keydown", (event) => {
+  if (!infoPop.hidden) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeInfo();
+      return;
+    }
+    if (event.key === "Tab") {
+      const nodes = infoFocusables();
+      const index = nodes.indexOf(document.activeElement);
+      const next = event.shiftKey
+        ? (index <= 0 ? nodes.length - 1 : index - 1)
+        : (index === nodes.length - 1 || index < 0 ? 0 : index + 1);
+      event.preventDefault();
+      nodes[next].focus();
+      return;
+    }
+  }
   if (event.key === "Escape") {
+    if (hoverAnchor) closeTip();
     state.sheet = null;
     state.panel = null;
     renderSheet();
@@ -1094,10 +1207,13 @@ async function boot() {
     }
     if (hoverAnchor) placeTip(hoverAnchor);
   });
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && hoverAnchor) closeTip();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (themeChoice() === "system") applyTheme("system", false);
   });
+  infoScrim.onclick = closeInfo;
+  document.getElementById("info-x").onclick = closeInfo;
   render();
+  requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

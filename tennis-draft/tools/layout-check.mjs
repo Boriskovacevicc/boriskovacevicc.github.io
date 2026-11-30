@@ -72,6 +72,7 @@ async function prepare(page, payload) {
   await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "domcontentloaded" });
   await page.evaluate(async (raw) => {
     localStorage.setItem("tennis-draft-v1", raw);
+    localStorage.setItem("tennis-draft-theme", "system");
     const regs = await navigator.serviceWorker.getRegistrations();
     await Promise.all(regs.map((reg) => reg.unregister()));
   }, JSON.stringify(payload));
@@ -100,7 +101,7 @@ async function measure(page, label) {
       return [8 / 255, 17 / 255, 13 / 255];
     }
     const samples = [];
-    for (const sel of [".brand-name", ".brand-sub", ".headline", ".score-num", ".score-label", ".stop-name", ".stop-detail", ".stop-round", ".kicker", ".slot-k", ".chip", ".btn.primary", ".fine", ".who", ".tip-name", ".tip-meta", ".tip-achieve", ".tip-mods", ".tip-row"]) {
+    for (const sel of [".brand-name", ".brand-sub", ".headline", ".score-num", ".score-label", ".stop-name", ".stop-detail", ".stop-round", ".kicker", ".slot-k", ".chip", ".btn.primary", ".fine", ".who", ".tip-name", ".tip-meta", ".tip-achieve", ".tip-mods", ".tip-row", ".info-copy", ".info-pop h2"]) {
       const el = document.querySelector(sel);
       if (!el) continue;
       const style = getComputedStyle(el);
@@ -171,6 +172,9 @@ for (const scheme of SCHEMES) {
     await prepare(page, { ...save, screen: "draft", resultId: null, draft: save.draft });
     await page.waitForSelector(".slot");
     await measure(page, `${tag} draft`);
+    if ((width === 384 && height === 824) || (width === 1366 && height === 768)) {
+      await checkChrome(page, tag, scheme);
+    }
     await page.click("[data-slot='0']");
     await page.waitForSelector(".pcard");
     await measure(page, `${tag} deal`);
@@ -210,6 +214,57 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`layout check passed (${VIEWPORTS.length} viewports × ${SCHEMES.length} themes)`);
+
+async function checkChrome(page, tag, scheme) {
+  await page.click("#info-btn");
+  await page.waitForSelector("#info-pop:not([hidden])");
+  const info = await page.evaluate(() => {
+    const pop = document.getElementById("info-pop");
+    const active = document.activeElement;
+    return {
+      text: pop.innerText,
+      inside: pop === active || pop.contains(active),
+      modal: pop.getAttribute("aria-modal"),
+    };
+  });
+  if (!info.inside) failures.push(`${tag} info focus is outside the dialog`);
+  if (info.modal !== "true") failures.push(`${tag} info dialog is not modal`);
+  if (!/one era reroll/i.test(info.text) || !/one surface reroll/i.test(info.text) || !/100/.test(info.text)) {
+    failures.push(`${tag} info copy is missing the rules`);
+  }
+  await measure(page, `${tag} info`);
+  const popBox = await page.locator("#info-pop").boundingBox();
+  if (!popBox || popBox.x < -1 || popBox.y < -1 || popBox.x + popBox.width > page.viewportSize().width + 1) {
+    failures.push(`${tag} info dialog is offscreen`);
+  }
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#info-pop", { state: "hidden" });
+  await page.click("#info-btn");
+  await page.waitForSelector("#info-pop:not([hidden])");
+  await page.click("#info-x");
+  await page.waitForSelector("#info-pop", { state: "hidden" });
+  await page.click("#info-btn");
+  await page.waitForSelector("#info-pop:not([hidden])");
+  await page.locator("#info-scrim").click({ position: { x: 4, y: 4 } });
+  await page.waitForSelector("#info-pop", { state: "hidden" });
+
+  await page.click("[data-theme-choice='light']");
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "light" && document.documentElement.dataset.themeChoice === "light");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#info-btn");
+  const stayed = await page.evaluate(() => document.documentElement.dataset.theme);
+  if (stayed !== "light") failures.push(`${tag} light theme did not persist`);
+  await page.click("[data-theme-choice='dark']");
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+  await page.click("[data-theme-choice='system']");
+  await page.waitForFunction((value) => document.documentElement.dataset.theme === value, scheme);
+  const other = scheme === "dark" ? "light" : "dark";
+  await page.emulateMedia({ colorScheme: other });
+  await page.waitForFunction((value) => document.documentElement.dataset.theme === value, other);
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.waitForFunction((value) => document.documentElement.dataset.theme === value, scheme);
+  await page.waitForTimeout(400);
+}
 
 async function assertTip(page, label) {
   const box = await page.evaluate(() => {
