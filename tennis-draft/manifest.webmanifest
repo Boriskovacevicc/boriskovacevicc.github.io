@@ -1,6 +1,6 @@
 {
-  "name": "Tennis Draft",
-  "short_name": "Tennis Draft",
+  "name": "6–0 6–0",
+  "short_name": "6-0 6-0",
   "description": "Draft nine attributes from ATP history and play one season.",
   "start_url": "./",
   "scope": "./",

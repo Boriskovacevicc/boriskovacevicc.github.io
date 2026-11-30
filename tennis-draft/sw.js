@@ -1,4 +1,4 @@
-const CACHE = "tennis-draft-v3";
+const CACHE = "tennis-draft-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,6 +18,17 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable.png",
+  "./flags/4x3/us.svg", "./flags/4x3/es.svg", "./flags/4x3/fr.svg", "./flags/4x3/au.svg",
+  "./flags/4x3/se.svg", "./flags/4x3/ar.svg", "./flags/4x3/cz.svg", "./flags/4x3/de.svg",
+  "./flags/4x3/ru.svg", "./flags/4x3/gb.svg", "./flags/4x3/it.svg", "./flags/4x3/hr.svg",
+  "./flags/4x3/ch.svg", "./flags/4x3/za.svg", "./flags/4x3/rs.svg", "./flags/4x3/ec.svg",
+  "./flags/4x3/pl.svg", "./flags/4x3/at.svg", "./flags/4x3/cl.svg", "./flags/4x3/ca.svg",
+  "./flags/4x3/nl.svg", "./flags/4x3/br.svg", "./flags/4x3/ua.svg", "./flags/4x3/bg.svg",
+  "./flags/4x3/be.svg", "./flags/4x3/gr.svg", "./flags/4x3/pe.svg", "./flags/4x3/ro.svg",
+  "./flags/4x3/mx.svg", "./flags/4x3/in.svg", "./flags/4x3/sk.svg", "./flags/4x3/cy.svg",
+  "./flags/4x3/th.svg", "./flags/4x3/jp.svg", "./flags/4x3/lv.svg", "./flags/4x3/no.svg",
+  "./flags/4x3/dk.svg", "./flags/4x3/ge.svg", "./flags/4x3/su.svg", "./flags/4x3/yu.svg",
+  "./flags/4x3/dd.svg",
 ];
 
 self.addEventListener("install", (event) => {
