@@ -3745,7 +3745,7 @@
   "country": "SWE",
   "hand": "R",
   "peak_rank": 1,
-  "slams_in_era": 2,
+  "slams_in_era": 3,
   "style": "Serve-and-volley",
   "base": {
    "SRV": 90,
@@ -3804,7 +3804,7 @@
    "Grass": 91.8
   },
   "all_court": 87.0,
-  "note": "Australian Opens 1985 and 1987; classic serve-and-volley",
+  "note": "Australian Opens 1985 and 1987, Wimbledon 1988; classic serve-and-volley",
   "sample": true
  },
  {
@@ -12925,7 +12925,7 @@
   "country": "USA",
   "hand": "R",
   "peak_rank": 1,
-  "slams_in_era": 1,
+  "slams_in_era": 2,
   "style": "Serve-and-volley",
   "base": {
    "SRV": 95,
@@ -12984,7 +12984,7 @@
    "Grass": 91.0
   },
   "all_court": 85.8,
-  "note": "US Open 2002 in his final match",
+  "note": "Wimbledon 2000 and US Open 2002, the last of his 14 majors, in his final match",
   "sample": false
  },
  {

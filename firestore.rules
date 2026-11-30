@@ -124,6 +124,60 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Tennis Draft leaderboard. Create-only. ATP now, WTA later.
+    // Scores are whole numbers from 0 to 100. The site hides any name
+    // containing "test"; the rules still accept the write.
+    match /tennisDraftScores/{id} {
+      function whole(n, max) {
+        return (n is int || n is float) && n >= 0 && n <= max;
+      }
+      function buildItem(item) {
+        return item is map
+          && item.attr is string
+          && item.attr.size() >= 1
+          && item.attr.size() <= 12
+          && item.player is string
+          && item.player.size() >= 1
+          && item.player.size() <= 40
+          && item.era is string
+          && item.era.size() >= 1
+          && item.era.size() <= 20
+          && item.surface in ['Grass', 'Clay', 'Hard']
+          && (item.rating is int || item.rating is float)
+          && item.rating >= 0
+          && item.rating <= 99;
+      }
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.tour in ['ATP', 'WTA']
+        && text(request.resource.data, 'name', 1, 20)
+        && text(request.resource.data, 'uid', 1, 128)
+        && text(request.resource.data, 'record', 1, 12)
+        && whole(request.resource.data.score, 100)
+        && whole(request.resource.data.wins, 200)
+        && whole(request.resource.data.losses, 200)
+        && whole(request.resource.data.slams, 4)
+        && whole(request.resource.data.masters, 9)
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.build is list
+        && request.resource.data.build.size() == 9
+        && buildItem(request.resource.data.build[0])
+        && buildItem(request.resource.data.build[1])
+        && buildItem(request.resource.data.build[2])
+        && buildItem(request.resource.data.build[3])
+        && buildItem(request.resource.data.build[4])
+        && buildItem(request.resource.data.build[5])
+        && buildItem(request.resource.data.build[6])
+        && buildItem(request.resource.data.build[7])
+        && buildItem(request.resource.data.build[8])
+        && request.resource.data.keys().hasOnly([
+          'tour', 'name', 'score', 'wins', 'losses', 'slams', 'masters',
+          'record', 'build', 'createdAt', 'uid'
+        ]);
+      allow update, delete: if false;
+    }
+
     // Short-lived connection checks. The site deletes these itself.
     match /diagnostics/{id} {
       allow read, create, delete: if signedIn() && id.matches('^diag-[A-Za-z0-9_-]{1,40}$');

@@ -9,6 +9,7 @@ import {
   playIsolated,
   ratingsOn,
   simulateMatch,
+  seasonScore,
   simulateSeason,
   strength,
   tourRatings,
@@ -234,6 +235,93 @@ for (let i = 0; i < 80; i++) {
 const meanG = greedyRatings[0].map((_, i) => greedyRatings.reduce((s, r) => s + r[i], 0) / greedyRatings.length);
 console.log("greedy draft mean attrs", meanG.map((n) => n.toFixed(1)).join(", "));
 summarize("greedy draft", greedy);
+
+function scoreDist(label, seasons) {
+  const scores = seasons.map((r) => r.seasonScore).sort((a, b) => a - b);
+  const n = scores.length;
+  const mean = scores.reduce((s, x) => s + x, 0) / n;
+  const pct = (p) => scores[Math.min(n - 1, Math.floor(p * (n - 1)))];
+  const hundreds = scores.filter((s) => s === 100).length;
+  const bands = {};
+  for (const s of scores) {
+    const name = s >= 100 ? "100" : s >= 90 ? "90-99" : s >= 75 ? "75-89" : s >= 55 ? "55-74" : s >= 30 ? "30-54" : "0-29";
+    bands[name] = (bands[name] || 0) + 1;
+  }
+  console.log(`${label} score mean ${mean.toFixed(1)} median ${pct(0.5)} p10 ${pct(0.1)} p90 ${pct(0.9)} hundreds ${(100 * hundreds / n).toFixed(0)}% bands ${JSON.stringify(bands)}`);
+}
+scoreDist("flat 98", perfect);
+scoreDist("flat 84", runSeasons(flat(84), 120, 9000));
+
+function famousScore(spec) {
+  const tournaments = [];
+  for (const [name, round] of Object.entries(spec.slams)) {
+    if (!round) tournaments.push({ tier: "GS", name, skipped: true, round: null });
+    else tournaments.push({ tier: "GS", name, skipped: false, round });
+  }
+  for (const round of spec.masters) tournaments.push({ tier: "M1000", skipped: false, round });
+  for (let i = spec.masters.length; i < 9; i++) tournaments.push({ tier: "M1000", skipped: true, round: null });
+  tournaments.push({ tier: "F", skipped: spec.finals == null, round: spec.finals });
+  for (const round of spec.small || []) tournaments.push({ tier: "500", skipped: false, round });
+  const scored = seasonScore({ wins: spec.wins, losses: spec.losses, tournaments });
+  console.log(`${spec.name}: ${scored.score} ${scored.label} raw ${scored.parts.raw} (win ${scored.parts.win}, slams ${scored.parts.slams}, masters ${scored.parts.masters}, finals ${scored.parts.finals}, small ${scored.parts.small}) — ${spec.note}`);
+}
+console.log("\nFamous seasons, approximate, on this formula");
+famousScore({
+  name: "McEnroe 1984", wins: 82, losses: 3,
+  slams: { AO: null, RG: "F", W: "W", US: "W" },
+  masters: ["W", "W", "W", "W", "F"],
+  finals: "W",
+  small: ["W", "W", "W"],
+  note: "AO not played; RG final; year-end title. Masters are a rough fit to the modern nine.",
+});
+famousScore({
+  name: "Federer 2006", wins: 92, losses: 5,
+  slams: { AO: "W", RG: "F", W: "W", US: "W" },
+  masters: ["W", "W", "W", "W", "F", "F"],
+  finals: "W",
+  small: ["W", "W", "W"],
+  note: "3 Slams, RG final, 4 Masters titles and 2 Masters finals, year-end title.",
+});
+famousScore({
+  name: "Federer 2005", wins: 81, losses: 4,
+  slams: { AO: "SF", RG: "SF", W: "W", US: "W" },
+  masters: ["W", "W", "W", "W", "F"],
+  finals: "F",
+  small: ["W", "W"],
+  note: "Wimbledon and US Open; lost the year-end final.",
+});
+famousScore({
+  name: "Djokovic 2015", wins: 82, losses: 6,
+  slams: { AO: "W", RG: "F", W: "W", US: "W" },
+  masters: ["W", "W", "W", "W", "W", "W", "F"],
+  finals: "W",
+  small: ["W", "W"],
+  note: "3 Slams, RG final, 6 Masters, year-end title.",
+});
+famousScore({
+  name: "Djokovic 2011", wins: 70, losses: 6,
+  slams: { AO: "W", RG: "SF", W: "W", US: "W" },
+  masters: ["W", "W", "W", "W", "W", "SF"],
+  finals: "SF",
+  small: ["W", "W"],
+  note: "3 Slams, RG semi, 5 Masters. Year-end semi is the published result.",
+});
+famousScore({
+  name: "Lendl 1986", wins: 74, losses: 6,
+  slams: { AO: null, RG: "W", W: "F", US: "W" },
+  masters: ["W", "W", "W", "F"],
+  finals: "W",
+  small: ["W", "W"],
+  note: "AO was not held. French Open, US Open, Wimbledon final, year-end title.",
+});
+famousScore({
+  name: "Nadal 2013", wins: 75, losses: 7,
+  slams: { AO: null, RG: "W", W: "R128", US: "W" },
+  masters: ["W", "W", "W", "W", "W", "F"],
+  finals: "F",
+  small: ["W", "W", "W"],
+  note: "AO missed; Wimbledon first round; 5 Masters; lost the year-end final.",
+});
 
 const sample = perfect[0];
 console.log("\nSample 98 season:", sample.headline, "titles", sample.titles, "streak", sample.bestStreak, "pts", sample.points);
