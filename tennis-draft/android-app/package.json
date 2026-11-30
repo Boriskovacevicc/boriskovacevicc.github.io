@@ -2,7 +2,7 @@
   "name": "tennis-draft-android",
   "private": true,
   "version": "1.0.0",
-  "description": "Capacitor wrapper for Tennis Draft. The web app lives in the parent folder.",
+  "description": "Capacitor wrapper for 6–0 6–0. The web app lives in the parent folder.",
   "scripts": {
     "copy-web": "node scripts/copy-web.mjs",
     "sync": "npm run copy-web && cap sync android",

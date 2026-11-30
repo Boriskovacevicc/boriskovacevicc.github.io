@@ -1,4 +1,4 @@
-// Season engine for Tennis Draft. No DOM. Runs in the browser and in Node.
+// Season engine for 6–0 6–0. No DOM. Runs in the browser and in Node.
 //
 // A set is won with p = 1 / (1 + 10^(-gap / 8)), gap in rating points.
 // All-time greats already sit in the mid-90s, so a literal gap against a

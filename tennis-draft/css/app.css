@@ -97,7 +97,11 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   max-width: 100%;
 }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
-.brand-name { font-weight: 800; letter-spacing: -0.03em; font-size: 16px; line-height: 1; white-space: nowrap; }
+.brand-name {
+  display: inline-flex; align-items: baseline; gap: 0.42em;
+  font-weight: 800; letter-spacing: -0.04em; font-size: 18px; line-height: 1;
+  white-space: nowrap; font-variant-numeric: tabular-nums lining-nums;
+}
 .brand-sub { color: var(--faint); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
 .ball-mark { width: 28px; height: 28px; display: block; flex: none; }
 .top-gap { flex: 1; }

@@ -216,6 +216,13 @@ if (failures.length) {
 console.log(`layout check passed (${VIEWPORTS.length} viewports × ${SCHEMES.length} themes)`);
 
 async function checkChrome(page, tag, scheme) {
+  const brand = (await page.locator(".brand-name").innerText()).replace(/\s+/g, " ").trim();
+  const title = await page.title();
+  if (brand !== "6–0 6–0") failures.push(`${tag} header name is ${brand}`);
+  if (title !== "6–0 6–0") failures.push(`${tag} title is ${title}`);
+  const manifest = await page.evaluate(async () => (await fetch("./manifest.webmanifest")).json());
+  if (manifest.short_name !== "6-0 6-0") failures.push(`${tag} short_name is ${manifest.short_name}`);
+  if (manifest.name !== "6–0 6–0") failures.push(`${tag} manifest name is ${manifest.name}`);
   await page.click("#info-btn");
   await page.waitForSelector("#info-pop:not([hidden])");
   const info = await page.evaluate(() => {

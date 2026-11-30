@@ -42,6 +42,7 @@ const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const THEME_KEY = "tennis-draft-theme";
+const BRAND = "6–0 6–0";
 const headerEl = document.getElementById("header");
 const viewEl = document.getElementById("view");
 const appEl = document.querySelector(".app");
@@ -278,7 +279,7 @@ function renderHeader() {
     <div class="brand">
       <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
       <div>
-        <div class="brand-name">Tennis Draft</div>
+        <div class="brand-name" aria-label="${BRAND}"><span>6–0</span><span>6–0</span></div>
         <div class="brand-sub">${state.view === "result" ? "Season" : `${n} of 9`}</div>
       </div>
     </div>
@@ -1042,7 +1043,7 @@ async function shareResult(result) {
   const text = shareText(result);
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Tennis Draft", text });
+      await navigator.share({ title: BRAND, text });
       return;
     } catch (err) {
       if (err && err.name === "AbortError") return;
@@ -1103,7 +1104,7 @@ async function sendToBoard() {
 }
 
 function shareText(result) {
-  const lines = ["Tennis Draft", `${result.seasonScore ?? ""} · ${result.scoreLabel || ""}`.trim(), result.headline, "", "Build"];
+  const lines = [BRAND, `${result.seasonScore ?? ""} · ${result.scoreLabel || ""}`.trim(), result.headline, "", "Build"];
   for (const slot of result.slots || []) {
     lines.push(`${attrMeta(slot.attr).name} ${slot.rating} — ${slot.name} (${slot.era}), ${slot.surface.toLowerCase()}`);
   }
