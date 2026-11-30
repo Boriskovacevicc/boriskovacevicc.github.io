@@ -33,7 +33,7 @@ function blank(uid, name, avatarId) {
     uid,
     displayName: name,
     nameLower: nameKey(name),
-    avatar: { kind: avatarId === "initials" ? "initials" : "svg", id: avatarId },
+    avatar: { kind: "builtin", id: avatarId },
     provider: "anonymous",
     photoURL: null,
     anonymous: true,
@@ -72,7 +72,7 @@ function fromDoc(uid, data) {
     uid,
     displayName: data.displayName || "Player",
     nameLower: data.nameLower || nameKey(data.displayName || ""),
-    avatar: data.avatar || { kind: "svg", id: "ball" },
+    avatar: data.avatar && data.avatar.kind === "builtin" ? data.avatar : (data.avatar && data.avatar.kind === "provider" ? data.avatar : { kind: "builtin", id: defaultAvatarId(uid) }),
     provider: data.provider || "anonymous",
     photoURL: data.photoURL || null,
     anonymous: data.provider === "anonymous" || data.provider == null,
@@ -120,6 +120,11 @@ export function cachedProfile() {
 export async function loadMe() {
   const cached = readLocal();
   try {
+    const linked = await finishEmailLink().catch((error) => {
+      console.error(error);
+      return null;
+    });
+    if (linked && linked.profile) return linked.profile;
     const { db, fs, user } = await cloud();
     if (!user) throw new Error("signed out");
     const ref = fs.doc(db, "users", user.uid);
@@ -145,7 +150,7 @@ async function createGuest(uid) {
     const name = randomPlayerName();
     try {
       await claimName(fs, db, uid, name);
-      const avatar = { kind: "svg", id: defaultAvatarId(uid) };
+      const avatar = { kind: "builtin", id: defaultAvatarId(uid) };
       const doc = {
         uid,
         displayName: name,
@@ -266,11 +271,82 @@ export async function recordSeasonStats(profile, entry) {
   return next;
 }
 
+const EMAIL_KEY = "tennis-draft-email-for-link";
+let emailLinkHref = "";
+
+export function emailLinkNeedsAddress() {
+  return emailLinkHref;
+}
+
 function providerKind(user) {
   const ids = (user.providerData || []).map((item) => item.providerId);
   if (ids.includes("facebook.com")) return "facebook";
   if (ids.includes("google.com")) return "google";
+  if (ids.includes("password")) return "email";
   return "anonymous";
+}
+
+function continueUrl() {
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  return url.href;
+}
+
+function clearEmailParams() {
+  const url = new URL(window.location.href);
+  for (const key of ["apiKey", "oobCode", "mode", "lang"]) url.searchParams.delete(key);
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  window.history.replaceState({}, "", next);
+}
+
+export async function sendEmailLink(address) {
+  const email = String(address || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email");
+  const { auth, sdk } = await cloud();
+  const authSdk = await import(`${sdk}/firebase-auth.js`);
+  await authSdk.sendSignInLinkToEmail(auth, email, { url: continueUrl(), handleCodeInApp: true });
+  try { localStorage.setItem(EMAIL_KEY, email); } catch { /* the return visit can ask again */ }
+}
+
+export async function finishEmailLink(address) {
+  const { auth, sdk, fs, db } = await cloud();
+  const authSdk = await import(`${sdk}/firebase-auth.js`);
+  const href = emailLinkHref || window.location.href;
+  if (!authSdk.isSignInWithEmailLink(auth, href)) return null;
+  const email = String(address || "").trim() || (typeof localStorage !== "undefined" ? localStorage.getItem(EMAIL_KEY) : "") || "";
+  if (!email) {
+    emailLinkHref = href;
+    return { needEmail: true };
+  }
+  const cred = authSdk.EmailAuthProvider.credentialWithLink(email, href);
+  let signed = auth.currentUser;
+  let switched = false;
+  try {
+    if (signed && signed.isAnonymous) {
+      const linked = await authSdk.linkWithCredential(signed, cred);
+      signed = linked.user;
+    } else {
+      const result = await authSdk.signInWithCredential(auth, cred);
+      signed = result.user;
+      switched = true;
+    }
+  } catch (error) {
+    const code = error && error.code;
+    if (code === "auth/credential-already-in-use" || code === "auth/email-already-in-use") {
+      const result = await authSdk.signInWithCredential(auth, cred);
+      signed = result.user;
+      switched = true;
+    } else {
+      throw error;
+    }
+  }
+  emailLinkHref = "";
+  try { localStorage.removeItem(EMAIL_KEY); } catch { /* ignore */ }
+  clearEmailParams();
+  const me = await adoptProvider(fs, db, signed);
+  writeLocal(me);
+  return { needEmail: false, switched, profile: me };
 }
 
 export async function linkSignIn(kind) {
@@ -323,7 +399,7 @@ async function adoptProvider(fs, db, user) {
   if (!existing && suggested) displayName = suggested;
   const avatar = user.photoURL
     ? { kind: "provider", id: "provider" }
-    : (existing && existing.avatar) || { kind: "svg", id: defaultAvatarId(user.uid) };
+    : (existing && existing.avatar && existing.avatar.kind === "builtin" ? existing.avatar : null) || { kind: "builtin", id: defaultAvatarId(user.uid) };
   if (!snap.exists()) {
     if (nameProblem(displayName, { allowGenerated: isGeneratedName(displayName) })) {
       displayName = randomPlayerName();

@@ -155,6 +155,7 @@ for (const scheme of SCHEMES) {
       await page.waitForSelector("#signin-offer");
       if (await page.locator("#fb-btn").count()) failures.push(`${tag} facebook button is visible`);
       if (!(await page.locator("#google-btn").count())) failures.push(`${tag} google button is missing`);
+      if (!(await page.locator("#email-btn").count())) failures.push(`${tag} email link button is missing`);
       await measure(page, `${tag} signin`);
     }
     if (width >= 1024 && height > 520) {

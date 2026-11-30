@@ -2,9 +2,9 @@
 // It is not a secret. Anonymous sign-in is already enabled on boki-games.
 //
 // Facebook stays off until a Meta app id is added in the Firebase console.
+// Email link (passwordless) is free. Phone sign-in is not: SMS is billed.
 // Photo upload is not wired: Firebase Storage needs the Blaze plan.
-// Avatar objects use kind "svg" | "initials" | "provider", and can later
-// grow a "upload" kind without changing the call sites.
+// Avatar objects use kind "builtin" | "provider", and can later grow "upload".
 
 const SDK = "https://www.gstatic.com/firebasejs/11.10.0";
 
@@ -20,6 +20,7 @@ const firebaseConfig = {
 export const AUTH_PROVIDERS = {
   google: true,
   facebook: false,
+  email: true,
 };
 
 let boot = null;

@@ -201,7 +201,7 @@ service cloud.firestore {
       function avatarOk(a) {
         return a is map
           && a.keys().hasOnly(['kind', 'id'])
-          && a.kind in ['svg', 'initials', 'provider']
+          && a.kind in ['builtin', 'provider']
           && a.id is string
           && a.id.size() >= 1
           && a.id.size() <= 24
@@ -215,7 +215,7 @@ service cloud.firestore {
           && data.nameLower.size() <= 20
           && data.nameLower.matches('^[a-z0-9][a-z0-9._ ]{1,18}[a-z0-9]$')
           && avatarOk(data.avatar)
-          && data.provider in ['anonymous', 'google', 'facebook']
+          && data.provider in ['anonymous', 'google', 'facebook', 'email']
           && (data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 500 && data.photoURL.matches('^https://.+')))
           && data.createdAt is timestamp
           && (data.nameChangedAt == null || data.nameChangedAt is timestamp)
@@ -261,7 +261,7 @@ service cloud.firestore {
           (request.resource.data.provider == 'anonymous'
             && guestName(request.resource.data.displayName)
             && request.resource.data.photoURL == null)
-          || (request.resource.data.provider in ['google', 'facebook']
+          || (request.resource.data.provider in ['google', 'facebook', 'email']
             && (nameOk(request.resource.data.displayName) || guestName(request.resource.data.displayName)))
         );
       allow update: if signedIn()

@@ -1,5 +1,5 @@
 import { achievementLine } from "./achievements.js";
-import { AVATAR_IDS, avatarMarkup, initialsMarkup } from "./avatars.js";
+import { avatarFiles, avatarId, avatarMarkup, refreshAvatarList } from "./avatars.js";
 import {
   currentUid,
   isTestName,
@@ -11,13 +11,16 @@ import {
 import { nameProblem } from "./names.js";
 import {
   AUTH_PROVIDERS,
-  linkSignIn,
   cachedProfile,
+  emailLinkNeedsAddress,
+  finishEmailLink,
+  linkSignIn,
   loadMe,
   loadProfile,
   nameCooldown,
   recordSeasonStats,
   saveProfile,
+  sendEmailLink,
 } from "./profile.js";
 import {
   ATTRS,
@@ -104,6 +107,7 @@ const state = {
   profileUid: null,
   profileFrom: "draft",
   profileEditing: false,
+  emailLinkPending: false,
 };
 
 function freshDraft() {
@@ -307,6 +311,7 @@ function render() {
   else if (state.view === "profile") renderProfile();
   else renderDraft();
   renderSheet();
+  bindEmailFinish();
   bannerEl.hidden = !!state.save.adsRemoved || state.view === "sim";
 }
 
@@ -459,7 +464,7 @@ function renderDraft() {
     </div>`;
   }
 
-  viewEl.innerHTML = `<section class="draft"><div class="slots">${slots}</div>${stage}</section>`;
+  viewEl.innerHTML = `<section class="draft">${emailPendingHTML()}<div class="slots">${slots}</div>${stage}</section>`;
   viewEl.querySelectorAll("[data-slot]").forEach((btn) => {
     btn.onclick = () => openSlot(Number(btn.dataset.slot));
   });
@@ -910,6 +915,7 @@ function renderResult() {
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
   const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
+    ${emailPendingHTML()}
     <div class="result-lead">
       <p class="kicker">Season complete</p>
       <div class="score-hero">
@@ -997,6 +1003,10 @@ function signInOfferHTML() {
       ${facebook}
       <button class="btn quiet" id="signin-dismiss" type="button">Not now</button>
     </div>
+    ${AUTH_PROVIDERS.email ? `<form class="email-link" id="email-link">
+      <input class="name-field" id="email-link-input" type="email" autocomplete="email" placeholder="Email" required />
+      <button class="btn" id="email-btn" type="submit">Email me a link</button>
+    </form>` : ""}
   </aside>`;
 }
 
@@ -1013,6 +1023,56 @@ function bindSignInOffer() {
   if (google) google.onclick = () => startSignIn("google", google);
   const facebook = document.getElementById("fb-btn");
   if (facebook) facebook.onclick = () => startSignIn("facebook", facebook);
+  const email = document.getElementById("email-link");
+  if (email) {
+    email.onsubmit = (event) => {
+      event.preventDefault();
+      const input = document.getElementById("email-link-input");
+      sendMagicLink(input ? input.value : "", document.getElementById("email-btn"));
+    };
+  }
+}
+
+function emailPendingHTML() {
+  if (!state.emailLinkPending) return "";
+  return `<form class="email-link pending" id="email-finish">
+    <p class="fine">Enter the email address that received the sign-in link.</p>
+    <input class="name-field" id="email-finish-input" type="email" autocomplete="email" required />
+    <button class="btn" type="submit">Finish sign-in</button>
+  </form>`;
+}
+
+function bindEmailFinish() {
+  const form = document.getElementById("email-finish");
+  if (!form) return;
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const input = document.getElementById("email-finish-input");
+    try {
+      const result = await finishEmailLink(input ? input.value : "");
+      if (result && result.profile) {
+        state.me = result.profile;
+        state.emailLinkPending = false;
+        state.signinDismissed = true;
+        toast(result.switched ? "Signed in to the account that already used this email" : "Signed in");
+        render();
+      }
+    } catch (error) {
+      toast("Couldn’t finish sign-in");
+      console.error(error);
+    }
+  };
+}
+
+async function sendMagicLink(address, button) {
+  if (button) button.disabled = true;
+  try {
+    await sendEmailLink(address);
+    toast("Check your email for a sign-in link");
+  } catch (error) {
+    if (button) button.disabled = false;
+    toast(error && error.message ? error.message : "Couldn’t send the link");
+  }
 }
 
 async function startSignIn(kind, button) {
@@ -1078,6 +1138,7 @@ function renderProfile() {
   const cooldown = nameCooldown(shown);
   const edit = mine && state.profileEditing ? profileEditor(shown, cooldown) : "";
   viewEl.innerHTML = `<section class="profile">
+    ${emailPendingHTML()}
     <button class="btn quiet" id="profile-back">Back</button>
     <div class="profile-head">
       <div class="profile-avatar">${avatarMarkup(shown)}</div>
@@ -1114,12 +1175,11 @@ function renderProfile() {
 function profileEditor(shown, cooldown) {
   const locked = cooldown > 0;
   const days = Math.ceil(cooldown / (24 * 60 * 60 * 1000));
-  const picks = AVATAR_IDS.map((id) => {
-    const sample = id === "initials"
-      ? { ...shown, avatar: { kind: "initials", id: "initials" } }
-      : { ...shown, avatar: { kind: "svg", id }, photoURL: null };
+  const picks = avatarFiles().map((file) => {
+    const id = avatarId(file);
+    const sample = { ...shown, avatar: { kind: "builtin", id }, photoURL: null };
     const on = shown.avatar && shown.avatar.id === id ? "on" : "";
-    return `<button type="button" class="avatar-pick ${on}" data-avatar="${id}" aria-label="${id}">${id === "initials" ? initialsMarkup(shown.displayName) : avatarMarkup(sample)}</button>`;
+    return `<button type="button" class="avatar-pick ${on}" data-avatar="${id}" aria-label="Avatar ${id}">${avatarMarkup(sample)}</button>`;
   }).join("");
   return `<form class="profile-edit" id="profile-form">
     <label class="fine" for="profile-name">Display name</label>
@@ -1134,9 +1194,7 @@ async function saveOwnProfile(shown) {
   const input = document.getElementById("profile-name");
   const picked = viewEl.querySelector("[data-avatar].on");
   const avatarId = picked ? picked.dataset.avatar : (shown.avatar && shown.avatar.id);
-  const avatar = avatarId === "initials"
-    ? { kind: "initials", id: "initials" }
-    : { kind: "svg", id: avatarId || "ball" };
+  const avatar = { kind: "builtin", id: avatarId || "01" };
   const displayName = input ? input.value : shown.displayName;
   if (displayName.trim() !== shown.displayName) {
     const problem = nameProblem(displayName);
@@ -1500,13 +1558,18 @@ async function boot() {
   infoScrim.onclick = closeInfo;
   document.getElementById("info-x").onclick = closeInfo;
   state.me = cachedProfile();
+  refreshAvatarList().then(() => {
+    if (state.profileEditing) render();
+  }).catch(() => {});
   render();
   requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
   loadMe().then((me) => {
     if (!me) return;
     state.me = me;
+    state.emailLinkPending = !!emailLinkNeedsAddress();
     if (state.view === "profile" && state.profileUid === me.uid) state.profile = me;
-    if (state.view !== "sim") renderHeader();
+    if (state.emailLinkPending) render();
+    else if (state.view !== "sim") renderHeader();
   }).catch(() => {});
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
