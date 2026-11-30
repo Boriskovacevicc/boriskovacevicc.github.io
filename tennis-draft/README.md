@@ -23,7 +23,7 @@ An in-progress draft and past seasons stay in `localStorage` under `tennis-draft
 
 The typeface is [Outfit](https://fonts.google.com/specimen/Outfit), used under the SIL Open Font License.
 
-The night colours are the default. A phone set to light mode gets a day-court version of the same layout. The brand colour is the single token `--accent` (optic yellow `#dff25a`). A future WTA build can set it to `#f0b7cf`, which is 11.3:1 on the night background. On the day paper that pink is too light, so accent text there should use `#9d3d68` (5.8:1 on `#f6f4ef`).
+The night colours are the default. A phone set to light mode gets a day-court version of the same layout. The brand colour is the single token `--accent` (optic yellow `#dff25a`). No one pink can reach 4.5:1 on both the night court `#08110d` and the day paper `#f6f4ef`. The pink that clears WCAG AA for large text and buttons on both is `#e11970` (4.2:1 on each). A softer blush, `#f0b7cf`, is 11.3:1 at night and too light by day; small day-mode text in that hue should use `#9d3d68` (5.8:1 on `#f6f4ef`).
 
 `node tennis-draft/tools/layout-check.mjs` checks that nothing scrolls sideways and that text still clears WCAG AA, at eight widths in light and dark. It needs `playwright-core` and Chrome.
 

@@ -21,10 +21,13 @@
 }
 
 :root {
-  /* One accent token. ATP is optic yellow. A future WTA build can set
-     --accent to #f0b7cf (11.3:1 on #08110d, 10.0:1 on #102019). That pink
-     is too light to sit on the day paper, so light-mode accent text uses
-     #9d3d68 (5.8:1 on #f6f4ef). Do not paint #f0b7cf as text on a light surface. */
+  /* One accent token. ATP is optic yellow.
+     No single colour can reach 4.5:1 on both #08110d and #f6f4ef.
+     The one pink that clears AA for large text and UI (3:1) on both is
+     #e11970: 4.2:1 on the night court and 4.2:1 on the day paper.
+     A softer blush, #f0b7cf, is 11.3:1 on #08110d and only 1.5:1 on the
+     day paper, so it is night-only. Small text on the day paper needs
+     #9d3d68 (5.8:1 on #f6f4ef). */
   --accent: #dff25a;
   --bg: #08110d;
   --bg-2: #102019;
@@ -408,7 +411,7 @@ details[open] summary::after { content: "▴"; }
 .stop.won .stop-round { color: var(--accent-text); }
 .stop.lost .stop-round { color: var(--loss); }
 .stop-detail {
-  margin: 3px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35;
+  margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .row-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
