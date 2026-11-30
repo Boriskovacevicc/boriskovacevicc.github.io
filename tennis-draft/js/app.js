@@ -35,14 +35,34 @@ const COUNTRY = {
   NED: "Netherlands", BRA: "Brazil", UKR: "Ukraine", BUL: "Bulgaria", BEL: "Belgium",
   GRE: "Greece", PER: "Peru", ROU: "Romania", MEX: "Mexico", IND: "India", SVK: "Slovakia",
   CYP: "Cyprus", THA: "Thailand", JPN: "Japan", LAT: "Latvia", NOR: "Norway", DEN: "Denmark",
-  GEO: "Georgia", URS: "Soviet Union",
+  GEO: "Georgia", URS: "Soviet Union", YUG: "Yugoslavia", TCH: "Czechoslovakia",
+  CSK: "Czechoslovakia", FRG: "West Germany", GDR: "East Germany", DDR: "East Germany",
+};
+const FLAG_FILE = {
+  USA: "us", ESP: "es", FRA: "fr", AUS: "au", SWE: "se", ARG: "ar", CZE: "cz",
+  GER: "de", FRG: "de", RUS: "ru", GBR: "gb", ITA: "it", CRO: "hr", SUI: "ch",
+  RSA: "za", SRB: "rs", ECU: "ec", POL: "pl", AUT: "at", CHI: "cl", CAN: "ca",
+  NED: "nl", BRA: "br", UKR: "ua", BUL: "bg", BEL: "be", GRE: "gr", PER: "pe",
+  ROU: "ro", MEX: "mx", IND: "in", SVK: "sk", CYP: "cy", THA: "th", JPN: "jp",
+  LAT: "lv", NOR: "no", DEN: "dk", GEO: "ge", URS: "su", YUG: "yu", TCH: "cz",
+  CSK: "cz", GDR: "dd", DDR: "dd",
 };
 const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", "#3a3424", "#16382f"];
 const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const THEME_KEY = "tennis-draft-theme";
+const BRAND = "6–0 6–0";
 const headerEl = document.getElementById("header");
 const viewEl = document.getElementById("view");
+const appEl = document.querySelector(".app");
+const infoPop = document.getElementById("info-pop");
+const infoScrim = document.getElementById("info-scrim");
+const hoverEl = document.getElementById("hovercard");
+const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+let hoverAnchor = null;
+let hoverHideTimer = 0;
+let viewScroll = 0;
 const bannerEl = document.getElementById("banner");
 const scrimEl = document.getElementById("scrim");
 const sheetEl = document.getElementById("sheet");
@@ -113,11 +133,20 @@ function ink(name) {
   return INKS[h % INKS.length];
 }
 
-function flagHTML(code) {
+function flagFile(code) {
+  if (FLAG_FILE[code]) return FLAG_FILE[code];
   const iso = ISO[code];
-  if (!iso) return `<span class="flag-fallback">${esc(code || "")}</span>`;
-  const emoji = [...iso].map((c) => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
-  return `<span aria-hidden="true">${emoji}</span>`;
+  return iso ? iso.toLowerCase() : "";
+}
+
+function flagStyle(code) {
+  const file = flagFile(code);
+  if (!file) return "";
+  return `--flag:url('../flags/4x3/${file}.svg')`;
+}
+
+function flagLayers() {
+  return `<span class="flag-field" aria-hidden="true"></span><span class="flag-wash" aria-hidden="true"></span><span class="flag-sheen" aria-hidden="true"></span>`;
 }
 
 function attrMeta(key) {
@@ -252,6 +281,7 @@ function currentOffer() {
 }
 
 function render() {
+  closeTip();
   renderHeader();
   if (state.view === "sim") renderSim();
   else if (state.view === "result") renderResult();
@@ -268,19 +298,98 @@ function renderHeader() {
     <div class="brand">
       <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
       <div>
-        <div class="brand-name">Tennis Draft</div>
+        <div class="brand-name" aria-label="${BRAND}"><span>6–0</span><span>6–0</span></div>
         <div class="brand-sub">${state.view === "result" ? "Season" : `${n} of 9`}</div>
       </div>
     </div>
     <div class="pips" aria-hidden="true">${pips}</div>
-    <div class="top-gap"></div>
-    <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
-    <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
-    <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
+    <div class="header-tools">
+      ${themeSwitchHTML()}
+      <button class="icon-btn" id="info-btn" aria-label="How to play">${iconInfo()}</button>
+      <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
+      <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
+      <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
+    </div>
   `;
   document.getElementById("board-btn").onclick = openBoard;
   document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
+  document.getElementById("info-btn").onclick = openInfo;
+  headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
+  });
+  const themeGroup = headerEl.querySelector(".theme-switch");
+  if (themeGroup) themeGroup.onkeydown = onThemeKey;
+}
+
+function themeChoice() {
+  const value = localStorage.getItem(THEME_KEY);
+  return value === "light" || value === "dark" ? value : "system";
+}
+
+function resolvedTheme(choice) {
+  if (choice === "light" || choice === "dark") return choice;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(choice, persist) {
+  const pick = choice === "light" || choice === "dark" ? choice : "system";
+  if (persist) localStorage.setItem(THEME_KEY, pick);
+  const theme = resolvedTheme(pick);
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.dataset.themeChoice = pick;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "light" ? "#f6f4ef" : "#08110d");
+  document.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+    const on = btn.dataset.themeChoice === pick;
+    btn.setAttribute("aria-checked", String(on));
+    btn.tabIndex = on ? 0 : -1;
+  });
+}
+
+function onThemeKey(event) {
+  const order = ["light", "dark", "system"];
+  const index = order.indexOf(themeChoice());
+  let next = index;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % 3;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + 2) % 3;
+  else return;
+  event.preventDefault();
+  applyTheme(order[next], true);
+  const chosen = headerEl.querySelector(`[data-theme-choice="${order[next]}"]`);
+  if (chosen) chosen.focus();
+}
+
+function themeSwitchHTML() {
+  const choice = themeChoice();
+  const btn = (id, label, icon) => `<button type="button" role="radio" data-theme-choice="${id}" aria-checked="${choice === id}" aria-label="${label}" tabindex="${choice === id ? "0" : "-1"}">${icon}</button>`;
+  return `<div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+    ${btn("light", "Light", iconSun())}
+    ${btn("dark", "Dark", iconMoon())}
+    ${btn("system", "System", iconSystem())}
+  </div>`;
+}
+
+function openInfo() {
+  closeTip();
+  infoScrim.hidden = false;
+  infoPop.hidden = false;
+  if (appEl) appEl.inert = true;
+  infoPop.focus();
+}
+
+function closeInfo() {
+  if (infoPop.hidden) return;
+  infoPop.hidden = true;
+  infoScrim.hidden = true;
+  if (appEl) appEl.inert = false;
+  const back = document.getElementById("info-btn");
+  if (back) back.focus();
+}
+
+function infoFocusables() {
+  return [infoPop, ...infoPop.querySelectorAll("button")];
 }
 
 function renderDraft() {
@@ -299,7 +408,7 @@ function renderDraft() {
         <span class="slot-sub">Open</span>
       </button>`;
     }
-    return `<button class="slot filled ${active}" data-slot="${i}">
+    return `<button class="slot filled ${active}" data-slot="${i}" data-player-id="${esc(slot.playerId)}" data-surface="${esc(slot.surface)}" data-attr="${esc(slot.attr)}">
       <span class="dot ${slot.surface.toLowerCase()}" aria-hidden="true"></span>
       <span class="slot-k">${esc(meta.name)}</span>
       <span class="slot-v ${slot.rating >= 94 ? "hot" : ""}">${slot.rating}</span>
@@ -343,6 +452,7 @@ function renderDraft() {
   if (sim) sim.onclick = startSim;
   const era = document.getElementById("era-btn");
   if (era) era.onclick = rerollEra;
+  bindTips(viewEl);
   if (anim === "spin" && !reduceMotion) spinEra(rowsCount(offer));
   const flip = draft.flip;
   draft.flip = null;
@@ -381,14 +491,101 @@ function cardHTML(card, index, deal) {
   const player = playerOf(card.playerId);
   const key = ATTRS[state.draft.active];
   const rating = player.surface[card.surface][key];
-  const delay = deal && !reduceMotion ? `style="animation-delay:${index * 42}ms"` : "";
   const line = achievementLine(player.name);
-  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" ${delay} aria-label="${esc(`${player.name}, ${card.surface}, ${rating}. ${line}`)}">
+  const style = [flagStyle(player.country), deal && !reduceMotion ? `animation-delay:${index * 42}ms` : ""].filter(Boolean).join(";");
+  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" data-player-id="${esc(card.playerId)}" data-surface="${esc(card.surface)}" data-attr="${esc(key)}" style="${style}" aria-label="${esc(`${player.name}, ${player.country}, ${card.surface}, ${rating}. ${line}`)}">
+    ${flagLayers()}
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
-    <span class="pcard-meta">${flagHTML(player.country)} <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
+    <span class="pcard-meta"><span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
     <strong class="pcard-rate ${rating >= 94 ? "hot" : ""}">${rating}</strong>
   </button>`;
+}
+
+function bindTips(root) {
+  root.querySelectorAll("[data-player-id]").forEach((el) => {
+    el.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      if (!fineHover.matches) return;
+      openTip(el);
+    });
+    el.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      if (hoverAnchor === el) closeTip();
+    });
+    el.addEventListener("focus", () => {
+      if (el.matches(":focus-visible")) openTip(el);
+    });
+    el.addEventListener("blur", () => {
+      if (hoverAnchor === el) closeTip();
+    });
+  });
+}
+
+function openTip(el) {
+  const player = playerOf(el.dataset.playerId);
+  const surface = el.dataset.surface;
+  if (!player || !surface || !player.surface?.[surface]) return;
+  clearTimeout(hoverHideTimer);
+  if (hoverAnchor && hoverAnchor !== el) hoverAnchor.removeAttribute("aria-describedby");
+  hoverAnchor = el;
+  el.setAttribute("aria-describedby", "hovercard");
+  hoverEl.innerHTML = tipHTML(player, surface, el.dataset.attr || "");
+  hoverEl.style.left = "8px";
+  hoverEl.style.top = "8px";
+  hoverEl.hidden = false;
+  placeTip(el);
+  if (reduceMotion) hoverEl.classList.add("on");
+  else requestAnimationFrame(() => { if (hoverAnchor === el) hoverEl.classList.add("on"); });
+}
+
+function closeTip() {
+  if (hoverAnchor) hoverAnchor.removeAttribute("aria-describedby");
+  hoverAnchor = null;
+  if (!hoverEl) return;
+  hoverEl.classList.remove("on");
+  const hide = () => { if (!hoverAnchor) hoverEl.hidden = true; };
+  if (reduceMotion) hide();
+  else {
+    clearTimeout(hoverHideTimer);
+    hoverHideTimer = setTimeout(hide, 180);
+  }
+}
+
+function placeTip(el) {
+  const margin = 8;
+  const box = el.getBoundingClientRect();
+  const width = hoverEl.offsetWidth;
+  const height = hoverEl.offsetHeight;
+  let left = box.right + margin;
+  let top = box.top;
+  if (left + width > window.innerWidth - margin) left = box.left - width - margin;
+  if (left < margin) left = Math.max(margin, window.innerWidth - width - margin);
+  if (top + height > window.innerHeight - margin) top = window.innerHeight - height - margin;
+  if (top < margin) top = margin;
+  hoverEl.style.left = `${Math.round(left)}px`;
+  hoverEl.style.top = `${Math.round(top)}px`;
+}
+
+function tipHTML(player, surface, attr) {
+  const line = achievementLine(player.name);
+  const mods = ATTRS.map((key, i) => {
+    const delta = player.surface[surface][key] - player.base[key];
+    if (!delta) return "";
+    const sign = delta > 0 ? `+${delta}` : String(delta);
+    return `${ATTR_META[i].name} ${sign}`;
+  }).filter(Boolean).join(" · ");
+  const rows = ATTRS.map((key, i) => {
+    const value = player.surface[surface][key];
+    const delta = value - player.base[key];
+    const sign = delta === 0 ? "0" : delta > 0 ? `+${delta}` : String(delta);
+    return `<div class="tip-row ${key === attr ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><b>${value}</b><small>${sign}</small></div>`;
+  }).join("");
+  return `<p class="tip-name">${esc(player.name)}</p>
+    <p class="tip-meta">${esc(player.era)} · ${esc(surface)}</p>
+    ${line ? `<p class="tip-achieve">${achievementHTML(player.name)}</p>` : ""}
+    <p class="tip-mods">${mods ? esc(mods) : "Even across every attribute"}</p>
+    <div class="tip-rows">${rows}</div>`;
 }
 
 function renderSheet() {
@@ -425,7 +622,7 @@ function pickHTML(cardIndex) {
       <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
       <div>
         <div class="who">${esc(player.name)}</div>
-        <div class="who-sub">${flagHTML(player.country)} ${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
+        <div class="who-sub">${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
         ${achievementLine(player.name) ? `<p class="achieve">${achievementHTML(player.name)}</p>` : ""}
       </div>
     </div>
@@ -564,23 +761,59 @@ async function startSim() {
   result.date = new Date().toISOString();
   result.computeMs = Math.round(performance.now() - t0);
   state.pending = result;
-  const hold = reduceMotion ? 420 : 2600;
+  const hold = reduceMotion ? 480 : 5000;
   const started = performance.now();
-  const events = result.tournaments;
+  const marks = runningMarks(result.tournaments);
   const tick = () => {
     const p = Math.min(1, (performance.now() - started) / hold);
-    const idx = Math.min(events.length - 1, Math.floor(p * events.length));
-    const row = events[idx];
+    const idx = Math.min(marks.length - 1, Math.floor(p * marks.length));
+    const row = marks[idx];
     const name = document.getElementById("sim-event");
     const sub = document.getElementById("sim-sub");
-    const bar = document.getElementById("sim-bar-fill");
-    if (name) name.textContent = row.name;
-    if (sub) sub.textContent = simLine(row);
-    if (bar) bar.style.width = `${Math.round(p * 100)}%`;
+    const record = document.getElementById("sim-record");
+    if (name && row) name.textContent = row.name;
+    if (sub && row) sub.textContent = row.line;
+    if (record && row) record.textContent = `${row.w}–${row.l}`;
     if (p < 1) state.simTimer = requestAnimationFrame(tick);
     else finishSim();
   };
+  const overlay = document.getElementById("sim-overlay");
+  if (overlay) overlay.onclick = () => skipSim();
   state.simTimer = requestAnimationFrame(tick);
+}
+
+function eventTally(row) {
+  if (!row || row.skipped || row.round === "DNQ") return { w: 0, l: 0 };
+  if (row.tier === "F" && row.rr) {
+    const [rw, rl] = String(row.rr).split("-").map((n) => Number(n) || 0);
+    let w = rw;
+    let l = rl;
+    if (row.round === "W") w += 2;
+    else if (row.round === "F") { w += 1; l += 1; }
+    else if (row.round === "SF") l += 1;
+    return { w, l };
+  }
+  const matches = Number(row.matches) || 0;
+  if (row.round === "W") return { w: matches, l: 0 };
+  return { w: Math.max(0, matches - 1), l: matches > 0 ? 1 : 0 };
+}
+
+function runningMarks(events) {
+  let w = 0;
+  let l = 0;
+  return events.map((row) => {
+    const add = eventTally(row);
+    w += add.w;
+    l += add.l;
+    return { name: row.name, line: simLine(row), w, l };
+  });
+}
+
+function skipSim() {
+  if (!state.pending) return;
+  if (state.simTimer) cancelAnimationFrame(state.simTimer);
+  state.simTimer = null;
+  finishSim();
 }
 
 function simLine(row) {
@@ -592,6 +825,7 @@ function simLine(row) {
 
 function finishSim() {
   const result = state.pending;
+  if (!result) return;
   state.pending = null;
   state.busy = false;
   state.result = result;
@@ -614,13 +848,15 @@ function renderSim() {
     overlay.className = "sim";
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-live", "polite");
-    overlay.innerHTML = `<div class="sim-card">
-      <div class="sim-ball" aria-hidden="true"></div>
-      <p class="sim-kicker">Simulating your season</p>
-      <p class="sim-event" id="sim-event">Australian Open</p>
-      <p class="sim-sub" id="sim-sub"></p>
-      <div class="sim-bar" aria-hidden="true"><span id="sim-bar-fill"></span></div>
-    </div>`;
+    overlay.innerHTML = `<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sim-wave" aria-hidden="true"></div>
+      <button type="button" class="sim-skip" id="sim-skip">Skip</button>
+      <div class="sim-card">
+        <p class="sim-kicker">The season</p>
+        <p class="sim-event" id="sim-event">Australian Open</p>
+        <p class="sim-sub" id="sim-sub"></p>
+        <p class="sim-record" id="sim-record">0–0</p>
+      </div>`;
     document.body.appendChild(overlay);
   }
 }
@@ -648,29 +884,34 @@ function renderResult() {
   }
   const scored = { score: r.seasonScore ?? 0, label: r.scoreLabel || "Rough year", parts: r.scoreParts };
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
+  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
-    <p class="kicker">Season complete</p>
-    <div class="score-hero">
-      <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
-      <p class="score-label">${esc(scored.label || "")}</p>
+    <div class="result-lead">
+      <p class="kicker">Season complete</p>
+      <div class="score-hero">
+        <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
+        <p class="score-label">${esc(scored.label || "")}</p>
+      </div>
+      <h1 class="headline">${esc(r.headline)}</h1>
+      <div class="stats">
+        <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
+        <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
+        <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+      </div>
+      <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
+      <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
     </div>
-    <h1 class="headline">${esc(r.headline)}</h1>
-    <div class="stats">
-      <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
-      <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
-      <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+    <div class="result-detail">
+      <h2 class="section-title">Famous seasons</h2>
+      <div class="cmp-list">${rows}</div>
+      <h2 class="section-title">Your build</h2>
+      <div class="build">${build}</div>
+      <details class="summary" id="summary">
+        <summary>Season summary</summary>
+        ${scoreBreakdown(r)}
+        ${r.tournaments.map(stopHTML).join("")}
+      </details>
     </div>
-    <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
-    <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
-    <h2 class="section-title">Famous seasons</h2>
-    <div class="cmp-list">${rows}</div>
-    <h2 class="section-title">Your build</h2>
-    <div class="build">${(r.slots || []).map((s) => `<div><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("")}</div>
-    <details class="summary" id="summary">
-      <summary>Season summary</summary>
-      ${scoreBreakdown(r)}
-      ${r.tournaments.map(stopHTML).join("")}
-    </details>
     <div class="row-actions">
       <button class="btn" id="again-btn">Play again</button>
       <button class="btn" id="submit-btn">${r.submitted ? "Submitted" : "Submit score"}</button>
@@ -685,6 +926,7 @@ function renderResult() {
     state.animatedScoreId = r.id;
     animateScore(document.getElementById("score-num"), scored.score);
   }
+  bindTips(viewEl);
 }
 
 function scoreBreakdown(r) {
@@ -860,7 +1102,7 @@ async function shareResult(result) {
   const text = shareText(result);
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Tennis Draft", text });
+      await navigator.share({ title: BRAND, text });
       return;
     } catch (err) {
       if (err && err.name === "AbortError") return;
@@ -921,7 +1163,7 @@ async function sendToBoard() {
 }
 
 function shareText(result) {
-  const lines = ["Tennis Draft", `${result.seasonScore ?? ""} · ${result.scoreLabel || ""}`.trim(), result.headline, "", "Build"];
+  const lines = [BRAND, `${result.seasonScore ?? ""} · ${result.scoreLabel || ""}`.trim(), result.headline, "", "Build"];
   for (const slot of result.slots || []) {
     lines.push(`${attrMeta(slot.attr).name} ${slot.rating} — ${slot.name} (${slot.era}), ${slot.surface.toLowerCase()}`);
   }
@@ -947,9 +1189,39 @@ function iconTrophy() {
 function iconClock() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`;
 }
+function iconInfo() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/></svg>`;
+}
+function iconSun() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6.1 6.1l1.6 1.6M16.3 16.3l1.6 1.6M17.9 6.1l-1.6 1.6M7.7 16.3l-1.6 1.6"/></svg>`;
+}
+function iconMoon() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4.5A7 7 0 1 0 19.5 14 5.5 5.5 0 0 1 15 4.5Z"/></svg>`;
+}
+function iconSystem() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 19.5h6M12 16v3.5"/></svg>`;
+}
 
 document.addEventListener("keydown", (event) => {
+  if (!infoPop.hidden) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeInfo();
+      return;
+    }
+    if (event.key === "Tab") {
+      const nodes = infoFocusables();
+      const index = nodes.indexOf(document.activeElement);
+      const next = event.shiftKey
+        ? (index <= 0 ? nodes.length - 1 : index - 1)
+        : (index === nodes.length - 1 || index < 0 ? 0 : index + 1);
+      event.preventDefault();
+      nodes[next].focus();
+      return;
+    }
+  }
   if (event.key === "Escape") {
+    if (hoverAnchor) closeTip();
     state.sheet = null;
     state.panel = null;
     renderSheet();
@@ -976,7 +1248,32 @@ async function boot() {
     }
   }
   bannerEl.hidden = !!state.save.adsRemoved;
+  viewEl.addEventListener("scroll", () => {
+    viewScroll = viewEl.scrollTop;
+    if (!hoverAnchor) return;
+    const box = hoverAnchor.getBoundingClientRect();
+    const frame = viewEl.getBoundingClientRect();
+    if (box.bottom < frame.top || box.top > frame.bottom) closeTip();
+    else placeTip(hoverAnchor);
+  }, { passive: true });
+  let lastHeight = window.innerHeight;
+  window.addEventListener("resize", () => {
+    const next = window.innerHeight;
+    const turned = Math.abs(next - lastHeight) > 80;
+    lastHeight = next;
+    if (turned) {
+      const y = viewScroll;
+      requestAnimationFrame(() => { viewEl.scrollTop = y; });
+    }
+    if (hoverAnchor) placeTip(hoverAnchor);
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (themeChoice() === "system") applyTheme("system", false);
+  });
+  infoScrim.onclick = closeInfo;
+  document.getElementById("info-x").onclick = closeInfo;
   render();
+  requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

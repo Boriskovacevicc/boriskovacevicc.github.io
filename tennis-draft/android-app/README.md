@@ -1,4 +1,4 @@
-# Tennis Draft for Android
+# 6–0 6–0 for Android
 
 This wraps the same web app as the parent folder (`../`) in a Capacitor Android project. It does not ship a store listing, a signing key, or an ad SDK.
 

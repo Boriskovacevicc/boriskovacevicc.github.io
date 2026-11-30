@@ -1,4 +1,4 @@
-# Tennis Draft
+# 6–0 6–0
 
 A one-season ATP draft. You fill nine attributes from real players, then the year is simulated on the device. The page is self-contained: its own markup, styles, data and service worker, so it can move to another domain or into the Android wrapper without the Boki Games hub.
 
@@ -22,6 +22,10 @@ Sets use `p = 1 / (1 + 10^(-gap / 8))`. Stamina weighs more on every extra set a
 An in-progress draft and past seasons stay in `localStorage` under `tennis-draft-v1`. **Share result** uses the device share sheet when there is one, and otherwise copies the text. **Remove ads** hides the empty bottom banner. No ad code is loaded.
 
 The typeface is [Outfit](https://fonts.google.com/specimen/Outfit), used under the SIL Open Font License.
+
+The night colours are the default. A phone set to light mode gets a day-court version of the same layout. The header switch chooses Light, Dark, or System, and System follows the device. The choice is remembered on this device. The small info button explains the draft in a few lines. The brand colour is the single token `--accent` (optic yellow `#dff25a`). No one pink can reach 4.5:1 on both the night court `#08110d` and the day paper `#f6f4ef`. The pink that clears WCAG AA for large text and buttons on both is `#e11970` (4.2:1 on each). A softer blush, `#f0b7cf`, is 11.3:1 at night and too light by day; small day-mode text in that hue should use `#9d3d68` (5.8:1 on `#f6f4ef`).
+
+`node tennis-draft/tools/layout-check.mjs` checks that nothing scrolls sideways and that text still clears WCAG AA, in light and dark, for phone portrait and landscape, iPad portrait and landscape, and desktop up to 1920×1080. It needs `playwright-core` and Chrome. On a mouse or trackpad, hovering a dealt card or a drafted player opens that player's surface ratings.
 
 ## Season score
 
