@@ -894,9 +894,9 @@ function renderResult() {
       </div>
       <h1 class="headline">${esc(r.headline)}</h1>
       <div class="stats">
-        <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
-        <div class="stat"><b>${r.mastersWon}/9</b><span>Masters</span></div>
-        <div class="stat"><b>${r.wins}–${r.losses}</b><span>Record</span></div>
+        <div class="stat"><b>${r.slamsWon}/4</b><span class="stat-label">${r.slamsWon ? trophyHTML({ tier: "GS" }) : ""}Slams</span></div>
+        <div class="stat"><b>${r.mastersWon}/9</b><span class="stat-label">${r.mastersWon ? trophyHTML({ tier: "M1000" }) : ""}Masters</span></div>
+        <div class="stat"><b>${r.wins}–${r.losses}</b><span class="stat-label">Record</span></div>
       </div>
       <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
       <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
@@ -909,7 +909,7 @@ function renderResult() {
       <details class="summary" id="summary">
         <summary>Season summary</summary>
         ${scoreBreakdown(r)}
-        ${r.tournaments.map(stopHTML).join("")}
+        ${r.tournaments.map((t, i) => stopHTML(t, i)).join("")}
       </details>
     </div>
     <div class="row-actions">
@@ -932,14 +932,14 @@ function renderResult() {
 function scoreBreakdown(r) {
   const p = r.scoreParts;
   if (!p) return "";
-  const line = (label, value, max) => `<div class="score-line"><span>${esc(label)}</span><b>${value} / ${max}</b></div>`;
+  const line = (label, value, max, cup = "") => `<div class="score-line"><span>${cup}${esc(label)}</span><b>${value} / ${max}</b></div>`;
   return `<div class="score-math">
     <p>Win rate is 30, the four Slams are 40, the nine Masters are 18 and the Finals are 12. Titles at 500s and 250s can add up to 8, and the total stops at 100. Skipping a 250 or a 500 does not cost anything. 100 means you won every event you entered, including all four Slams, all nine Masters and the Finals, and you did not lose a match.</p>
     ${line(`Win rate ${r.wins}–${r.losses}`, p.win, p.winMax)}
-    ${line(`Slams, ${p.slamTitles}/4 titles`, p.slams, p.slamMax)}
-    ${line(`Masters, ${p.masterTitles}/9 titles`, p.masters, p.masterMax)}
-    ${line(`ATP Finals, ${p.finalsText}`, p.finals, p.finalsMax)}
-    ${line(`500s and 250s, ${p.smallTitles} titles`, p.small, p.smallMax)}
+    ${line(`Slams, ${p.slamTitles}/4 titles`, p.slams, p.slamMax, p.slamTitles ? trophyHTML({ tier: "GS" }) : "")}
+    ${line(`Masters, ${p.masterTitles}/9 titles`, p.masters, p.masterMax, p.masterTitles ? trophyHTML({ tier: "M1000" }) : "")}
+    ${line(`ATP Finals, ${p.finalsText}`, p.finals, p.finalsMax, p.finalsText === "Champion" ? trophyHTML({ tier: "F" }) : "")}
+    ${line(`500s and 250s, ${p.smallTitles} titles`, p.small, p.smallMax, p.smallTitles ? trophyHTML({ tier: "250" }) : "")}
     <div class="score-line total"><span>Season score</span><b>${r.seasonScore}</b></div>
     ${p.raw !== r.seasonScore ? `<p>Those pieces add up to ${p.raw}. The score is ${r.seasonScore}${p.raw > 100 ? ", because it stops at 100" : ", the nearest whole number"}.</p>` : ""}
   </div>`;
@@ -1059,17 +1059,53 @@ function comparisonRows(result, rate) {
     </div>`).join("");
 }
 
-function stopHTML(t) {
+function stopHTML(t, index) {
   const cls = t.skipped ? "skip" : t.round === "W" ? "won" : "lost";
   const round = t.skipped ? "Rest" : roundLabel(t.round, t.tier);
+  const cup = t.round === "W" ? trophyHTML(t, index) : "";
   return `<div class="stop ${cls}">
     <div class="stop-top">
       <span class="stop-name">${esc(t.name)}</span>
+      ${cup}
       <span class="chip ${t.surface.toLowerCase()}">${esc(t.surface)}</span>
       <span class="stop-round">${esc(round)}</span>
     </div>
     <p class="stop-detail">${esc(detailLine(t))}</p>
   </div>`;
+}
+
+// Generic cups. These are not the real tournament trophies.
+function trophyHTML(event, index = 0) {
+  const kind = trophyKind(event);
+  if (!kind) return "";
+  const pop = Math.min(index, 12);
+  return `<svg class="trophy ${kind.cls}" style="--pop:${pop}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="trophy-handle" d="M6.2 7.3C4 7.5 3.8 11 6.3 11.2"/>
+    <path class="trophy-handle" d="M17.8 7.3C20 7.5 20.2 11 17.7 11.2"/>
+    <path class="trophy-bowl" d="M7.1 5.2h9.8c-.2 2.4-.6 4.4-1.5 5.8A4.2 4.2 0 0 1 12 13.2 4.2 4.2 0 0 1 8.6 11C7.7 9.6 7.3 7.6 7.1 5.2z"/>
+    <path class="trophy-shine" d="M9.1 6.2c.3 1.6.6 2.8 1.1 3.5"/>
+    ${kind.mark}
+    <path class="trophy-stem" d="M10.85 13.2h2.3v2.15h-2.3z"/>
+    <path class="trophy-base" d="M7.7 15.5h8.6c.4 0 .7.3.7.7v.9c0 .5-.4.9-.9.9H7.9a.9.9 0 0 1-.9-.9v-.9c0-.4.3-.7.7-.7z"/>
+  </svg>`;
+}
+
+function trophyKind(event) {
+  if (!event) return null;
+  if (event.round && event.round !== "W") return null;
+  if (event.tier === "GS") {
+    const surface = event.surface === "Grass" ? "grass" : event.surface === "Clay" ? "clay" : event.surface === "Hard" ? "hard" : "";
+    return {
+      cls: surface ? `trophy-gold trophy-surface-${surface}` : "trophy-gold",
+      mark: surface ? `<circle class="trophy-gem" cx="12" cy="8.3" r="2.05"/>` : "",
+    };
+  }
+  if (event.tier === "M1000") return { cls: "trophy-silver", mark: "" };
+  if (event.tier === "F") {
+    return { cls: "trophy-crystal", mark: `<path class="trophy-gem gem-ice" d="M12 6.15 14.1 8.2 12 10.25 9.9 8.2z"/>` };
+  }
+  if (event.tier === "250" || event.tier === "500") return { cls: "trophy-bronze", mark: "" };
+  return null;
 }
 
 function detailLine(t) {
