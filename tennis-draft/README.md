@@ -23,6 +23,14 @@ An in-progress draft and past seasons stay in `localStorage` under `tennis-draft
 
 The typeface is [Outfit](https://fonts.google.com/specimen/Outfit), used under the SIL Open Font License.
 
+## Season score
+
+The result opens with a score from 0 to 100. Win rate is worth 30, the four Slams 40, the nine Masters 18 and the Finals 12. Titles at 500s and 250s can add up to 8, and the total stops at 100, so skipping those events does not cost points. 100 is an undefeated season that wins every event entered, including all four Slams, all nine Masters and the Finals. The Season summary shows the pieces.
+
+## Leaderboard
+
+Scores can be submitted to the `tennisDraftScores` collection in the existing `boki-games` Firebase project. The board has ATP and WTA tabs. WTA is reserved and shows as coming soon. Names containing “test” are left off the board. The rules for that collection are in the repo’s `firestore.rules`; they do not change the other collections. Publish that file from the Firestore rules tab after this is merged. Until then the board shows the last copy saved on the device.
+
 ## Android
 
 See [android-app/README.md](android-app/README.md). The wrapper loads this same web build.

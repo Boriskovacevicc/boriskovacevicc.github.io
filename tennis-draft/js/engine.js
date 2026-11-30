@@ -916,7 +916,111 @@ export function simulateSeason(userRatings, db, rng = makeRng((Math.random() * 0
     ratings: user.ratings.Hard.slice(),
   };
   result.headline = headlineOf(result);
+  const scored = seasonScore(result);
+  result.seasonScore = scored.score;
+  result.scoreLabel = scored.label;
+  result.scoreParts = scored.parts;
   return result;
+}
+
+const SCORE_WEIGHTS = {
+  win: 30,
+  slam: { W: 10, F: 6, SF: 3, QF: 1.5, R16: 0.5 },
+  master: { W: 2, F: 1.2, SF: 0.6, QF: 0.25 },
+  finals: { W: 12, F: 7, SF: 4, RR: 2 },
+  small: { 500: { W: 2.5, F: 1.2, SF: 0.5 }, 250: { W: 1.5, F: 0.7, SF: 0.3 } },
+  smallCap: 8,
+};
+
+function round1(n) {
+  return Math.round(n * 10) / 10;
+}
+
+export function scoreLabel(score) {
+  if (score >= 100) return "Greatest season ever";
+  if (score >= 90) return "Hall of Fame";
+  if (score >= 75) return "Champion";
+  if (score >= 55) return "Contender";
+  if (score >= 15) return "Journeyman";
+  if (score >= 1) return "Also-ran";
+  return "Rough year";
+}
+
+// 100 is an undefeated run through every event entered, including all four
+// Slams, all nine Masters and the Finals. Win rate is 30, Slams 40, Masters
+// 18, the Finals 12. 500s and 250s can add up to 8, then the total stops at
+// 100, so resting from those events does not take points away. A season with
+// no wins scores 0.
+export function seasonScore(result) {
+  const wins = result.wins || 0;
+  const losses = result.losses || 0;
+  const played = wins + losses;
+  const empty = {
+    win: 0, slams: 0, masters: 0, finals: 0, small: 0,
+    winMax: SCORE_WEIGHTS.win, slamMax: 40, masterMax: 18, finalsMax: 12, smallMax: SCORE_WEIGHTS.smallCap,
+    slamTitles: 0, masterTitles: 0, smallTitles: 0,
+    finalsText: "Did not qualify",
+    raw: 0, perfect: false,
+  };
+  if (!wins || !played) {
+    return { score: 0, label: scoreLabel(0), parts: empty };
+  }
+  const win = losses === 0 ? SCORE_WEIGHTS.win : (SCORE_WEIGHTS.win * wins) / played;
+  let slams = 0;
+  let masters = 0;
+  let finals = 0;
+  let small = 0;
+  let slamTitles = 0;
+  let masterTitles = 0;
+  let smallTitles = 0;
+  let finalsText = "Did not qualify";
+  let enteredAllWon = true;
+  for (const t of result.tournaments || []) {
+    if (t.skipped) continue;
+    if (t.round !== "W") enteredAllWon = false;
+    if (t.tier === "GS") {
+      slams += SCORE_WEIGHTS.slam[t.round] || 0;
+      if (t.round === "W") slamTitles += 1;
+    } else if (t.tier === "M1000") {
+      masters += SCORE_WEIGHTS.master[t.round] || 0;
+      if (t.round === "W") masterTitles += 1;
+    } else if (t.tier === "F") {
+      const key = t.round === "RR" ? "RR" : t.round;
+      finals = SCORE_WEIGHTS.finals[key] || 0;
+      finalsText = t.round === "W" ? "Champion" : t.round === "F" ? "Finalist" : t.round === "SF" ? "Semi-final" : "Round robin";
+    } else if (t.tier === "500" || t.tier === "250") {
+      small += SCORE_WEIGHTS.small[t.tier][t.round] || 0;
+      if (t.round === "W") smallTitles += 1;
+    }
+  }
+  small = Math.min(SCORE_WEIGHTS.smallCap, small);
+  const raw = win + slams + masters + finals + small;
+  const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === 9 && finalsText === "Champion";
+  let score = Math.max(0, Math.min(100, Math.round(raw)));
+  if (perfect) score = 100;
+  else score = Math.min(99, score);
+  return {
+    score,
+    label: scoreLabel(score),
+    parts: {
+      win: round1(win),
+      slams: round1(slams),
+      masters: round1(masters),
+      finals: round1(finals),
+      small: round1(small),
+      winMax: SCORE_WEIGHTS.win,
+      slamMax: 40,
+      masterMax: 18,
+      finalsMax: 12,
+      smallMax: SCORE_WEIGHTS.smallCap,
+      slamTitles,
+      masterTitles,
+      smallTitles,
+      finalsText,
+      raw: round1(raw),
+      perfect,
+    },
+  };
 }
 
 export function headlineOf(r) {

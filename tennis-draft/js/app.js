@@ -1,3 +1,12 @@
+import { achievementLine } from "./achievements.js";
+import {
+  currentUid,
+  isTestName,
+  loadBoardCache,
+  loadLeaderboard,
+  rememberedName,
+  submitScore,
+} from "./board.js";
 import {
   ATTRS,
   ATTR_META,
@@ -6,6 +15,7 @@ import {
   makeRng,
   opponentText,
   roundLabel,
+  seasonScore,
   simulateSeason,
 } from "./engine.js";
 import { loadSave, writeSave } from "./storage.js";
@@ -47,6 +57,10 @@ const state = {
   draft: save0.draft || freshDraft(),
   view: "draft",
   result: null,
+  board: loadBoardCache(),
+  boardTab: "all",
+  boardTour: "ATP",
+  boardLoading: false,
   sheet: null,
   panel: null,
   busy: false,
@@ -68,6 +82,10 @@ function seededRng() {
   const q = new URLSearchParams(location.search).get("seed");
   const seed = q ? Number(q) >>> 0 : (Math.random() * 0x100000000) >>> 0;
   return makeRng(seed);
+}
+
+function achievementHTML(name) {
+  return esc(achievementLine(name)).replace(/(\d+)\s+(AO|RG|Wimbledon|US(?: Open)?)/g, "$1&nbsp;$2");
 }
 
 function esc(value) {
@@ -237,6 +255,7 @@ function render() {
   renderHeader();
   if (state.view === "sim") renderSim();
   else if (state.view === "result") renderResult();
+  else if (state.view === "board") renderBoard();
   else renderDraft();
   renderSheet();
   bannerEl.hidden = !!state.save.adsRemoved || state.view === "sim";
@@ -255,9 +274,11 @@ function renderHeader() {
     </div>
     <div class="pips" aria-hidden="true">${pips}</div>
     <div class="top-gap"></div>
+    <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
     <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
     <button class="icon-btn" id="set-btn" aria-label="Settings">${iconGear()}</button>
   `;
+  document.getElementById("board-btn").onclick = openBoard;
   document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
 }
@@ -361,7 +382,8 @@ function cardHTML(card, index, deal) {
   const key = ATTRS[state.draft.active];
   const rating = player.surface[card.surface][key];
   const delay = deal && !reduceMotion ? `style="animation-delay:${index * 42}ms"` : "";
-  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" ${delay}>
+  const line = achievementLine(player.name);
+  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" ${delay} aria-label="${esc(`${player.name}, ${card.surface}, ${rating}. ${line}`)}">
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
     <span class="pcard-meta">${flagHTML(player.country)} <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
@@ -382,6 +404,7 @@ function renderSheet() {
   else if (state.panel === "history") sheetEl.innerHTML = historyHTML();
   else if (state.sheet?.kind === "locked") sheetEl.innerHTML = lockedHTML(state.sheet.index);
   else if (state.sheet?.kind === "pick") sheetEl.innerHTML = pickHTML(state.sheet.card);
+  else if (state.sheet?.kind === "submit") sheetEl.innerHTML = submitHTML();
   bindSheet();
   const focus = sheetEl.querySelector(".btn.primary, .btn");
   if (focus) focus.focus();
@@ -403,6 +426,7 @@ function pickHTML(cardIndex) {
       <div>
         <div class="who">${esc(player.name)}</div>
         <div class="who-sub">${flagHTML(player.country)} ${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
+        ${achievementLine(player.name) ? `<p class="achieve">${achievementHTML(player.name)}</p>` : ""}
       </div>
     </div>
     <div class="rate-block ${state.draft.flip === cardIndex ? "flipping" : ""}">
@@ -428,6 +452,7 @@ function lockedHTML(index) {
     <p class="locked-tag">Locked in</p>
     <div class="who">${esc(meta.name)} ${slot.rating}</div>
     <p class="who-sub">${esc(slot.name)} · ${esc(slot.era)} · ${esc(slot.surface)}</p>
+    ${achievementLine(slot.name) ? `<p class="achieve">${achievementHTML(slot.name)}</p>` : ""}
     <div class="stack" style="margin-top:16px">
       <button class="btn" id="close-btn">Close</button>
     </div>`;
@@ -438,6 +463,18 @@ function bars(player, surface, key) {
     const value = player.surface[surface][attr];
     return `<div class="bar ${attr === key ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><i style="--w:${value}%"></i><b>${value}</b></div>`;
   }).join("")}</div>`;
+}
+
+function submitHTML() {
+  const name = rememberedName();
+  return `${handle()}
+    <div class="who">Submit score</div>
+    <p class="fine">Your name is saved on this device. 1 to 20 characters. A name containing “test” is stored but left off the board.</p>
+    <input class="name-field" id="name-input" maxlength="20" autocomplete="name" value="${esc(name)}" placeholder="Your name" />
+    <div class="stack" style="margin-top:12px">
+      <button class="btn primary" id="send-btn">Submit ${state.result ? state.result.seasonScore : ""}</button>
+      <button class="btn" id="close-btn">Close</button>
+    </div>`;
 }
 
 function settingsHTML() {
@@ -473,6 +510,8 @@ function bindSheet() {
   if (confirm) confirm.onclick = () => confirmCard(state.sheet.card);
   const surf = document.getElementById("surf-btn");
   if (surf) surf.onclick = () => rerollSurface(state.sheet.card);
+  const send = document.getElementById("send-btn");
+  if (send) send.onclick = () => sendToBoard();
   const ads = document.getElementById("ads-btn");
   if (ads) ads.onclick = () => {
     state.save.adsRemoved = !state.save.adsRemoved;
@@ -601,8 +640,20 @@ function renderResult() {
   }
   const rate = r.wins + r.losses ? r.wins / (r.wins + r.losses) : 0;
   const rows = comparisonRows(r, rate);
+  if (r.seasonScore == null && r.tournaments) {
+    const scoredNow = seasonScore(r);
+    r.seasonScore = scoredNow.score;
+    r.scoreLabel = scoredNow.label;
+    r.scoreParts = scoredNow.parts;
+  }
+  const scored = { score: r.seasonScore ?? 0, label: r.scoreLabel || "Rough year", parts: r.scoreParts };
+  const animate = state.animatedScoreId !== r.id && !reduceMotion;
   viewEl.innerHTML = `<article class="result">
     <p class="kicker">Season complete</p>
+    <div class="score-hero">
+      <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
+      <p class="score-label">${esc(scored.label || "")}</p>
+    </div>
     <h1 class="headline">${esc(r.headline)}</h1>
     <div class="stats">
       <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
@@ -617,15 +668,126 @@ function renderResult() {
     <div class="build">${(r.slots || []).map((s) => `<div><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("")}</div>
     <details class="summary" id="summary">
       <summary>Season summary</summary>
+      ${scoreBreakdown(r)}
       ${r.tournaments.map(stopHTML).join("")}
     </details>
     <div class="row-actions">
       <button class="btn" id="again-btn">Play again</button>
+      <button class="btn" id="submit-btn">${r.submitted ? "Submitted" : "Submit score"}</button>
       <button class="btn primary" id="share-btn">Share result</button>
     </div>
   </article>`;
   document.getElementById("again-btn").onclick = playAgain;
   document.getElementById("share-btn").onclick = () => shareResult(r);
+  const submit = document.getElementById("submit-btn");
+  if (submit) submit.onclick = () => openSubmit(r);
+  if (animate) {
+    state.animatedScoreId = r.id;
+    animateScore(document.getElementById("score-num"), scored.score);
+  }
+}
+
+function scoreBreakdown(r) {
+  const p = r.scoreParts;
+  if (!p) return "";
+  const line = (label, value, max) => `<div class="score-line"><span>${esc(label)}</span><b>${value} / ${max}</b></div>`;
+  return `<div class="score-math">
+    <p>Win rate is 30, the four Slams are 40, the nine Masters are 18 and the Finals are 12. Titles at 500s and 250s can add up to 8, and the total stops at 100. Skipping a 250 or a 500 does not cost anything. 100 means you won every event you entered, including all four Slams, all nine Masters and the Finals, and you did not lose a match.</p>
+    ${line(`Win rate ${r.wins}–${r.losses}`, p.win, p.winMax)}
+    ${line(`Slams, ${p.slamTitles}/4 titles`, p.slams, p.slamMax)}
+    ${line(`Masters, ${p.masterTitles}/9 titles`, p.masters, p.masterMax)}
+    ${line(`ATP Finals, ${p.finalsText}`, p.finals, p.finalsMax)}
+    ${line(`500s and 250s, ${p.smallTitles} titles`, p.small, p.smallMax)}
+    <div class="score-line total"><span>Season score</span><b>${r.seasonScore}</b></div>
+    ${p.raw !== r.seasonScore ? `<p>Those pieces add up to ${p.raw}. The score is ${r.seasonScore}${p.raw > 100 ? ", because it stops at 100" : ", the nearest whole number"}.</p>` : ""}
+  </div>`;
+}
+
+function animateScore(el, target) {
+  if (!el) return;
+  const start = performance.now();
+  const dur = 1000;
+  const tick = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    const eased = 1 - (1 - t) ** 3;
+    el.textContent = String(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function openSubmit(result) {
+  if (result.submitted) {
+    toast("Already on your device’s submitted list");
+    return;
+  }
+  state.sheet = { kind: "submit" };
+  renderSheet();
+}
+
+function openBoard() {
+  state.view = "board";
+  state.sheet = null;
+  state.panel = null;
+  clearSim();
+  render();
+  refreshBoard();
+}
+
+async function refreshBoard() {
+  state.boardLoading = true;
+  const cached = loadBoardCache();
+  if (cached) state.board = cached;
+  try {
+    state.board = await loadLeaderboard(state.boardTour);
+  } catch {
+    if (cached) state.board = { ...cached, offline: true };
+  }
+  state.boardLoading = false;
+  if (state.view === "board") renderBoard();
+}
+
+function renderBoard() {
+  clearSim();
+  const data = state.board || { allTime: [], week: [], offline: true, tour: "ATP" };
+  const rows = state.boardTab === "week" ? (data.week || []) : (data.allTime || []);
+  const mine = currentUid();
+  const list = state.boardTour === "WTA"
+    ? `<p class="soon">The WTA board is coming soon.</p>`
+    : rows.length
+      ? rows.map((row, i) => `<article class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" style="animation-delay:${Math.min(i, 12) * 28}ms">
+          <span class="board-rank">${i + 1}</span>
+          <span class="board-name">${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
+          <span class="board-score">${row.score}</span>
+        </article>`).join("")
+      : `<p class="soon">${data.offline ? "No saved board on this device yet." : "No scores yet."}</p>`;
+  viewEl.innerHTML = `<section class="board">
+    <p class="kicker">Leaderboard${data.offline ? " · saved on this device" : ""}</p>
+    <div class="tabs" role="tablist">
+      <button class="tab ${state.boardTour === "ATP" ? "on" : ""}" data-tour="ATP">ATP</button>
+      <button class="tab ${state.boardTour === "WTA" ? "on" : ""}" data-tour="WTA">WTA</button>
+    </div>
+    <div class="tabs">
+      <button class="tab ${state.boardTab === "all" ? "on" : ""}" data-span="all" ${state.boardTour === "WTA" ? "disabled" : ""}>All-time</button>
+      <button class="tab ${state.boardTab === "week" ? "on" : ""}" data-span="week" ${state.boardTour === "WTA" ? "disabled" : ""}>This week</button>
+    </div>
+    ${list}
+    <button class="btn" id="board-back">Back</button>
+  </section>`;
+  viewEl.querySelectorAll("[data-tour]").forEach((btn) => {
+    btn.onclick = () => {
+      state.boardTour = btn.dataset.tour;
+      if (state.boardTour === "ATP") refreshBoard();
+      else renderBoard();
+    };
+  });
+  viewEl.querySelectorAll("[data-span]").forEach((btn) => {
+    btn.onclick = () => { state.boardTab = btn.dataset.span; renderBoard(); };
+  });
+  document.getElementById("board-back").onclick = () => {
+    state.view = state.result ? "result" : "draft";
+    render();
+  };
 }
 
 function comparisonRows(result, rate) {
@@ -718,8 +880,48 @@ async function shareResult(result) {
   }
 }
 
+async function sendToBoard() {
+  const result = state.result;
+  const input = document.getElementById("name-input");
+  const name = input ? input.value.trim().replace(/\s+/g, " ") : "";
+  if (!result || name.length < 1 || name.length > 20) {
+    toast("Enter a name, up to 20 characters");
+    return;
+  }
+  const button = document.getElementById("send-btn");
+  if (button) button.disabled = true;
+  try {
+    const sent = await submitScore({
+      name,
+      score: result.seasonScore,
+      wins: result.wins,
+      losses: result.losses,
+      slams: result.slamsWon,
+      masters: result.mastersWon,
+      record: `${result.wins}-${result.losses}`,
+      resultId: result.id,
+      build: (result.slots || []).map((slot) => ({
+        attr: slot.attr,
+        player: slot.name,
+        era: slot.era,
+        surface: slot.surface,
+        rating: slot.rating,
+      })),
+    });
+    result.submitted = true;
+    persist();
+    state.sheet = null;
+    render();
+    toast(sent.testName ? "Saved. Test names stay off the board." : "Score submitted");
+  } catch (error) {
+    if (button) button.disabled = false;
+    toast("Couldn’t reach the leaderboard");
+    console.error(error);
+  }
+}
+
 function shareText(result) {
-  const lines = ["Tennis Draft", result.headline, "", "Build"];
+  const lines = ["Tennis Draft", `${result.seasonScore ?? ""} · ${result.scoreLabel || ""}`.trim(), result.headline, "", "Build"];
   for (const slot of result.slots || []) {
     lines.push(`${attrMeta(slot.attr).name} ${slot.rating} — ${slot.name} (${slot.era}), ${slot.surface.toLowerCase()}`);
   }
@@ -738,6 +940,9 @@ function frame() {
 
 function iconGear() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg>`;
+}
+function iconTrophy() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v3M9 20h6M10 17h4"/></svg>`;
 }
 function iconClock() {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>`;
