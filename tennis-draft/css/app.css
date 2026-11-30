@@ -112,6 +112,37 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   display: grid; place-items: center;
 }
 .icon-btn svg { width: 18px; height: 18px; }
+.me-btn { padding: 0; overflow: hidden; border-radius: 50%; }
+.me-btn .avatar-svg, .me-btn .avatar-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.signin-offer {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px; display: grid; gap: 8px; min-width: 0;
+}
+.signin-offer p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.signin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.signin-actions .btn { height: 40px; padding: 0 14px; }
+.btn.quiet { color: var(--muted); }
+.profile { display: grid; gap: 14px; align-content: start; min-width: 0; max-width: 720px; margin: 0 auto; }
+.profile-head { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.profile-avatar { width: 72px; height: 72px; flex: none; }
+.profile-avatar .avatar-svg, .profile-avatar .avatar-img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; display: block; }
+.profile-name { margin: 0; font-size: 28px; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+.profile-edit { display: grid; gap: 8px; min-width: 0; }
+.avatar-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatar-pick {
+  width: 44px; height: 44px; padding: 0; border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--line); background: transparent;
+}
+.avatar-pick .avatar-svg { width: 44px; height: 44px; display: block; }
+.avatar-pick.on { border-color: var(--ball); box-shadow: 0 0 0 1px var(--ball); }
+.recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.recent li { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.recent span { color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.board-name {
+  text-align: left; background: none; border: 0; padding: 0; min-width: 0;
+  font-weight: 700;
+}
+button.board-name:disabled { cursor: default; }
 .header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: 1 1 auto; min-width: 0; }
 .theme-switch {
   display: inline-flex; align-items: center; gap: 1px; padding: 2px; flex: none;

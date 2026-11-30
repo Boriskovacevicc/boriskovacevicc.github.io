@@ -1,26 +1,15 @@
 // ATP / WTA leaderboard on the existing boki-games Firebase project.
 // Anonymous sign-in is already enabled. WTA is accepted by the rules and
 // reserved in the UI; this build only submits ATP scores.
-//
-// The public web config matches shared/store.config.js. It is not a secret.
 
-const SDK = "https://www.gstatic.com/firebasejs/11.10.0";
+import { cloud, currentUid as cloudUid } from "./cloud.js";
+
 const COLLECTION = "tennisDraftScores";
 const CACHE_KEY = "tennis-draft-board-v1";
 const NAME_KEY = "tennis-draft-player-name";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAFwL_ldrdUFjy6oSAuaen79GCQfPDo86Y",
-  authDomain: "boki-games.firebaseapp.com",
-  projectId: "boki-games",
-  storageBucket: "boki-games.firebasestorage.app",
-  messagingSenderId: "1075568553770",
-  appId: "1:1075568553770:web:584e91ed74d4f5a24d3853",
-};
-
 export const TOURS = ["ATP", "WTA"];
 
-let boot = null;
 let db = null;
 let fs = null;
 let uid = null;
@@ -69,26 +58,11 @@ export function startOfUtcWeek(now = new Date()) {
 }
 
 async function ensure() {
-  if (boot) return boot;
-  boot = (async () => {
-    const { initializeApp, getApps } = await import(`${SDK}/firebase-app.js`);
-    const { getAuth, signInAnonymously } = await import(`${SDK}/firebase-auth.js`);
-    fs = await import(`${SDK}/firebase-firestore.js`);
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    try {
-      db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache() });
-    } catch {
-      db = fs.getFirestore(app);
-    }
-    const auth = getAuth(app);
-    const cred = await signInAnonymously(auth);
-    uid = cred.user.uid;
-    return true;
-  })().catch((error) => {
-    boot = null;
-    throw error;
-  });
-  return boot;
+  const ready = await cloud();
+  db = ready.db;
+  fs = ready.fs;
+  uid = ready.uid;
+  return true;
 }
 
 function rowFromDoc(docSnap) {
@@ -191,5 +165,5 @@ export async function submitScore(entry) {
 }
 
 export function currentUid() {
-  return uid;
+  return uid || cloudUid();
 }
