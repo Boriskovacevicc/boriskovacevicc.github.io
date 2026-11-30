@@ -231,6 +231,8 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
 }
 .pcard {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
   grid-template-areas:
@@ -245,6 +247,33 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   border-radius: 14px;
   padding: 8px;
   min-height: 68px;
+}
+.pcard > :not(.flag-field):not(.flag-wash):not(.flag-sheen),
+.build-card > :not(.flag-field):not(.flag-wash):not(.flag-sheen) { position: relative; z-index: 2; }
+.flag-field, .flag-wash, .flag-sheen { position: absolute; inset: 0; pointer-events: none; }
+.flag-field {
+  inset: -8%;
+  background: var(--flag) center / cover no-repeat;
+  opacity: 0.95;
+  filter: saturate(1.15);
+  transform: scale(1.04);
+  z-index: 0;
+}
+.flag-wash {
+  z-index: 1;
+  background: linear-gradient(100deg, var(--card) 0%, color-mix(in srgb, var(--card) 86%, transparent) 46%, color-mix(in srgb, var(--card) 76%, transparent) 100%);
+}
+.flag-sheen {
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,0.28) 50%, transparent 58%);
+  transform: translate3d(-120%, 0, 0);
+  animation: flag-sheen 5.6s ease-in-out infinite;
+  mix-blend-mode: soft-light;
+}
+@keyframes flag-sheen {
+  0% { transform: translate3d(-130%, 0, 0); opacity: 0.25; }
+  45% { opacity: 0.85; }
+  100% { transform: translate3d(130%, 0, 0); opacity: 0.25; }
 }
 .pcard:active { transform: scale(0.985); }
 .pcard.deal { animation: deal 460ms cubic-bezier(.16,.84,.32,1) both; }
@@ -361,20 +390,45 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
 .sim {
   position: fixed; inset: 0; z-index: 25;
   display: grid; place-items: center;
-  background: rgba(8, 17, 13, 0.94);
+  overflow: hidden;
+  background: #08110d;
   padding: calc(24px + var(--safe-t)) calc(24px + var(--safe-r)) calc(24px + var(--safe-b)) calc(24px + var(--safe-l));
+  cursor: pointer;
 }
-.sim-card { width: min(420px, 100%); text-align: center; }
-.sim-ball {
-  width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 16px;
-  background: radial-gradient(circle at 35% 32%, var(--ball-2), var(--ball) 60%, #b6cc3e);
-  animation: bounce 0.7s ease-in-out infinite;
+.aurora, .sim-wave { position: absolute; inset: 0; pointer-events: none; }
+.aurora { inset: -18%; filter: blur(36px); }
+.aurora i {
+  position: absolute; width: 52%; height: 52%; border-radius: 50%;
+  opacity: 0.72; will-change: transform;
+  animation: aurora-drift 7s ease-in-out infinite alternate;
 }
-.sim-kicker { letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); font-size: 12px; margin: 0 0 8px; }
-.sim-event { font-size: 28px; font-weight: 800; letter-spacing: -0.04em; margin: 0; min-height: 1.2em; }
-.sim-sub { color: var(--muted); min-height: 1.3em; margin: 6px 0 16px; }
-.sim-bar { height: 4px; border-radius: 99px; background: #1c3127; overflow: hidden; }
-.sim-bar span { display: block; height: 100%; width: 0; background: var(--ball); }
+.aurora i:nth-child(1) { background: #dff25a; left: -8%; top: 6%; }
+.aurora i:nth-child(2) { background: #3dba6e; right: -12%; top: 12%; animation-duration: 9s; }
+.aurora i:nth-child(3) { background: #6aa2ff; left: 22%; bottom: -16%; animation-duration: 8s; }
+.aurora i:nth-child(4) { background: #f6ffb0; right: 12%; bottom: 4%; width: 34%; height: 34%; animation-duration: 6.5s; opacity: 0.45; }
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(10%, -8%, 0) scale(1.18); }
+}
+.sim-wave {
+  background: linear-gradient(100deg, transparent 30%, rgba(223, 242, 90, 0.28) 50%, transparent 70%);
+  transform: translate3d(-70%, 0, 0);
+  animation: sim-sweep 5s linear forwards;
+}
+@keyframes sim-sweep {
+  to { transform: translate3d(70%, 0, 0); }
+}
+.sim-card { position: relative; z-index: 1; width: min(640px, 100%); text-align: center; }
+.sim-skip {
+  position: absolute; z-index: 2; top: calc(16px + var(--safe-t)); right: calc(16px + var(--safe-r));
+  height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 70%, transparent);
+  color: var(--ink); font-weight: 700; cursor: pointer;
+}
+.sim-kicker { letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); font-size: 13px; margin: 0 0 10px; }
+.sim-event { font-size: clamp(36px, 6vw, 72px); font-weight: 800; letter-spacing: -0.045em; margin: 0; min-height: 1.15em; }
+.sim-sub { color: var(--muted); min-height: 1.3em; margin: 8px 0 0; font-size: 18px; }
+.sim-record { margin: 18px 0 0; font-size: clamp(48px, 8vw, 96px); font-weight: 800; letter-spacing: -0.06em; color: var(--accent-text); }
 
 .result { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; width: 100%; }
 .result-lead, .result-detail { display: grid; gap: 14px; align-content: start; min-width: 0; }
@@ -412,6 +466,9 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px;
 }
 .build div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: var(--card); border-radius: 12px; padding: 8px 10px;
   display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
   min-width: 0;
@@ -646,13 +703,13 @@ details[open] summary::after { content: "▴"; }
   .cards { flex: 1; align-content: start; }
   .result {
     grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
-    max-width: 1200px;
+    max-width: 1440px;
     align-items: start;
   }
   .row-actions { grid-column: 1 / -1; }
-  .board { max-width: 960px; gap: 10px; }
-  .board-row { padding: 12px 18px; }
-  .board-score { font-size: 26px; }
+  .board { max-width: 1440px; gap: 12px; }
+  .board-row { padding: 14px 20px; }
+  .board-score { font-size: 1.7rem; }
   .sheet {
     left: 50%; right: auto; bottom: auto; top: 50%;
     transform: translate(-50%, -50%);
@@ -668,6 +725,45 @@ details[open] summary::after { content: "▴"; }
   to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 }
 
+@media (min-width: 1100px) {
+  html { font-size: clamp(17px, 0.42vw + 12.5px, 22px); }
+  .top { width: min(1440px, 100%); margin-inline: auto; padding-left: 8px; padding-right: 8px; }
+  .brand-name { font-size: 1.55rem; }
+  .view { padding: 20px 28px 28px; }
+  .draft {
+    max-width: 1440px;
+    gap: 28px;
+    grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  }
+  .slot { padding: 12px 14px; min-height: 64px; }
+  .slot-k { font-size: 0.78rem; }
+  .slot-v { font-size: 1.65rem; }
+  .cards { gap: 14px; }
+  .pcard { min-height: 108px; padding: 16px 18px; border-radius: 18px; }
+  .pcard-name { font-size: 1.08rem; }
+  .pcard-rate { font-size: 2rem; }
+  .mono { width: 46px; height: 46px; font-size: 15px; }
+  .pcard { grid-template-columns: 46px minmax(0, 1fr) auto; }
+  .stage { padding: 16px; border-radius: 22px; }
+  .result { gap: 22px; }
+  .result-lead, .result-detail { gap: 18px; }
+  .score-num { font-size: clamp(96px, 7vw, 148px); }
+  .score-label { font-size: 1.25rem; }
+  .headline { font-size: 1.15rem; }
+  .stat { padding: 16px 16px 18px; border-radius: 18px; }
+  .stat b { font-size: 2.5rem; }
+  .rank-line { font-size: 1.7rem; }
+  .build { gap: 10px; }
+  .build div { padding: 12px 14px; border-radius: 14px; }
+  .icon-btn { width: 46px; height: 46px; }
+  .theme-switch button { width: 36px; height: 36px; }
+}
+@media (min-width: 1600px) {
+  .pcard { min-height: 124px; }
+  .cards { gap: 18px; }
+  .draft { gap: 36px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -675,6 +771,8 @@ details[open] summary::after { content: "▴"; }
     transition-duration: 0.01ms !important;
   }
   .era-window::before, .era-window::after { display: none; }
+  .flag-sheen, .aurora i, .sim-wave { animation: none; }
+  .flag-sheen, .sim-wave { opacity: 0; }
 }
 
 @media (max-height: 740px) {
@@ -788,7 +886,8 @@ html[data-theme="light"] .stage,
 html[data-theme="light"] .era-window,
 html[data-theme="light"] .name-field,
 html[data-theme="light"] .sim { background: var(--card); color: var(--ink); }
-html[data-theme="light"] .sim { background: rgba(246, 244, 239, 0.96); }
+html[data-theme="light"] .sim { background: #f6f4ef; }
+html[data-theme="light"] .aurora i { opacity: 0.4; }
 html[data-theme="light"] .sheet,
 html[data-theme="light"] .info-pop { background: #fffdf8; }
 html[data-theme="light"] .ad-slot {

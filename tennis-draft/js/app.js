@@ -35,7 +35,17 @@ const COUNTRY = {
   NED: "Netherlands", BRA: "Brazil", UKR: "Ukraine", BUL: "Bulgaria", BEL: "Belgium",
   GRE: "Greece", PER: "Peru", ROU: "Romania", MEX: "Mexico", IND: "India", SVK: "Slovakia",
   CYP: "Cyprus", THA: "Thailand", JPN: "Japan", LAT: "Latvia", NOR: "Norway", DEN: "Denmark",
-  GEO: "Georgia", URS: "Soviet Union",
+  GEO: "Georgia", URS: "Soviet Union", YUG: "Yugoslavia", TCH: "Czechoslovakia",
+  CSK: "Czechoslovakia", FRG: "West Germany", GDR: "East Germany", DDR: "East Germany",
+};
+const FLAG_FILE = {
+  USA: "us", ESP: "es", FRA: "fr", AUS: "au", SWE: "se", ARG: "ar", CZE: "cz",
+  GER: "de", FRG: "de", RUS: "ru", GBR: "gb", ITA: "it", CRO: "hr", SUI: "ch",
+  RSA: "za", SRB: "rs", ECU: "ec", POL: "pl", AUT: "at", CHI: "cl", CAN: "ca",
+  NED: "nl", BRA: "br", UKR: "ua", BUL: "bg", BEL: "be", GRE: "gr", PER: "pe",
+  ROU: "ro", MEX: "mx", IND: "in", SVK: "sk", CYP: "cy", THA: "th", JPN: "jp",
+  LAT: "lv", NOR: "no", DEN: "dk", GEO: "ge", URS: "su", YUG: "yu", TCH: "cz",
+  CSK: "cz", GDR: "dd", DDR: "dd",
 };
 const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", "#3a3424", "#16382f"];
 const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
@@ -123,11 +133,20 @@ function ink(name) {
   return INKS[h % INKS.length];
 }
 
-function flagHTML(code) {
+function flagFile(code) {
+  if (FLAG_FILE[code]) return FLAG_FILE[code];
   const iso = ISO[code];
-  if (!iso) return `<span class="flag-fallback">${esc(code || "")}</span>`;
-  const emoji = [...iso].map((c) => String.fromCodePoint(127397 + c.charCodeAt(0))).join("");
-  return `<span aria-hidden="true">${emoji}</span>`;
+  return iso ? iso.toLowerCase() : "";
+}
+
+function flagStyle(code) {
+  const file = flagFile(code);
+  if (!file) return "";
+  return `--flag:url('../flags/4x3/${file}.svg')`;
+}
+
+function flagLayers() {
+  return `<span class="flag-field" aria-hidden="true"></span><span class="flag-wash" aria-hidden="true"></span><span class="flag-sheen" aria-hidden="true"></span>`;
 }
 
 function attrMeta(key) {
@@ -472,12 +491,13 @@ function cardHTML(card, index, deal) {
   const player = playerOf(card.playerId);
   const key = ATTRS[state.draft.active];
   const rating = player.surface[card.surface][key];
-  const delay = deal && !reduceMotion ? `style="animation-delay:${index * 42}ms"` : "";
   const line = achievementLine(player.name);
-  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" data-player-id="${esc(card.playerId)}" data-surface="${esc(card.surface)}" data-attr="${esc(key)}" ${delay} aria-label="${esc(`${player.name}, ${card.surface}, ${rating}. ${line}`)}">
+  const style = [flagStyle(player.country), deal && !reduceMotion ? `animation-delay:${index * 42}ms` : ""].filter(Boolean).join(";");
+  return `<button class="pcard ${deal && !reduceMotion ? "deal" : ""}" data-card="${index}" data-player-id="${esc(card.playerId)}" data-surface="${esc(card.surface)}" data-attr="${esc(key)}" style="${style}" aria-label="${esc(`${player.name}, ${player.country}, ${card.surface}, ${rating}. ${line}`)}">
+    ${flagLayers()}
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
-    <span class="pcard-meta">${flagHTML(player.country)} <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
+    <span class="pcard-meta"><span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
     <strong class="pcard-rate ${rating >= 94 ? "hot" : ""}">${rating}</strong>
   </button>`;
 }
@@ -602,7 +622,7 @@ function pickHTML(cardIndex) {
       <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
       <div>
         <div class="who">${esc(player.name)}</div>
-        <div class="who-sub">${flagHTML(player.country)} ${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
+        <div class="who-sub">${esc(COUNTRY[player.country] || player.country)} · ${esc(player.era)} · ${esc(player.style)}</div>
         ${achievementLine(player.name) ? `<p class="achieve">${achievementHTML(player.name)}</p>` : ""}
       </div>
     </div>
@@ -741,23 +761,59 @@ async function startSim() {
   result.date = new Date().toISOString();
   result.computeMs = Math.round(performance.now() - t0);
   state.pending = result;
-  const hold = reduceMotion ? 420 : 2600;
+  const hold = reduceMotion ? 480 : 5000;
   const started = performance.now();
-  const events = result.tournaments;
+  const marks = runningMarks(result.tournaments);
   const tick = () => {
     const p = Math.min(1, (performance.now() - started) / hold);
-    const idx = Math.min(events.length - 1, Math.floor(p * events.length));
-    const row = events[idx];
+    const idx = Math.min(marks.length - 1, Math.floor(p * marks.length));
+    const row = marks[idx];
     const name = document.getElementById("sim-event");
     const sub = document.getElementById("sim-sub");
-    const bar = document.getElementById("sim-bar-fill");
-    if (name) name.textContent = row.name;
-    if (sub) sub.textContent = simLine(row);
-    if (bar) bar.style.width = `${Math.round(p * 100)}%`;
+    const record = document.getElementById("sim-record");
+    if (name && row) name.textContent = row.name;
+    if (sub && row) sub.textContent = row.line;
+    if (record && row) record.textContent = `${row.w}–${row.l}`;
     if (p < 1) state.simTimer = requestAnimationFrame(tick);
     else finishSim();
   };
+  const overlay = document.getElementById("sim-overlay");
+  if (overlay) overlay.onclick = () => skipSim();
   state.simTimer = requestAnimationFrame(tick);
+}
+
+function eventTally(row) {
+  if (!row || row.skipped || row.round === "DNQ") return { w: 0, l: 0 };
+  if (row.tier === "F" && row.rr) {
+    const [rw, rl] = String(row.rr).split("-").map((n) => Number(n) || 0);
+    let w = rw;
+    let l = rl;
+    if (row.round === "W") w += 2;
+    else if (row.round === "F") { w += 1; l += 1; }
+    else if (row.round === "SF") l += 1;
+    return { w, l };
+  }
+  const matches = Number(row.matches) || 0;
+  if (row.round === "W") return { w: matches, l: 0 };
+  return { w: Math.max(0, matches - 1), l: matches > 0 ? 1 : 0 };
+}
+
+function runningMarks(events) {
+  let w = 0;
+  let l = 0;
+  return events.map((row) => {
+    const add = eventTally(row);
+    w += add.w;
+    l += add.l;
+    return { name: row.name, line: simLine(row), w, l };
+  });
+}
+
+function skipSim() {
+  if (!state.pending) return;
+  if (state.simTimer) cancelAnimationFrame(state.simTimer);
+  state.simTimer = null;
+  finishSim();
 }
 
 function simLine(row) {
@@ -769,6 +825,7 @@ function simLine(row) {
 
 function finishSim() {
   const result = state.pending;
+  if (!result) return;
   state.pending = null;
   state.busy = false;
   state.result = result;
@@ -791,13 +848,15 @@ function renderSim() {
     overlay.className = "sim";
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-live", "polite");
-    overlay.innerHTML = `<div class="sim-card">
-      <div class="sim-ball" aria-hidden="true"></div>
-      <p class="sim-kicker">Simulating your season</p>
-      <p class="sim-event" id="sim-event">Australian Open</p>
-      <p class="sim-sub" id="sim-sub"></p>
-      <div class="sim-bar" aria-hidden="true"><span id="sim-bar-fill"></span></div>
-    </div>`;
+    overlay.innerHTML = `<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="sim-wave" aria-hidden="true"></div>
+      <button type="button" class="sim-skip" id="sim-skip">Skip</button>
+      <div class="sim-card">
+        <p class="sim-kicker">The season</p>
+        <p class="sim-event" id="sim-event">Australian Open</p>
+        <p class="sim-sub" id="sim-sub"></p>
+        <p class="sim-record" id="sim-record">0–0</p>
+      </div>`;
     document.body.appendChild(overlay);
   }
 }
@@ -825,7 +884,7 @@ function renderResult() {
   }
   const scored = { score: r.seasonScore ?? 0, label: r.scoreLabel || "Rough year", parts: r.scoreParts };
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
-  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}"><span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
+  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
     <div class="result-lead">
       <p class="kicker">Season complete</p>
