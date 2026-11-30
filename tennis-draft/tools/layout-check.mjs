@@ -151,6 +151,13 @@ for (const scheme of SCHEMES) {
     await prepare(page, save);
     await page.waitForSelector(".score-num");
     await measure(page, `${tag} result`);
+    if ((width === 384 && height === 824) || (width === 1366 && height === 768)) {
+      await page.waitForSelector("#signin-offer");
+      if (await page.locator("#fb-btn").count()) failures.push(`${tag} facebook button is visible`);
+      if (!(await page.locator("#google-btn").count())) failures.push(`${tag} google button is missing`);
+      if (!(await page.locator("#email-btn").count())) failures.push(`${tag} email link button is missing`);
+      await measure(page, `${tag} signin`);
+    }
     if (width >= 1024 && height > 520) {
       const cols = await page.evaluate(() => getComputedStyle(document.querySelector(".result")).gridTemplateColumns.split(" ").length);
       if (cols < 2) failures.push(`${tag} result is not two columns`);
@@ -172,6 +179,13 @@ for (const scheme of SCHEMES) {
     await prepare(page, { ...save, screen: "draft", resultId: null, draft: save.draft });
     await page.waitForSelector(".slot");
     await measure(page, `${tag} draft`);
+    if ((width === 384 && height === 824) || (width === 1366 && height === 768)) {
+      await page.click("#me-btn");
+      await page.waitForSelector(".profile");
+      await measure(page, `${tag} profile`);
+      await page.click("#profile-back");
+      await page.waitForSelector(".slot");
+    }
     if ((width === 384 && height === 824) || (width === 1366 && height === 768)) {
       await checkChrome(page, tag, scheme);
     }

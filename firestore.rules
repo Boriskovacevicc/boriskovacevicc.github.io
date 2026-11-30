@@ -178,6 +178,144 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // 6–0 6–0 profiles. A player writes only their own user doc.
+    // Stats move in one direction: one more game, totalScore grows by lastScore,
+    // bestScore never falls. Chosen names are 3–20 characters of letters,
+    // numbers, spaces, underscores and full stops. Profanity is filtered in
+    // the client; these rules enforce length, charset, reserved words and
+    // the one-change-a-week clock. Photo upload is not a field yet.
+    match /users/{id} {
+      function whole(n, max) {
+        return (n is int || n is float) && n >= 0 && n <= max;
+      }
+      function nameOk(n) {
+        return n is string
+          && n.size() >= 3
+          && n.size() <= 20
+          && n.matches('^[A-Za-z0-9][A-Za-z0-9._ ]{1,18}[A-Za-z0-9]$')
+          && !n.matches('(?i)^(admin|administrator|moderator|mod|official|atp|wta|cursor|support|staff|system|boki|bokigames|root|owner|helpdesk|help)$');
+      }
+      function guestName(n) {
+        return n is string && n.matches('^Player [0-9]{5,6}$');
+      }
+      function avatarOk(a) {
+        return a is map
+          && a.keys().hasOnly(['kind', 'id'])
+          && a.kind in ['builtin', 'provider']
+          && a.id is string
+          && a.id.size() >= 1
+          && a.id.size() <= 24
+          && a.id.matches('^[A-Za-z0-9-]{1,24}$');
+      }
+      function userShape(data) {
+        return data.uid == id
+          && (nameOk(data.displayName) || guestName(data.displayName))
+          && data.nameLower is string
+          && data.nameLower.size() >= 3
+          && data.nameLower.size() <= 20
+          && data.nameLower.matches('^[a-z0-9][a-z0-9._ ]{1,18}[a-z0-9]$')
+          && avatarOk(data.avatar)
+          && data.provider in ['anonymous', 'google', 'facebook', 'email']
+          && (data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 500 && data.photoURL.matches('^https://.+')))
+          && data.createdAt is timestamp
+          && (data.nameChangedAt == null || data.nameChangedAt is timestamp)
+          && whole(data.games, 100000)
+          && whole(data.totalScore, 10000000)
+          && whole(data.bestScore, 100)
+          && whole(data.bestSlams, 4)
+          && whole(data.bestMasters, 9)
+          && whole(data.lastScore, 100)
+          && data.bestRecord is string
+          && data.bestRecord.size() <= 12
+          && data.recent is list
+          && data.recent.size() <= 8
+          && data.keys().hasOnly([
+            'uid', 'displayName', 'nameLower', 'avatar', 'provider', 'photoURL',
+            'createdAt', 'nameChangedAt', 'games', 'totalScore', 'bestScore',
+            'bestSlams', 'bestMasters', 'bestRecord', 'lastScore', 'recent'
+          ]);
+      }
+      function statsSame() {
+        return request.resource.data.games == resource.data.games
+          && request.resource.data.totalScore == resource.data.totalScore
+          && request.resource.data.bestScore == resource.data.bestScore
+          && request.resource.data.bestSlams == resource.data.bestSlams
+          && request.resource.data.bestMasters == resource.data.bestMasters
+          && request.resource.data.bestRecord == resource.data.bestRecord
+          && request.resource.data.lastScore == resource.data.lastScore
+          && request.resource.data.recent == resource.data.recent;
+      }
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && id == request.auth.uid
+        && userShape(request.resource.data)
+        && request.resource.data.games == 0
+        && request.resource.data.totalScore == 0
+        && request.resource.data.bestScore == 0
+        && request.resource.data.lastScore == 0
+        && request.resource.data.bestSlams == 0
+        && request.resource.data.bestMasters == 0
+        && request.resource.data.recent.size() == 0
+        && request.resource.data.nameChangedAt == null
+        && (
+          (request.resource.data.provider == 'anonymous'
+            && guestName(request.resource.data.displayName)
+            && request.resource.data.photoURL == null)
+          || (request.resource.data.provider in ['google', 'facebook', 'email']
+            && (nameOk(request.resource.data.displayName) || guestName(request.resource.data.displayName)))
+        );
+      allow update: if signedIn()
+        && id == request.auth.uid
+        && userShape(request.resource.data)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (request.resource.data.displayName == resource.data.displayName
+            && request.resource.data.nameLower == resource.data.nameLower
+            && request.resource.data.avatar == resource.data.avatar
+            && request.resource.data.provider == resource.data.provider
+            && request.resource.data.photoURL == resource.data.photoURL
+            && request.resource.data.nameChangedAt == resource.data.nameChangedAt
+            && request.resource.data.games == resource.data.games + 1
+            && request.resource.data.totalScore == resource.data.totalScore + request.resource.data.lastScore
+            && request.resource.data.bestScore == (
+              request.resource.data.lastScore > resource.data.bestScore
+                ? request.resource.data.lastScore
+                : resource.data.bestScore
+            )
+            && request.resource.data.recent.size() <= resource.data.recent.size() + 1
+            && (
+              request.resource.data.lastScore < resource.data.bestScore
+                ? (request.resource.data.bestRecord == resource.data.bestRecord
+                  && request.resource.data.bestSlams == resource.data.bestSlams
+                  && request.resource.data.bestMasters == resource.data.bestMasters)
+                : true
+            ))
+          || (statsSame()
+            && (request.resource.data.displayName == resource.data.displayName
+              || (nameOk(request.resource.data.displayName)
+                && !request.resource.data.displayName.matches('(?i)^player +[0-9]{5,6}$')
+                && (resource.data.nameChangedAt == null
+                  || request.time > resource.data.nameChangedAt + duration.value(7, 'd'))
+                && request.resource.data.nameChangedAt == request.time))
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /usernames/{nameId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && nameId.size() >= 3
+        && nameId.size() <= 20
+        && nameId.matches('^[a-z0-9][a-z0-9._ ]{1,18}[a-z0-9]$')
+        && !nameId.matches('^(admin|administrator|moderator|mod|official|atp|wta|cursor|support|staff|system|boki|bokigames|root|owner|helpdesk|help)$');
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
     // Short-lived connection checks. The site deletes these itself.
     match /diagnostics/{id} {
       allow read, create, delete: if signedIn() && id.matches('^diag-[A-Za-z0-9_-]{1,40}$');

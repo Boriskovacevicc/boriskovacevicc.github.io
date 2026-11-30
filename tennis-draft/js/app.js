@@ -1,4 +1,5 @@
 import { achievementLine } from "./achievements.js";
+import { avatarFiles, avatarId, avatarMarkup, refreshAvatarList } from "./avatars.js";
 import {
   currentUid,
   isTestName,
@@ -7,6 +8,20 @@ import {
   rememberedName,
   submitScore,
 } from "./board.js";
+import { nameProblem } from "./names.js";
+import {
+  AUTH_PROVIDERS,
+  cachedProfile,
+  emailLinkNeedsAddress,
+  finishEmailLink,
+  linkSignIn,
+  loadMe,
+  loadProfile,
+  nameCooldown,
+  recordSeasonStats,
+  saveProfile,
+  sendEmailLink,
+} from "./profile.js";
 import {
   ATTRS,
   ATTR_META,
@@ -86,6 +101,13 @@ const state = {
   busy: false,
   rng: seededRng(),
   simTimer: null,
+  me: null,
+  signinDismissed: false,
+  profile: null,
+  profileUid: null,
+  profileFrom: "draft",
+  profileEditing: false,
+  emailLinkPending: false,
 };
 
 function freshDraft() {
@@ -286,8 +308,10 @@ function render() {
   if (state.view === "sim") renderSim();
   else if (state.view === "result") renderResult();
   else if (state.view === "board") renderBoard();
+  else if (state.view === "profile") renderProfile();
   else renderDraft();
   renderSheet();
+  bindEmailFinish();
   bannerEl.hidden = !!state.save.adsRemoved || state.view === "sim";
 }
 
@@ -305,6 +329,7 @@ function renderHeader() {
     <div class="pips" aria-hidden="true">${pips}</div>
     <div class="header-tools">
       ${themeSwitchHTML()}
+      <button class="icon-btn me-btn" id="me-btn" aria-label="Your profile">${avatarMarkup(state.me)}</button>
       <button class="icon-btn" id="info-btn" aria-label="How to play">${iconInfo()}</button>
       <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
       <button class="icon-btn" id="hist-btn" aria-label="Past seasons">${iconClock()}</button>
@@ -315,6 +340,7 @@ function renderHeader() {
   document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
   document.getElementById("info-btn").onclick = openInfo;
+  document.getElementById("me-btn").onclick = () => openProfile(state.me && state.me.uid);
   headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
   });
@@ -438,7 +464,7 @@ function renderDraft() {
     </div>`;
   }
 
-  viewEl.innerHTML = `<section class="draft"><div class="slots">${slots}</div>${stage}</section>`;
+  viewEl.innerHTML = `<section class="draft">${emailPendingHTML()}<div class="slots">${slots}</div>${stage}</section>`;
   viewEl.querySelectorAll("[data-slot]").forEach((btn) => {
     btn.onclick = () => openSlot(Number(btn.dataset.slot));
   });
@@ -663,11 +689,14 @@ function bars(player, surface, key) {
 }
 
 function submitHTML() {
-  const name = rememberedName();
+  const name = state.me ? state.me.displayName : rememberedName();
+  const field = state.me
+    ? `<p class="who-sub">Posting as ${esc(name)}</p>`
+    : `<input class="name-field" id="name-input" maxlength="20" autocomplete="name" value="${esc(name)}" placeholder="Your name" />`;
   return `${handle()}
     <div class="who">Submit score</div>
-    <p class="fine">Your name is saved on this device. 1 to 20 characters. A name containing “test” is stored but left off the board.</p>
-    <input class="name-field" id="name-input" maxlength="20" autocomplete="name" value="${esc(name)}" placeholder="Your name" />
+    <p class="fine">The board shows your display name. A name containing “test” is stored but left off the board.</p>
+    ${field}
     <div class="stack" style="margin-top:12px">
       <button class="btn primary" id="send-btn">Submit ${state.result ? state.result.seasonScore : ""}</button>
       <button class="btn" id="close-btn">Close</button>
@@ -886,6 +915,7 @@ function renderResult() {
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
   const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
+    ${emailPendingHTML()}
     <div class="result-lead">
       <p class="kicker">Season complete</p>
       <div class="score-hero">
@@ -912,6 +942,7 @@ function renderResult() {
         ${r.tournaments.map(stopHTML).join("")}
       </details>
     </div>
+    ${signInOfferHTML()}
     <div class="row-actions">
       <button class="btn" id="again-btn">Play again</button>
       <button class="btn" id="submit-btn">${r.submitted ? "Submitted" : "Submit score"}</button>
@@ -922,6 +953,7 @@ function renderResult() {
   document.getElementById("share-btn").onclick = () => shareResult(r);
   const submit = document.getElementById("submit-btn");
   if (submit) submit.onclick = () => openSubmit(r);
+  bindSignInOffer();
   if (animate) {
     state.animatedScoreId = r.id;
     animateScore(document.getElementById("score-num"), scored.score);
@@ -956,6 +988,237 @@ function animateScore(el, target) {
     if (t < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+}
+
+function signInOfferHTML() {
+  const guest = !state.me || state.me.anonymous || state.me.local;
+  if (!guest || state.signinDismissed) return "";
+  const facebook = AUTH_PROVIDERS.facebook
+    ? `<button class="btn" id="fb-btn" type="button">Facebook</button>`
+    : "";
+  return `<aside class="signin-offer" id="signin-offer">
+    <p>Sign in to save your stats. You can keep playing either way.</p>
+    <div class="signin-actions">
+      <button class="btn" id="google-btn" type="button">Google</button>
+      ${facebook}
+      <button class="btn quiet" id="signin-dismiss" type="button">Not now</button>
+    </div>
+    ${AUTH_PROVIDERS.email ? `<form class="email-link" id="email-link">
+      <input class="name-field" id="email-link-input" type="email" autocomplete="email" placeholder="Email" required />
+      <button class="btn" id="email-btn" type="submit">Email me a link</button>
+    </form>` : ""}
+  </aside>`;
+}
+
+function bindSignInOffer() {
+  const dismiss = document.getElementById("signin-dismiss");
+  if (dismiss) {
+    dismiss.onclick = () => {
+      state.signinDismissed = true;
+      const card = document.getElementById("signin-offer");
+      if (card) card.remove();
+    };
+  }
+  const google = document.getElementById("google-btn");
+  if (google) google.onclick = () => startSignIn("google", google);
+  const facebook = document.getElementById("fb-btn");
+  if (facebook) facebook.onclick = () => startSignIn("facebook", facebook);
+  const email = document.getElementById("email-link");
+  if (email) {
+    email.onsubmit = (event) => {
+      event.preventDefault();
+      const input = document.getElementById("email-link-input");
+      sendMagicLink(input ? input.value : "", document.getElementById("email-btn"));
+    };
+  }
+}
+
+function emailPendingHTML() {
+  if (!state.emailLinkPending) return "";
+  return `<form class="email-link pending" id="email-finish">
+    <p class="fine">Enter the email address that received the sign-in link.</p>
+    <input class="name-field" id="email-finish-input" type="email" autocomplete="email" required />
+    <button class="btn" type="submit">Finish sign-in</button>
+  </form>`;
+}
+
+function bindEmailFinish() {
+  const form = document.getElementById("email-finish");
+  if (!form) return;
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const input = document.getElementById("email-finish-input");
+    try {
+      const result = await finishEmailLink(input ? input.value : "");
+      if (result && result.profile) {
+        state.me = result.profile;
+        state.emailLinkPending = false;
+        state.signinDismissed = true;
+        toast(result.switched ? "Signed in to the account that already used this email" : "Signed in");
+        render();
+      }
+    } catch (error) {
+      toast("Couldn’t finish sign-in");
+      console.error(error);
+    }
+  };
+}
+
+async function sendMagicLink(address, button) {
+  if (button) button.disabled = true;
+  try {
+    await sendEmailLink(address);
+    toast("Check your email for a sign-in link");
+  } catch (error) {
+    if (button) button.disabled = false;
+    toast(error && error.message ? error.message : "Couldn’t send the link");
+  }
+}
+
+async function startSignIn(kind, button) {
+  if (button) button.disabled = true;
+  try {
+    const result = await linkSignIn(kind);
+    if (result.redirect) {
+      toast("Continue in the sign-in window");
+      return;
+    }
+    if (result.profile) state.me = result.profile;
+    state.signinDismissed = true;
+    toast(result.switched ? "Signed in to the account that already used this email" : "Signed in");
+    if (state.view === "result" || state.view === "profile") render();
+    else renderHeader();
+  } catch (error) {
+    if (button) button.disabled = false;
+    if (error && error.code === "auth/popup-closed-by-user") return;
+    toast("Couldn’t sign in");
+    console.error(error);
+  }
+}
+
+function openProfile(uid) {
+  state.profileFrom = state.view === "profile" ? state.profileFrom : state.view;
+  state.profileUid = uid || (state.me && state.me.uid) || "local";
+  state.profileMissing = false;
+  state.profile = state.me && state.profileUid === state.me.uid ? state.me : null;
+  state.profileEditing = false;
+  state.view = "profile";
+  render();
+  const requested = state.profileUid;
+  loadProfile(requested).then((profile) => {
+    if (state.view !== "profile" || state.profileUid !== requested) return;
+    if (profile) {
+      state.profile = profile;
+      if (state.me && profile.uid === state.me.uid) state.me = profile;
+    } else state.profileMissing = !state.profile;
+    render();
+  }).catch(() => {
+    if (state.view !== "profile" || state.profileUid !== requested) return;
+    if (!state.profile) state.profileMissing = true;
+    render();
+  });
+}
+
+function renderProfile() {
+  const profile = state.profile;
+  const mine = !!(profile && state.me && profile.uid === state.me.uid) || (!profile && state.profileUid === "local");
+  const shown = profile || (mine ? state.me : null);
+  if (!shown) {
+    viewEl.innerHTML = `<section class="profile"><p class="soon">${state.profileMissing ? "Couldn’t load that profile." : "Loading profile…"}</p><button class="btn" id="profile-back">Back</button></section>`;
+    document.getElementById("profile-back").onclick = closeProfile;
+    return;
+  }
+  const games = shown.games || 0;
+  const average = games ? (shown.totalScore / games).toFixed(1) : "–";
+  const since = shown.createdAt ? when(shown.createdAt) : "this device";
+  const best = shown.bestRecord
+    ? `${esc(shown.bestRecord)}, ${shown.bestSlams}/4 Slams`
+    : "No season posted yet";
+  const recent = (shown.recent || []).map((item) => `<li><b>${item.score}</b><span>${esc(item.record || "")}${item.slams != null ? ` · ${item.slams}/4` : ""}</span></li>`).join("");
+  const cooldown = nameCooldown(shown);
+  const edit = mine && state.profileEditing ? profileEditor(shown, cooldown) : "";
+  viewEl.innerHTML = `<section class="profile">
+    ${emailPendingHTML()}
+    <button class="btn quiet" id="profile-back">Back</button>
+    <div class="profile-head">
+      <div class="profile-avatar">${avatarMarkup(shown)}</div>
+      <div>
+        <h1 class="profile-name">${esc(shown.displayName)}</h1>
+        <p class="fine">Member since ${esc(since)}</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${games}</b><span>Games</span></div>
+      <div class="stat"><b>${average}</b><span>Average</span></div>
+      <div class="stat"><b>${shown.bestScore || 0}</b><span>Best</span></div>
+    </div>
+    <p class="meta-line">Best season ${best}</p>
+    ${recent ? `<h2 class="section-title">Recent scores</h2><ul class="recent">${recent}</ul>` : ""}
+    ${mine && !state.profileEditing ? `<button class="btn" id="profile-edit">Edit profile</button>` : ""}
+    ${edit}
+    ${mine && shown.anonymous ? signInOfferHTML() : ""}
+  </section>`;
+  document.getElementById("profile-back").onclick = closeProfile;
+  const editBtn = document.getElementById("profile-edit");
+  if (editBtn) editBtn.onclick = () => { state.profileEditing = true; render(); };
+  const save = document.getElementById("profile-save");
+  if (save) save.onclick = () => saveOwnProfile(shown);
+  viewEl.querySelectorAll("[data-avatar]").forEach((btn) => {
+    btn.onclick = () => {
+      viewEl.querySelectorAll("[data-avatar]").forEach((item) => item.classList.remove("on"));
+      btn.classList.add("on");
+    };
+  });
+  bindSignInOffer();
+}
+
+function profileEditor(shown, cooldown) {
+  const locked = cooldown > 0;
+  const days = Math.ceil(cooldown / (24 * 60 * 60 * 1000));
+  const picks = avatarFiles().map((file) => {
+    const id = avatarId(file);
+    const sample = { ...shown, avatar: { kind: "builtin", id }, photoURL: null };
+    const on = shown.avatar && shown.avatar.id === id ? "on" : "";
+    return `<button type="button" class="avatar-pick ${on}" data-avatar="${id}" aria-label="Avatar ${id}">${avatarMarkup(sample)}</button>`;
+  }).join("");
+  return `<form class="profile-edit" id="profile-form">
+    <label class="fine" for="profile-name">Display name</label>
+    <input class="name-field" id="profile-name" maxlength="20" value="${esc(shown.displayName)}" ${locked ? "disabled" : ""} />
+    <p class="fine">${locked ? `You can change your name again in ${days} day${days === 1 ? "" : "s"}.` : "3 to 20 characters. Letters, numbers, spaces, underscores and full stops."}</p>
+    <div class="avatar-grid">${picks}</div>
+    <button class="btn primary" id="profile-save" type="button">Save</button>
+  </form>`;
+}
+
+async function saveOwnProfile(shown) {
+  const input = document.getElementById("profile-name");
+  const picked = viewEl.querySelector("[data-avatar].on");
+  const avatarId = picked ? picked.dataset.avatar : (shown.avatar && shown.avatar.id);
+  const avatar = { kind: "builtin", id: avatarId || "01" };
+  const displayName = input ? input.value : shown.displayName;
+  if (displayName.trim() !== shown.displayName) {
+    const problem = nameProblem(displayName);
+    if (problem) {
+      toast(problem);
+      return;
+    }
+  }
+  try {
+    const me = await saveProfile(shown, { displayName, avatar });
+    state.me = me;
+    state.profile = me;
+    state.profileEditing = false;
+    toast("Profile saved");
+    render();
+  } catch (error) {
+    toast(error && error.message ? error.message : "Couldn’t save");
+  }
+}
+
+function closeProfile() {
+  state.view = state.profileFrom === "profile" ? "draft" : (state.profileFrom || "draft");
+  state.profileEditing = false;
+  render();
 }
 
 function openSubmit(result) {
@@ -999,7 +1262,7 @@ function renderBoard() {
     : rows.length
       ? rows.map((row, i) => `<article class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" style="animation-delay:${Math.min(i, 12) * 28}ms">
           <span class="board-rank">${i + 1}</span>
-          <span class="board-name">${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
+          <button class="board-name" type="button" data-uid="${esc(row.uid || "")}" ${row.uid ? "" : "disabled"}>${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></button>
           <span class="board-score">${row.score}</span>
         </article>`).join("")
       : `<p class="soon">${data.offline ? "No saved board on this device yet." : "No scores yet."}</p>`;
@@ -1025,6 +1288,10 @@ function renderBoard() {
   });
   viewEl.querySelectorAll("[data-span]").forEach((btn) => {
     btn.onclick = () => { state.boardTab = btn.dataset.span; renderBoard(); };
+  });
+  viewEl.querySelectorAll(".board-name[data-uid]").forEach((btn) => {
+    if (!btn.dataset.uid) return;
+    btn.onclick = () => openProfile(btn.dataset.uid);
   });
   document.getElementById("board-back").onclick = () => {
     state.view = state.result ? "result" : "draft";
@@ -1125,10 +1392,17 @@ async function shareResult(result) {
 async function sendToBoard() {
   const result = state.result;
   const input = document.getElementById("name-input");
-  const name = input ? input.value.trim().replace(/\s+/g, " ") : "";
+  const name = (state.me ? state.me.displayName : (input ? input.value : "")).trim().replace(/\s+/g, " ");
   if (!result || name.length < 1 || name.length > 20) {
     toast("Enter a name, up to 20 characters");
     return;
+  }
+  if (!state.me) {
+    const problem = nameProblem(name, { allowGenerated: true });
+    if (problem && problem !== "Use 3 to 20 characters") {
+      toast(problem);
+      return;
+    }
   }
   const button = document.getElementById("send-btn");
   if (button) button.disabled = true;
@@ -1151,6 +1425,17 @@ async function sendToBoard() {
       })),
     });
     result.submitted = true;
+    try {
+      const updated = await recordSeasonStats(state.me, {
+        score: result.seasonScore,
+        record: `${result.wins}-${result.losses}`,
+        slams: result.slamsWon,
+        masters: result.mastersWon,
+      });
+      if (updated) state.me = updated;
+    } catch (statsError) {
+      console.error(statsError);
+    }
     persist();
     state.sheet = null;
     render();
@@ -1272,8 +1557,20 @@ async function boot() {
   });
   infoScrim.onclick = closeInfo;
   document.getElementById("info-x").onclick = closeInfo;
+  state.me = cachedProfile();
+  refreshAvatarList().then(() => {
+    if (state.profileEditing) render();
+  }).catch(() => {});
   render();
   requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
+  loadMe().then((me) => {
+    if (!me) return;
+    state.me = me;
+    state.emailLinkPending = !!emailLinkNeedsAddress();
+    if (state.view === "profile" && state.profileUid === me.uid) state.profile = me;
+    if (state.emailLinkPending) render();
+    else if (state.view !== "sim") renderHeader();
+  }).catch(() => {});
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
