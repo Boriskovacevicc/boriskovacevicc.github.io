@@ -1,12 +1,22 @@
 import { achievementLine } from "./achievements.js";
 import {
   currentUid,
-  isTestName,
   loadBoardCache,
   loadLeaderboard,
-  rememberedName,
-  submitScore,
 } from "./board.js";
+import { refreshAvatarList, avatarFiles, avatarId, fileToAvatar } from "./avatars.js";
+import {
+  FACEBOOK_ENABLED,
+  GOOGLE_ENABLED,
+  avatarMarkup as profileAvatar,
+  cachedProfile,
+  linkSignIn,
+  loadMe,
+  loadProfile,
+  nameCooldown,
+  publishSeason,
+  saveProfile,
+} from "./profile.js";
 import {
   ATTRS,
   ATTR_META,
@@ -86,6 +96,7 @@ const state = {
   board: loadBoardCache(),
   boardTab: "all",
   boardTour: "COMBINED",
+  me: cachedProfile(),
   boardLoading: false,
   sheet: null,
   panel: null,
@@ -347,6 +358,7 @@ function renderHeader() {
     </button>
     <div class="pips" aria-hidden="true">${pips}</div>
     <div class="header-tools">
+      <button type="button" class="me-btn" id="me-btn" aria-label="Your profile">${state.me ? profileAvatar(state.me) : `<span class="me-fallback">?</span>`}</button>
       ${themeSwitchHTML()}
       <button class="icon-btn" id="info-btn" aria-label="How to play">${iconInfo()}</button>
       <button class="icon-btn" id="board-btn" aria-label="Leaderboard">${iconTrophy()}</button>
@@ -359,6 +371,7 @@ function renderHeader() {
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
   document.getElementById("info-btn").onclick = openInfo;
   document.getElementById("home-btn").onclick = goHome;
+  document.getElementById("me-btn").onclick = () => openOwnProfile();
   headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
   });
@@ -659,7 +672,7 @@ function renderSheet() {
   else if (state.panel === "history") sheetEl.innerHTML = historyHTML();
   else if (state.sheet?.kind === "locked") sheetEl.innerHTML = lockedHTML(state.sheet.index);
   else if (state.sheet?.kind === "pick") sheetEl.innerHTML = pickHTML(state.sheet.card);
-  else if (state.sheet?.kind === "submit") sheetEl.innerHTML = submitHTML();
+  else if (state.sheet?.kind === "profile") sheetEl.innerHTML = profileHTML(state.sheet.profile, state.sheet.mine);
   bindSheet();
   const focus = sheetEl.querySelector(".btn.primary, .btn");
   if (focus) focus.focus();
@@ -720,16 +733,154 @@ function bars(player, surface, key) {
   }).join("")}</div>`;
 }
 
-function submitHTML() {
-  const name = rememberedName();
+function whenDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+}
+
+function accountHTML() {
+  const me = state.me;
+  if (me && !me.anonymous) return "";
+  const google = GOOGLE_ENABLED ? `<button class="btn" id="google-btn" type="button">Continue with Google</button>` : "";
+  const facebook = FACEBOOK_ENABLED ? `<button class="btn" id="facebook-btn" type="button">Continue with Facebook</button>` : "";
+  if (!google && !facebook) return "";
+  const who = me ? `Playing as ${esc(me.displayName)}.` : "Play first. Sign in when you want the name to follow you.";
+  return `<div class="account-row"><p>${who}</p>${google}${facebook}</div>`;
+}
+
+function bindAccount(root) {
+  const google = root.querySelector("#google-btn");
+  const facebook = root.querySelector("#facebook-btn");
+  if (google) google.onclick = () => signIn("google", google);
+  if (facebook) facebook.onclick = () => signIn("facebook", facebook);
+}
+
+async function signIn(kind, button) {
+  if (button) button.disabled = true;
+  try {
+    const result = await linkSignIn(kind);
+    if (result.redirect) return;
+    if (result.profile) state.me = result.profile;
+    toast(result.switched ? "Signed in to the account that already uses this login" : "Signed in. This device’s seasons stay with you.");
+    render();
+  } catch (error) {
+    if (button) button.disabled = false;
+    const code = error && error.code;
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return;
+    toast(error && error.message ? error.message : "Couldn’t sign in");
+  }
+}
+
+function profileHTML(profile, mine) {
+  if (!profile) {
+    return `${handle()}<div class="who">Profile</div><p class="fine">This player doesn’t have a profile yet.</p><button class="btn" id="close-btn">Close</button>`;
+  }
+  const games = profile.games || 0;
+  const avg = games ? Math.round(profile.scoreSum / games) : 0;
+  const best = profile.bestSeason || {};
+  const recent = (profile.recent || []).map((item) => `<li><b>${item.score}</b> ${esc(item.record)} · ${item.slams}/4 Slams</li>`).join("");
+  const since = whenDate(profile.createdAt);
+  const editor = mine ? profileEditor(profile) : "";
   return `${handle()}
-    <div class="who">Submit score</div>
-    <p class="fine">Your name is saved on this device. 1 to 20 characters. A name containing “test” is stored but left off the board.</p>
-    <input class="name-field" id="name-input" maxlength="20" autocomplete="name" value="${esc(name)}" placeholder="Your name" />
-    <div class="stack" style="margin-top:12px">
-      <button class="btn primary" id="send-btn">Submit ${state.result ? state.result.seasonScore : ""}</button>
-      <button class="btn" id="close-btn">Close</button>
-    </div>`;
+    <div class="profile-head">${profileAvatar(profile)}<div><div class="who">${esc(profile.displayName)}</div><p class="fine">${since ? `Member since ${esc(since)}` : "Member"}</p></div></div>
+    <div class="profile-stats">
+      <div><b>${games}</b><span>Games</span></div>
+      <div><b>${avg}</b><span>Average</span></div>
+      <div><b>${profile.best || 0}</b><span>Best</span></div>
+    </div>
+    <p class="fine">Best season ${best.record ? `${esc(best.record)} · ${best.slams}/4 Slams · ${best.score}` : "not played yet"}</p>
+    ${recent ? `<ul class="recent">${recent}</ul>` : ""}
+    ${editor}
+    ${mine ? accountHTML() : ""}
+    <div class="stack" style="margin-top:12px"><button class="btn" id="close-btn">Close</button></div>`;
+}
+
+function profileEditor(profile) {
+  const wait = nameCooldown(profile);
+  const days = wait ? Math.ceil(wait / 86400000) : 0;
+  const picks = avatarFiles().map((file) => {
+    const id = avatarId(file);
+    const on = profile.avatar && profile.avatar.kind === "builtin" && profile.avatar.id === id;
+    return `<button type="button" class="avatar-choice ${on ? "on" : ""}" data-avatar="${esc(id)}" aria-label="${esc(id)}"><img alt="" src="${esc(new URL(`../assets/avatars/${file}`, import.meta.url).href)}" /></button>`;
+  }).join("");
+  const provider = profile.photoURL ? `<button type="button" class="btn" id="provider-photo">Use sign-in photo</button>` : "";
+  return `<form class="profile-form" id="profile-form">
+    <label class="fine" for="name-input">Display name</label>
+    <input class="name-field" id="name-input" maxlength="20" value="${esc(profile.displayName)}" ${wait ? "disabled" : ""} />
+    ${wait ? `<p class="fine">You can change it again in ${days} day${days === 1 ? "" : "s"}.</p>` : ""}
+    <div class="avatar-pick">${picks}</div>
+    ${provider}
+    <label class="btn" for="photo-file">Upload a photo</label>
+    <input id="photo-file" type="file" accept="image/*" hidden />
+    <button class="btn primary" id="save-profile" type="submit">Save profile</button>
+  </form>`;
+}
+
+async function openOwnProfile() {
+  state.panel = null;
+  state.sheet = { kind: "profile", profile: state.me, mine: true };
+  renderSheet();
+  try {
+    const me = await loadMe();
+    if (me) {
+      state.me = me;
+      if (state.sheet?.kind === "profile" && state.sheet.mine) {
+        state.sheet.profile = me;
+        renderSheet();
+      } else renderHeader();
+    }
+  } catch { /* the cached card stays */ }
+}
+
+async function openProfile(uid) {
+  const mine = !!(state.me && state.me.uid === uid) || currentUid() === uid;
+  state.panel = null;
+  state.sheet = { kind: "profile", profile: mine ? state.me : null, mine };
+  renderSheet();
+  try {
+    const profile = mine ? (await loadMe()) : await loadProfile(uid);
+    if (mine && profile) state.me = profile;
+    if (state.sheet?.kind === "profile") {
+      state.sheet.profile = profile;
+      state.sheet.mine = mine;
+      renderSheet();
+    }
+  } catch {
+    toast("Couldn’t open that profile");
+  }
+}
+
+async function publishResult(result) {
+  if (!result || result.submitted) return;
+  try {
+    const me = state.me || await loadMe();
+    if (!me) return;
+    state.me = me;
+    const sent = await publishSeason(me, {
+      score: result.seasonScore,
+      wins: result.wins,
+      losses: result.losses,
+      slams: result.slamsWon,
+      masters: result.mastersWon,
+      record: `${result.wins}-${result.losses}`,
+      resultId: result.id,
+      build: (result.slots || []).map((slot) => ({
+        attr: slot.attr,
+        player: slot.name,
+        era: slot.era,
+        surface: slot.surface,
+        rating: slot.rating,
+      })),
+    });
+    result.submitted = true;
+    state.me = sent.profile;
+    persist();
+    toast(sent.testName ? "Saved. Test names stay off the board." : "Saved to the leaderboard");
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 function settingsHTML() {
@@ -765,8 +916,28 @@ function bindSheet() {
   if (confirm) confirm.onclick = () => confirmCard(state.sheet.card);
   const surf = document.getElementById("surf-btn");
   if (surf) surf.onclick = () => rerollSurface(state.sheet.card);
-  const send = document.getElementById("send-btn");
-  if (send) send.onclick = () => sendToBoard();
+  bindAccount(sheetEl);
+  const form = document.getElementById("profile-form");
+  if (form) form.onsubmit = (event) => { event.preventDefault(); saveOwnProfile(); };
+  sheetEl.querySelectorAll("[data-avatar]").forEach((btn) => {
+    btn.onclick = () => {
+      state.avatarPick = { kind: "builtin", id: btn.dataset.avatar };
+      sheetEl.querySelectorAll("[data-avatar]").forEach((el) => el.classList.toggle("on", el === btn));
+    };
+  });
+  const providerPhoto = document.getElementById("provider-photo");
+  if (providerPhoto) providerPhoto.onclick = () => { state.avatarPick = { kind: "provider" }; };
+  const photo = document.getElementById("photo-file");
+  if (photo) photo.onchange = async () => {
+    const file = photo.files && photo.files[0];
+    if (!file) return;
+    try {
+      state.avatarPick = await fileToAvatar(file);
+      toast("Photo ready. Save to keep it.");
+    } catch (error) {
+      toast(error.message || "Could not use that photo");
+    }
+  };
   const ads = document.getElementById("ads-btn");
   if (ads) ads.onclick = () => {
     state.save.adsRemoved = !state.save.adsRemoved;
@@ -899,6 +1070,7 @@ function finishSim() {
   state.save.draft = state.draft;
   persist();
   render();
+  publishResult(result);
 }
 
 function renderSim() {
@@ -976,14 +1148,13 @@ function renderResult() {
     </div>
     <div class="row-actions">
       <button class="btn" id="again-btn">Play again</button>
-      <button class="btn" id="submit-btn">${r.submitted ? "Submitted" : "Submit score"}</button>
       <button class="btn primary" id="share-btn">Share result</button>
     </div>
+    ${accountHTML()}
   </article>`;
   document.getElementById("again-btn").onclick = playAgain;
   document.getElementById("share-btn").onclick = () => shareResult(r);
-  const submit = document.getElementById("submit-btn");
-  if (submit) submit.onclick = () => openSubmit(r);
+  bindAccount(viewEl);
   if (animate) {
     state.animatedScoreId = r.id;
     animateScore(document.getElementById("score-num"), scored.score);
@@ -1020,15 +1191,6 @@ function animateScore(el, target) {
   requestAnimationFrame(tick);
 }
 
-function openSubmit(result) {
-  if (result.submitted) {
-    toast("Already on your device’s submitted list");
-    return;
-  }
-  state.sheet = { kind: "submit" };
-  renderSheet();
-}
-
 function openBoard() {
   state.view = "board";
   state.sheet = null;
@@ -1057,11 +1219,11 @@ function renderBoard() {
   const rows = state.boardTab === "week" ? (data.week || []) : (data.allTime || []);
   const mine = currentUid();
   const list = rows.length
-      ? rows.map((row, i) => `<article class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" style="animation-delay:${Math.min(i, 12) * 28}ms">
+      ? rows.map((row, i) => `<button type="button" class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" data-uid="${esc(row.uid || "")}" style="animation-delay:${Math.min(i, 12) * 28}ms">
           <span class="board-rank">${i + 1}</span>
           <span class="board-name">${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
           <span class="board-score">${row.score}</span>
-        </article>`).join("")
+        </button>`).join("")
       : `<p class="soon">${data.offline ? "No saved board on this device yet." : "No scores yet."}</p>`;
   viewEl.innerHTML = `<section class="board">
     <p class="kicker">Leaderboard${data.offline ? " · saved on this device" : ""}</p>
@@ -1085,6 +1247,9 @@ function renderBoard() {
   });
   viewEl.querySelectorAll("[data-span]").forEach((btn) => {
     btn.onclick = () => { state.boardTab = btn.dataset.span; renderBoard(); };
+  });
+  viewEl.querySelectorAll("[data-uid]").forEach((btn) => {
+    btn.onclick = () => { if (btn.dataset.uid) openProfile(btn.dataset.uid); };
   });
   document.getElementById("board-back").onclick = () => {
     state.view = state.result ? "result" : "draft";
@@ -1194,43 +1359,23 @@ async function shareResult(result) {
   }
 }
 
-async function sendToBoard() {
-  const result = state.result;
+async function saveOwnProfile() {
   const input = document.getElementById("name-input");
-  const name = input ? input.value.trim().replace(/\s+/g, " ") : "";
-  if (!result || name.length < 1 || name.length > 20) {
-    toast("Enter a name, up to 20 characters");
-    return;
-  }
-  const button = document.getElementById("send-btn");
+  const button = document.getElementById("save-profile");
   if (button) button.disabled = true;
   try {
-    const sent = await submitScore({
-      name,
-      score: result.seasonScore,
-      wins: result.wins,
-      losses: result.losses,
-      slams: result.slamsWon,
-      masters: result.mastersWon,
-      record: `${result.wins}-${result.losses}`,
-      resultId: result.id,
-      build: (result.slots || []).map((slot) => ({
-        attr: slot.attr,
-        player: slot.name,
-        era: slot.era,
-        surface: slot.surface,
-        rating: slot.rating,
-      })),
+    const me = await saveProfile(state.me, {
+      displayName: input ? input.value : state.me.displayName,
+      avatar: state.avatarPick || state.me.avatar,
     });
-    result.submitted = true;
-    persist();
-    state.sheet = null;
+    state.me = me;
+    state.avatarPick = null;
+    state.sheet = { kind: "profile", profile: me, mine: true };
     render();
-    toast(sent.testName ? "Saved. Test names stay off the board." : "Score submitted");
+    toast("Profile saved");
   } catch (error) {
     if (button) button.disabled = false;
-    toast("Couldn’t reach the leaderboard");
-    console.error(error);
+    toast(error && error.message ? error.message : "Could not save");
   }
 }
 
@@ -1344,6 +1489,12 @@ async function boot() {
   document.getElementById("info-x").onclick = closeInfo;
   render();
   requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
+  refreshAvatarList().catch(() => {});
+  loadMe().then((me) => {
+    if (!me) return;
+    state.me = me;
+    renderHeader();
+  }).catch(() => {});
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

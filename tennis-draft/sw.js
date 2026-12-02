@@ -1,4 +1,4 @@
-const CACHE = "tennis-draft-v10";
+const CACHE = "tennis-draft-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,12 @@ const ASSETS = [
   "./js/engine.js",
   "./js/storage.js",
   "./js/board.js",
+  "./js/cloud.js",
+  "./js/names.js",
+  "./js/avatars.js",
+  "./js/profile.js",
   "./js/achievements.js",
+  "./assets/avatars/manifest.json",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./data/atp-players.json",
