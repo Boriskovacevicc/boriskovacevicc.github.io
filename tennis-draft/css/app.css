@@ -1103,11 +1103,11 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
   .view:has(.cards) .slot { min-height: 0; padding: 2px 4px; }
   .view:has(.cards) .slot-v { font-size: 13px; }
   .view:has(.cards) .slot-k { font-size: 8px; }
-  .view:has(.cards) .stage { padding: 6px; }
-  .view:has(.cards) .stage-head { margin-bottom: 3px; min-height: 0; }
+  .view:has(.cards) .stage { padding: 4px; }
+  .view:has(.cards) .stage-head { margin-bottom: 2px; min-height: 0; }
   .view:has(.cards) .era-window,
   .view:has(.cards) .era-row,
-  .view:has(.cards) .reroll { height: 28px; }
+  .view:has(.cards) .reroll { height: 24px; }
 }
 @media (max-height: 520px) {
   .view:has(.cards) .stage { padding: 4px; }
