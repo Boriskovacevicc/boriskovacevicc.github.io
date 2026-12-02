@@ -42,6 +42,7 @@ function fromDoc(uid, data) {
     slams: Number(item.slams) || 0,
     masters: Number(item.masters) || 0,
     at: stamp(item.at),
+    tour: item.tour === "WTA" ? "WTA" : "ATP",
   })) : [];
   const bestSeason = data.bestSeason && typeof data.bestSeason === "object" ? {
     score: Number(data.bestSeason.score) || 0,
@@ -159,6 +160,28 @@ async function createGuest(uid) {
   throw new Error("Could not reserve a guest name");
 }
 
+export async function tourSplit(uid) {
+  const blank = () => ({ games: 0, scoreSum: 0, best: 0 });
+  const out = { ATP: blank(), WTA: blank() };
+  try {
+    const { db, fs } = await cloud();
+    const snap = await fs.getDocs(fs.query(
+      fs.collection(db, "tennisDraftScores"),
+      fs.where("uid", "==", uid),
+      fs.limit(80),
+    ));
+    for (const docSnap of snap.docs) {
+      const data = docSnap.data();
+      const bucket = data.tour === "WTA" ? out.WTA : out.ATP;
+      const score = Number(data.score) || 0;
+      bucket.games += 1;
+      bucket.scoreSum += score;
+      if (score > bucket.best) bucket.best = score;
+    }
+  } catch { /* combined totals still show */ }
+  return out;
+}
+
 export async function loadProfile(uid) {
   const { db, fs } = await cloud();
   const snap = await fs.getDoc(fs.doc(db, "users", uid));
@@ -243,7 +266,7 @@ export async function publishSeason(profile, entry) {
       slams: Math.round(Number(entry.slams) || 0),
       masters: Math.round(Number(entry.masters) || 0),
     };
-    const item = { ...season, at: fs.Timestamp.now() };
+    const item = { ...season, tour: entry.tour === "WTA" ? "WTA" : "ATP", at: fs.Timestamp.now() };
     const recent = [item, ...(Array.isArray(data.recent) ? data.recent : [])].slice(0, 8);
     const bestSeason = score >= previousBest ? season : (data.bestSeason || season);
     tx.update(userRef, {
@@ -256,7 +279,7 @@ export async function publishSeason(profile, entry) {
       updatedAt: fs.serverTimestamp(),
     });
     tx.set(scoreRef, {
-      tour: "ATP",
+      tour: entry.tour === "WTA" ? "WTA" : "ATP",
       name: String(profile.displayName || "").trim().replace(/\s+/g, " ").slice(0, 20),
       score,
       wins: Math.round(Number(entry.wins) || 0),

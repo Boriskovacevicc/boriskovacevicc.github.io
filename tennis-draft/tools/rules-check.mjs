@@ -94,6 +94,32 @@ await assertFails(setDoc(doc(db, "tennisDraftScores", "atp_alice_dup"), {
   createdAt: serverTimestamp(),
   uid: "alice",
 }));
+await assertSucceeds(setDoc(doc(db, "tennisDraftScores", "wta_alice_1"), {
+  tour: "WTA",
+  name: "Player 482917",
+  score: 80,
+  wins: 60,
+  losses: 10,
+  slams: 4,
+  masters: 10,
+  record: "60-10",
+  build: build(),
+  createdAt: serverTimestamp(),
+  uid: "alice",
+}));
+await assertFails(setDoc(doc(db, "tennisDraftScores", "wta_alice_over"), {
+  tour: "WTA",
+  name: "Player 482917",
+  score: 80,
+  wins: 60,
+  losses: 10,
+  slams: 4,
+  masters: 11,
+  record: "60-10",
+  build: build(),
+  createdAt: serverTimestamp(),
+  uid: "alice",
+}));
 await assertFails(updateDoc(doc(db, "tennisDraftScores", "atp_alice_1"), { score: 100 }));
 await assertFails(deleteDoc(doc(db, "tennisDraftScores", "atp_alice_1")));
 

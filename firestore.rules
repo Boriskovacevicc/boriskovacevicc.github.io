@@ -163,7 +163,7 @@ service cloud.firestore {
         && whole(request.resource.data.wins, 200)
         && whole(request.resource.data.losses, 200)
         && whole(request.resource.data.slams, 4)
-        && whole(request.resource.data.masters, 9)
+        && whole(request.resource.data.masters, 10)
         && request.resource.data.createdAt is timestamp
         && request.resource.data.build is list
         && request.resource.data.build.size() == 9
