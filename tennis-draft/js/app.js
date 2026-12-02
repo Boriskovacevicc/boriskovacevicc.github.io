@@ -36,6 +36,7 @@ import {
   seasonScore,
   simulateSeason,
 } from "./engine.js";
+import { publicName } from "./names.js";
 import { loadSave, writeSave } from "./storage.js";
 
 const ISO = {
@@ -1356,7 +1357,7 @@ function renderBoard() {
   const list = rows.length
       ? rows.map((row, i) => `<button type="button" class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" data-uid="${esc(row.uid || "")}" style="animation-delay:${Math.min(i, 12) * 28}ms">
           <span class="board-rank">${i + 1}</span>
-          <span class="board-name">${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
+          <span class="board-name">${esc(publicName(row.name))}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
           <span class="board-score">${row.score}</span>
         </button>`).join("")
       : `<p class="soon">${data.offline ? "No saved board on this device yet." : "No scores yet."}</p>`;
