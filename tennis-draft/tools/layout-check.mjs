@@ -201,48 +201,44 @@ for (const scheme of SCHEMES) {
     }
     await page.click("[data-slot='0']");
     await page.waitForSelector(".pcard");
-    const ratios = await page.evaluate(() => [...document.querySelectorAll(".pcard")].map((el) => {
-      const box = el.getBoundingClientRect();
-      return box.width / box.height;
+    await page.evaluate(() => document.getAnimations().forEach((anim) => {
+      const iterations = anim.effect && anim.effect.getTiming().iterations;
+      if (iterations !== Infinity) anim.finish();
     }));
-    const phoneRow = width <= 540 && height > width;
-    if (phoneRow) {
-      if (ratios.length !== 8 || ratios.some((ratio) => ratio < 4)) {
-        failures.push(`${tag} row ratio ${ratios.map((ratio) => ratio.toFixed(2)).join(",")}`);
-      }
-      const fit = await page.evaluate(() => {
-        const cards = [...document.querySelectorAll(".pcard")];
-        const card = cards[0].getBoundingClientRect();
-        const flag = cards[0].querySelector(".flag-field").getBoundingClientRect();
-        const last = cards.at(-1).getBoundingClientRect();
-        const banner = document.querySelector(".ad-slot").getBoundingClientRect();
-        return {
-          flagH: flag.height, cardH: card.height, flagW: flag.width, cardW: card.width,
-          flagTop: flag.top, flagBottom: flag.bottom, cardTop: card.top, cardBottom: card.bottom,
-          last: last.bottom, banner: banner.top,
-        };
-      });
-      const span = fit.flagW / fit.cardW;
-      const aspect = fit.flagW / fit.flagH;
-      if (Math.abs(aspect - 4 / 3) > 0.08) {
-        failures.push(`${tag} flag aspect ${aspect.toFixed(2)}`);
-      }
-      if (fit.flagTop > fit.cardTop + 1 || fit.flagBottom < fit.cardBottom - 1) {
-        failures.push(`${tag} flag does not fill the row`);
-      }
-      if (span < 0.4 || span > 0.52) {
-        failures.push(`${tag} flag span ${(span * 100).toFixed(0)}%`);
-      }
-      if (height >= 800 && fit.last > fit.banner + 1) {
-        failures.push(`${tag} eighth row sits under the banner ${fit.last.toFixed(0)} > ${fit.banner.toFixed(0)}`);
-      }
-    } else if (ratios.some((ratio) => Math.abs(ratio - 4 / 3) > 0.08)) {
-      failures.push(`${tag} card ratio ${ratios.map((ratio) => ratio.toFixed(2)).join(",")}`);
+    const fit = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".pcard")];
+      const card = cards[0].getBoundingClientRect();
+      const flag = cards[0].querySelector(".flag-field").getBoundingClientRect();
+      const name = cards[0].querySelector(".pcard-name").getBoundingClientRect();
+      const rate = cards[0].querySelector(".pcard-rate").getBoundingClientRect();
+      const last = cards.at(-1).getBoundingClientRect();
+      const view = document.querySelector(".view");
+      const visibleH = Math.min(flag.bottom, card.bottom) - Math.max(flag.top, card.top);
+      return {
+        n: cards.length,
+        ratio: card.width / card.height,
+        span: flag.width / card.width,
+        flagAspect: flag.width / flag.height,
+        cover: visibleH / card.height,
+        nameIn: name.left >= card.left - 1 && name.right <= rate.left + 1 && name.top >= card.top - 1 && name.bottom <= card.bottom + 1,
+        rateOnRight: rate.right <= card.right + 1 && rate.left > card.left + card.width * 0.55,
+        scroll: view.scrollHeight - view.clientHeight,
+        last: last.bottom,
+        viewBottom: view.getBoundingClientRect().bottom,
+      };
+    });
+    if (fit.n !== 8 || fit.ratio < 3) failures.push(`${tag} row ratio ${fit.ratio.toFixed(2)} n=${fit.n}`);
+    if (fit.span < 0.15 || fit.span > 0.52) failures.push(`${tag} flag span ${(fit.span * 100).toFixed(0)}%`);
+    if (fit.flagAspect < 1.2 || fit.flagAspect > 1.5) failures.push(`${tag} flag aspect ${fit.flagAspect.toFixed(2)}`);
+    if (fit.cover < 0.98) failures.push(`${tag} flag covers ${(fit.cover * 100).toFixed(0)}% of the row`);
+    if (!fit.nameIn || !fit.rateOnRight) failures.push(`${tag} name/rating placement`);
+    if (fit.scroll > 2 || fit.last > fit.viewBottom + 1) {
+      failures.push(`${tag} deal scrolls ${fit.scroll}px last ${fit.last.toFixed(0)} view ${fit.viewBottom.toFixed(0)}`);
     }
     const lockedClass = await page.locator("[data-slot='1']").getAttribute("class");
     if (!lockedClass || !lockedClass.includes("locked")) failures.push(`${tag} second stat is not locked`);
     const before = (await page.locator(".pcard-name").allInnerTexts()).join("|");
-    await page.locator("[data-slot='1']").click({ force: true });
+    await page.locator("[data-slot='1']").evaluate((el) => el.click());
     const after = (await page.locator(".pcard-name").allInnerTexts()).join("|");
     if (after !== before) failures.push(`${tag} left the open stat`);
     await measure(page, `${tag} deal`);

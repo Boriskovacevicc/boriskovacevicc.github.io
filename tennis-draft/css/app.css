@@ -251,30 +251,28 @@ body::before {
 
 .cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  min-height: 0;
 }
 .pcard {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  container-type: size;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "mono . rate"
-    "name name name"
-    "meta meta meta";
-  column-gap: 8px;
-  row-gap: 2px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name rate" "meta rate";
+  column-gap: 12px;
   align-items: center;
-  align-content: end;
+  align-content: center;
   text-align: left;
   border: 1px solid rgba(255,255,255,0.06);
   background: var(--card);
-  border-radius: 14px;
-  padding: 8px;
-  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  padding: 2px 12px;
   min-height: 0;
+  height: 100%;
 }
 .pcard > :not(.flag-field):not(.flag-wash):not(.flag-sheen),
 .build-card > :not(.flag-field):not(.flag-wash):not(.flag-sheen) { position: relative; z-index: 2; }
@@ -310,17 +308,38 @@ body::before {
   font-weight: 800; letter-spacing: -0.04em; font-size: 13px;
   color: var(--ball-2);
 }
+.pcard .mono { display: none; }
 .pcard-name {
   grid-area: name;
-  font-weight: 700; font-size: 12px; letter-spacing: -0.02em; line-height: 1.15;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  font-weight: 700; font-size: clamp(12px, 38cqh, 18px); letter-spacing: -0.02em; line-height: 1.1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.pcard-meta { grid-area: meta; color: var(--faint); font-size: 11px; display: flex; gap: 4px; align-items: center; }
+.pcard-meta { grid-area: meta; color: var(--faint); font-size: clamp(9px, 24cqh, 12px); display: flex; gap: 4px; align-items: center; min-width: 0; }
 .pcard-rate {
   grid-area: rate;
-  font-weight: 800; font-size: 22px; letter-spacing: -0.05em; line-height: 1;
+  font-weight: 800; font-size: clamp(14px, 52cqh, 32px); letter-spacing: -0.05em; line-height: 1;
+}
+.pcard .flag-field,
+.pcard .flag-sheen {
+  inset: auto;
+  top: -50%;
+  left: 0;
+  height: 200%;
+  width: auto;
+  max-width: 50%;
+  aspect-ratio: 4 / 3;
+  -webkit-mask-image: linear-gradient(to right, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 40%, transparent 100%);
+}
+.pcard .flag-field {
+  background-position: left center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+}
+.pcard .flag-wash { opacity: 0; }
+@container (max-height: 42px) {
+  .pcard-meta { display: none; }
 }
 .slot-v.hot, .build b.hot, .pcard-rate.hot, .rate-block strong.hot, .bar b.hot, .tip-row b.hot {
   color: var(--stat-hot, var(--ball));
@@ -748,7 +767,6 @@ details[open] summary::after { content: "▴"; }
 .tip-row.hot b { color: var(--accent-text); }
 
 @media (min-width: 760px) {
-  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .view { padding-left: 20px; padding-right: 20px; }
   .slots { gap: 10px; }
   .slot { min-height: 72px; }
@@ -770,8 +788,8 @@ details[open] summary::after { content: "▴"; }
   .slot .dot { top: auto; bottom: 10px; }
   .slot-v { grid-column: 2; grid-row: 1; }
   .slot-sub { grid-column: 1 / -1; }
-  .stage { display: flex; flex-direction: column; }
-  .cards { flex: 1; align-content: start; }
+  .stage { display: flex; flex-direction: column; min-height: 0; }
+  .cards { flex: 1; min-height: 0; }
   .result {
     grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
     max-width: 1440px;
@@ -809,10 +827,7 @@ details[open] summary::after { content: "▴"; }
   .slot { padding: 12px 14px; min-height: 64px; }
   .slot-k { font-size: 0.78rem; }
   .slot-v { font-size: 1.65rem; }
-  .cards { gap: 14px; }
-  .pcard { min-height: 0; padding: 16px 18px; border-radius: 18px; }
-  .pcard-name { font-size: 14px; }
-  .pcard-rate { font-size: 2rem; }
+  .cards { gap: 6px; }
   .mono { width: 46px; height: 46px; font-size: 15px; }
   .stage { padding: 16px; border-radius: 22px; }
   .result { gap: 22px; }
@@ -829,9 +844,8 @@ details[open] summary::after { content: "▴"; }
   .theme-switch button { width: 36px; height: 36px; }
 }
 @media (min-width: 1600px) {
-  .pcard { min-height: 0; }
-  .cards { gap: 18px; }
-  .draft { gap: 36px; }
+  .cards { gap: 8px; }
+  .draft { gap: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -916,12 +930,7 @@ details[open] summary::after { content: "▴"; }
   .slot-k { font-size: 9px; }
   .slot-sub { grid-column: auto; }
   .slot .dot { top: 5px; bottom: auto; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-  .pcard {
-    min-height: 0; padding: 4px 5px;
-  }
-  .mono { width: 28px; height: 28px; font-size: 11px; border-radius: 8px; }
-  .pcard-rate { font-size: 16px; }
+  .cards { gap: 2px; }
   .stage { padding: 6px; }
   .stage-head { margin-bottom: 4px; }
   .go { height: 40px; }
@@ -993,49 +1002,70 @@ html[data-theme="light"] .board-row.mine .board-score { color: #3f5a00; }
 html[data-theme="light"] .name-field { background: #fff; color: #14241c; }
 html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
 
-/* Phones in portrait: eight slim rows. The flag keeps its 4:3 shape, fills
-   the row height, and a mask dissolves it into the card by mid-row. */
-@media (max-width: 540px) and (orientation: portrait) {
-  .draft { gap: 6px; }
-  .slots { gap: 4px; }
-  .slot { min-height: 46px; padding: 4px 6px; }
-  .slot-v { font-size: 16px; }
-  .stage { padding: 8px; }
-  .stage-head { margin-bottom: 4px; min-height: 32px; }
-  .cards { grid-template-columns: 1fr; gap: 2px; }
-  .pcard {
-    aspect-ratio: auto;
-    height: 50px;
-    min-height: 0;
-    padding: 4px 12px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "name rate" "meta rate";
-    align-content: center;
-    column-gap: 12px;
+/* The open deal fills the screen: eight rows share whatever height is left. */
+.view:has(.cards) {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.view:has(.cards) .draft {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+}
+.view:has(.cards) .stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.view:has(.cards) .cards {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  align-content: stretch;
+}
+
+@media (max-width: 1023px) and (orientation: portrait) {
+  .view:has(.cards) { padding: 2px 8px 4px; }
+  .view:has(.cards) .slots { gap: 3px; }
+  .view:has(.cards) .slot { min-height: 0; padding: 2px 4px; }
+  .view:has(.cards) .slot-v { font-size: 13px; }
+  .view:has(.cards) .slot-k { font-size: 8px; }
+  .view:has(.cards) .stage { padding: 6px; }
+  .view:has(.cards) .stage-head { margin-bottom: 3px; min-height: 0; }
+  .view:has(.cards) .era-window,
+  .view:has(.cards) .era-row,
+  .view:has(.cards) .reroll { height: 28px; }
+  .view:has(.cards) .cards { gap: 2px; }
+}
+@media (max-height: 520px) {
+  .view:has(.cards) .stage { padding: 4px; }
+  .view:has(.cards) .stage-head { margin-bottom: 2px; min-height: 0; }
+  .view:has(.cards) .era-window,
+  .view:has(.cards) .era-row,
+  .view:has(.cards) .reroll { height: 26px; }
+  .view:has(.cards) .cards { gap: 2px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  .view:has(.cards) .draft {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
   }
-  .pcard .mono { display: none; }
-  .pcard-name { font-size: 14px; }
-  .pcard-rate { font-size: 22px; }
-  .pcard .flag-field {
-    inset: auto auto auto 0;
-    top: 50%;
-    width: 48%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    transform: translateY(-50%);
-    background-position: left center;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    opacity: 0.5;
-    -webkit-mask-image: linear-gradient(to right, #000 38%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 38%, transparent 100%);
+}
+@media (min-width: 1024px) {
+  .view:has(.cards) .draft {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
   }
-  .pcard .flag-wash { opacity: 0; }
-  .pcard .flag-sheen {
-    inset: 0 auto 0 0;
-    width: 48%;
+  .view:has(.cards) .slots {
     height: 100%;
-    -webkit-mask-image: linear-gradient(to right, #000 38%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 38%, transparent 100%);
+    min-height: 0;
+    grid-template-rows: repeat(9, minmax(0, 1fr));
   }
+  .view:has(.cards) .slot { min-height: 0; overflow: hidden; }
 }
