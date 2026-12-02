@@ -22,6 +22,8 @@ let boot = null;
 let db = null;
 let fs = null;
 let auth = null;
+let redirectResult = null;
+let redirectError = null;
 
 export async function cloud() {
   if (!boot) {
@@ -37,8 +39,10 @@ export async function cloud() {
       }
       auth = authSdk.getAuth(app);
       try {
-        await authSdk.getRedirectResult(auth);
-      } catch { /* the player can try again */ }
+        redirectResult = await authSdk.getRedirectResult(auth);
+      } catch (error) {
+        redirectError = error;
+      }
       if (!auth.currentUser) await authSdk.signInAnonymously(auth);
       return true;
     })().catch((error) => {
@@ -47,7 +51,17 @@ export async function cloud() {
     });
   }
   await boot;
-  return { db, fs, auth, user: auth.currentUser, uid: auth.currentUser ? auth.currentUser.uid : null, sdk: SDK };
+  return {
+    db, fs, auth, sdk: SDK,
+    user: auth.currentUser,
+    uid: auth.currentUser ? auth.currentUser.uid : null,
+    redirectResult, redirectError,
+  };
+}
+
+export function clearRedirect() {
+  redirectResult = null;
+  redirectError = null;
 }
 
 export function currentUid() {

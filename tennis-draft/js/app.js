@@ -10,7 +10,9 @@ import {
   GOOGLE_ENABLED,
   avatarMarkup as profileAvatar,
   cachedProfile,
+  finishRedirect,
   linkSignIn,
+  signInAccount,
   unlinkSignIn,
   loadMe,
   loadProfile,
@@ -757,9 +759,10 @@ function connectHTML(profile) {
     if (!enabled) {
       return `<div class="connect"><div><b>${label}</b><div class="fine">Off until the Meta app is added</div></div></div>`;
     }
-    const action = on ? "unlink" : "link";
     const word = on ? "Disconnect" : "Connect";
-    return `<div class="connect"><div><b>${label}</b><div class="fine">${on ? "Connected" : "Not connected"}</div></div><button type="button" class="btn" data-auth="${kind}" data-auth-action="${action}">${word}</button></div>`;
+    const action = on ? "unlink" : "link";
+    const sign = on ? "" : `<button type="button" class="btn" data-auth="${kind}" data-auth-action="signin">Sign in</button>`;
+    return `<div class="connect"><div><b>${label}</b><div class="fine">${on ? "Connected" : "Not connected"}</div></div><div class="connect-actions"><button type="button" class="btn" data-auth="${kind}" data-auth-action="${action}">${word}</button>${sign}</div></div>`;
   };
   return `<div class="connects">
     ${row("google", "Google", linked.has("google.com"), GOOGLE_ENABLED)}
@@ -775,32 +778,38 @@ function bindAccount(root) {
   root.querySelectorAll("[data-auth]").forEach((btn) => {
     btn.onclick = () => {
       if (btn.dataset.authAction === "unlink") disconnect(btn.dataset.auth, btn);
-      else signIn(btn.dataset.auth, btn);
+      else if (btn.dataset.authAction === "signin") signIn(btn.dataset.auth, btn, true);
+      else signIn(btn.dataset.auth, btn, false);
     };
   });
+}
+
+function applyMe(me) {
+  if (!me) return;
+  state.me = me;
+  if (state.sheet && state.sheet.kind === "profile" && state.sheet.mine) state.sheet.profile = me;
+  render();
+  if (state.view === "board") refreshBoard();
 }
 
 async function disconnect(kind, button) {
   if (button) button.disabled = true;
   try {
-    const me = await unlinkSignIn(kind);
-    state.me = me;
+    applyMe(await unlinkSignIn(kind));
     toast("Disconnected");
-    render();
   } catch (error) {
     if (button) button.disabled = false;
     toast(error && error.message ? error.message : "Couldn’t disconnect");
   }
 }
 
-async function signIn(kind, button) {
+async function signIn(kind, button, existing) {
   if (button) button.disabled = true;
   try {
-    const result = await linkSignIn(kind);
+    const result = existing ? await signInAccount(kind) : await linkSignIn(kind);
     if (result.redirect) return;
-    if (result.profile) state.me = result.profile;
+    applyMe(result.profile);
     toast(result.switched ? "Signed in to the account that already uses this login" : "Signed in. This device’s seasons stay with you.");
-    render();
   } catch (error) {
     if (button) button.disabled = false;
     const code = error && error.code;
@@ -1555,13 +1564,16 @@ async function boot() {
   });
   infoScrim.onclick = closeInfo;
   document.getElementById("info-x").onclick = closeInfo;
+  const redirected = await finishRedirect().catch(() => null);
+  if (redirected && redirected.profile) applyMe(redirected.profile);
   render();
   requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
   refreshAvatarList().catch(() => {});
   loadMe().then((me) => {
     if (!me) return;
-    state.me = me;
-    renderHeader();
+    const uid = currentUid();
+    if (uid && me.uid !== uid) return;
+    applyMe(me);
   }).catch(() => {});
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -2,7 +2,7 @@
 // A finished season updates this doc in the same transaction as the score.
 
 import { avatarMarkup, randomAvatarId } from "./avatars.js";
-import { cloud, currentUid, FACEBOOK_ENABLED, GOOGLE_ENABLED } from "./cloud.js";
+import { clearRedirect, cloud, currentUid, FACEBOOK_ENABLED, GOOGLE_ENABLED } from "./cloud.js";
 import { hasDuplicatePlayer } from "./engine.js";
 import { isGeneratedName, nameKey, nameProblem, providerName, randomPlayerName } from "./names.js";
 
@@ -110,16 +110,20 @@ export function cachedProfile() {
 export async function loadMe() {
   const cached = readLocal();
   try {
-    const { db, fs, user } = await cloud();
+    const { db, fs, auth } = await cloud();
+    const user = auth.currentUser;
     if (!user) throw new Error("signed out");
-    const ref = fs.doc(db, "users", user.uid);
+    const uid = user.uid;
+    const ref = fs.doc(db, "users", uid);
     const snap = await fs.getDoc(ref);
+    if (auth.currentUser?.uid !== uid) return loadMe();
     if (snap.exists()) {
-      const me = attachAuth(fromDoc(user.uid, snap.data()), user);
+      const me = attachAuth(fromDoc(uid, snap.data()), auth.currentUser);
       writeLocal(me);
       return me;
     }
-    const created = attachAuth(await createGuest(user.uid), user);
+    const created = attachAuth(await createGuest(uid), auth.currentUser);
+    if (auth.currentUser?.uid !== uid) return loadMe();
     writeLocal(created);
     return created;
   } catch {
@@ -301,12 +305,66 @@ function providerFor(kind) {
   return kind === "facebook" ? "facebook.com" : "google.com";
 }
 
+function makeProvider(authSdk, kind) {
+  return kind === "facebook" ? new authSdk.FacebookAuthProvider() : new authSdk.GoogleAuthProvider();
+}
+
+function credentialFrom(authSdk, error) {
+  return authSdk.GoogleAuthProvider.credentialFromError(error)
+    || authSdk.FacebookAuthProvider.credentialFromError(error)
+    || (error && error.credential)
+    || null;
+}
+
+function popupBlocked(error) {
+  const code = error && error.code;
+  return code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment";
+}
+
+async function switchFromError(auth, authSdk, error) {
+  const code = error && error.code;
+  if (code !== "auth/credential-already-in-use" && code !== "auth/account-exists-with-different-credential") return null;
+  const cred = credentialFrom(authSdk, error);
+  if (!cred) return null;
+  if (auth.currentUser && auth.currentUser.isAnonymous) {
+    try { await authSdk.signOut(auth); } catch { /* the credential sign-in still replaces the guest */ }
+  }
+  const result = await authSdk.signInWithCredential(auth, cred);
+  return result.user;
+}
+
+async function profileFor(fs, db, user) {
+  const me = attachAuth(await adoptProvider(fs, db, user), user);
+  writeLocal(me);
+  return me;
+}
+
+export async function finishRedirect() {
+  const ready = await cloud();
+  const { auth, fs, db, sdk, redirectResult, redirectError } = ready;
+  if (!redirectResult && !redirectError) return null;
+  clearRedirect();
+  const authSdk = await import(`${sdk}/firebase-auth.js`);
+  let signed = null;
+  let switched = false;
+  if (redirectError) {
+    signed = await switchFromError(auth, authSdk, redirectError);
+    if (!signed) return null;
+    switched = true;
+  } else if (redirectResult && redirectResult.user && !redirectResult.user.isAnonymous) {
+    signed = auth.currentUser || redirectResult.user;
+  }
+  if (!signed) return null;
+  const me = await profileFor(fs, db, signed);
+  return { redirect: false, switched, profile: me };
+}
+
 export async function linkSignIn(kind) {
   if (kind === "google" && !GOOGLE_ENABLED) throw new Error("Google sign-in is not switched on");
   if (kind === "facebook" && !FACEBOOK_ENABLED) throw new Error("Facebook sign-in is not switched on yet");
   const { auth, user, fs, db, sdk } = await cloud();
   const authSdk = await import(`${sdk}/firebase-auth.js`);
-  const provider = kind === "facebook" ? new authSdk.FacebookAuthProvider() : new authSdk.GoogleAuthProvider();
+  const provider = makeProvider(authSdk, kind);
   let signed = user;
   let switched = false;
   try {
@@ -319,27 +377,45 @@ export async function linkSignIn(kind) {
     }
   } catch (error) {
     const code = error && error.code;
-    if (code === "auth/credential-already-in-use" || code === "auth/account-exists-with-different-credential") {
-      const cred = authSdk.GoogleAuthProvider.credentialFromError(error)
-        || authSdk.FacebookAuthProvider.credentialFromError(error);
-      if (!cred) throw error;
-      const result = await authSdk.signInWithCredential(auth, cred);
-      signed = result.user;
+    const existing = await switchFromError(auth, authSdk, error);
+    if (existing) {
+      signed = existing;
       switched = true;
-    } else if (code === "auth/popup-blocked" && user) {
+    } else if (popupBlocked(error) && user) {
       await authSdk.linkWithRedirect(user, provider);
       return { redirect: true, switched: false, profile: null };
     } else if (code === "auth/provider-already-linked") {
-      const me = attachAuth(await adoptProvider(fs, db, user), user);
-      writeLocal(me);
-      return { redirect: false, switched: false, profile: me };
+      signed = auth.currentUser || user;
     } else {
       throw error;
     }
   }
-  const me = attachAuth(await adoptProvider(fs, db, signed), signed);
-  writeLocal(me);
+  const me = await profileFor(fs, db, auth.currentUser || signed);
   return { redirect: false, switched, profile: me };
+}
+
+export async function signInAccount(kind) {
+  if (kind === "google" && !GOOGLE_ENABLED) throw new Error("Google sign-in is not switched on");
+  if (kind === "facebook" && !FACEBOOK_ENABLED) throw new Error("Facebook sign-in is not switched on yet");
+  const { auth, fs, db, sdk } = await cloud();
+  const authSdk = await import(`${sdk}/firebase-auth.js`);
+  const provider = makeProvider(authSdk, kind);
+  let signed;
+  try {
+    const result = await authSdk.signInWithPopup(auth, provider);
+    signed = result.user;
+  } catch (error) {
+    const existing = await switchFromError(auth, authSdk, error);
+    if (existing) signed = existing;
+    else if (popupBlocked(error)) {
+      await authSdk.signInWithRedirect(auth, provider);
+      return { redirect: true, switched: false, profile: null };
+    } else {
+      throw error;
+    }
+  }
+  const me = await profileFor(fs, db, auth.currentUser || signed);
+  return { redirect: false, switched: true, profile: me };
 }
 
 export async function unlinkSignIn(kind) {

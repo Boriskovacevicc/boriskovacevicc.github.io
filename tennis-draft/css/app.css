@@ -698,6 +698,8 @@ details[open] summary::after { content: "▴"; }
 }
 .connect b { font-size: 14px; }
 .connect .fine { margin: 0; }
+.connect-actions { display: flex; gap: 6px; flex: none; }
+.connect-actions .btn { height: 36px; padding: 0 10px; }
 .profile-form { display: grid; gap: 8px; }
 .board-row.mine { box-shadow: inset 3px 0 0 var(--ball); background: #1a2c16; color: var(--ink); }
 .board-rank { color: var(--faint); font-weight: 800; }
