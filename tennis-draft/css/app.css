@@ -77,7 +77,20 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   outline-offset: 2px;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0 0;
+  height: min(72vh, 640px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%23dff25a' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>") center bottom / min(980px, 120%) auto no-repeat;
+  mask-image: linear-gradient(to top, #000 0%, transparent 88%);
+}
 .app {
+  position: relative;
+  z-index: 1;
   height: 100svh;
   height: 100dvh;
   max-height: 100dvh;
@@ -253,25 +266,27 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   column-gap: 8px;
   row-gap: 2px;
   align-items: center;
+  align-content: center;
   text-align: left;
   border: 1px solid rgba(255,255,255,0.06);
   background: var(--card);
   border-radius: 14px;
   padding: 8px;
-  min-height: 68px;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
 }
 .pcard > :not(.flag-field):not(.flag-wash):not(.flag-sheen),
 .build-card > :not(.flag-field):not(.flag-wash):not(.flag-sheen) { position: relative; z-index: 2; }
 .flag-field, .flag-wash, .flag-sheen { position: absolute; inset: 0; pointer-events: none; }
 .flag-field {
   inset: 0;
-  background: var(--flag) center / contain no-repeat;
-  opacity: 0.42;
+  background: var(--flag) center / cover no-repeat;
+  opacity: 0.72;
   z-index: 0;
 }
 .flag-wash {
   z-index: 1;
-  background: linear-gradient(100deg, var(--card) 0%, color-mix(in srgb, var(--card) 86%, transparent) 46%, color-mix(in srgb, var(--card) 76%, transparent) 100%);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--card) 88%, transparent) 0%, color-mix(in srgb, var(--card) 62%, transparent) 48%, color-mix(in srgb, var(--card) 42%, transparent) 100%);
 }
 .flag-sheen {
   z-index: 2;
@@ -481,8 +496,10 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   isolation: isolate;
   overflow: hidden;
   background: var(--card); border-radius: 12px; padding: 8px 10px;
-  display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+  display: flex; justify-content: space-between; gap: 8px; align-items: flex-end;
   min-width: 0;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
 }
 .build b { font-size: 16px; }
 .build span { color: var(--muted); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -657,10 +674,27 @@ details[open] summary::after { content: "▴"; }
 .profile-stats span, .recent { color: var(--muted); font-size: 12px; }
 .recent { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .recent b { color: var(--accent-text); font-size: 14px; }
-.avatar-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.avatar-choice { padding: 0; border-radius: 12px; border: 2px solid transparent; overflow: hidden; background: var(--card-2); }
-.avatar-choice img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.avatar-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatar-choice {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 2px solid transparent; overflow: hidden; background: var(--card-2); flex: none;
+}
+.avatar-choice img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar-choice.on { border-color: var(--stat-hot, var(--ball)); }
+.photo-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms ease;
+}
+.photo-panel.open { grid-template-rows: 1fr; }
+.photo-panel-inner { overflow: hidden; display: grid; gap: 8px; min-height: 0; }
+.connects { display: grid; gap: 8px; }
+.connect {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 12px; background: var(--card-2);
+}
+.connect b { font-size: 14px; }
+.connect .fine { margin: 0; }
 .profile-form { display: grid; gap: 8px; }
 .board-row.mine { box-shadow: inset 3px 0 0 var(--ball); background: #1a2c16; color: var(--ink); }
 .board-rank { color: var(--faint); font-weight: 800; }
@@ -771,7 +805,7 @@ details[open] summary::after { content: "▴"; }
   .slot-k { font-size: 0.78rem; }
   .slot-v { font-size: 1.65rem; }
   .cards { gap: 14px; }
-  .pcard { min-height: 108px; padding: 16px 18px; border-radius: 18px; }
+  .pcard { min-height: 0; padding: 16px 18px; border-radius: 18px; }
   .pcard-name { font-size: 1.08rem; }
   .pcard-rate { font-size: 2rem; }
   .mono { width: 46px; height: 46px; font-size: 15px; }
@@ -791,7 +825,7 @@ details[open] summary::after { content: "▴"; }
   .theme-switch button { width: 36px; height: 36px; }
 }
 @media (min-width: 1600px) {
-  .pcard { min-height: 124px; }
+  .pcard { min-height: 0; }
   .cards { gap: 18px; }
   .draft { gap: 36px; }
 }
@@ -803,14 +837,14 @@ details[open] summary::after { content: "▴"; }
     transition-duration: 0.01ms !important;
   }
   .era-window::before, .era-window::after { display: none; }
-  .flag-sheen, .aurora i, .sim-wave { animation: none; }
+  .flag-sheen, .aurora i, .sim-wave, body::before { animation: none; }
   .flag-sheen, .sim-wave { opacity: 0; }
 }
 
 @media (max-height: 740px) {
   .slot { min-height: 54px; padding: 6px; }
   .slot-v { font-size: 16px; }
-  .pcard { min-height: 60px; padding: 6px; }
+  .pcard { min-height: 0; padding: 6px; }
   .stage { padding: 8px; }
 }
 
@@ -914,6 +948,10 @@ html[data-theme="light"] body {
   background:
     radial-gradient(900px 420px at 50% -10%, rgba(223, 242, 90, 0.35), transparent 55%),
     linear-gradient(180deg, #fffdf8 0%, var(--bg) 28%);
+}
+html[data-theme="light"] body::before {
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%2314241c' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>");
 }
 html[data-theme="light"] .stage,
 html[data-theme="light"] .era-window,
