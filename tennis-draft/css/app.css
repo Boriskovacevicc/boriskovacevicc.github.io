@@ -257,6 +257,7 @@ body::before {
 .era-row {
   height: 36px; display: grid; place-items: center;
   font-weight: 800; letter-spacing: 0.04em; font-size: 15px;
+  color: var(--ink);
 }
 .ghost {
   color: var(--muted); font-size: 14px; line-height: 1.35; padding: 8px 4px 4px;
