@@ -11,6 +11,7 @@ import {
   avatarMarkup as profileAvatar,
   cachedProfile,
   linkSignIn,
+  unlinkSignIn,
   loadMe,
   loadProfile,
   nameCooldown,
@@ -742,7 +743,7 @@ function whenDate(value) {
 
 function accountHTML() {
   const me = state.me;
-  if (me && !me.anonymous) return "";
+  if (me && !me.anonymous && (me.linked || []).length) return "";
   const google = GOOGLE_ENABLED ? `<button class="btn" id="google-btn" type="button">Continue with Google</button>` : "";
   const facebook = FACEBOOK_ENABLED ? `<button class="btn" id="facebook-btn" type="button">Continue with Facebook</button>` : "";
   if (!google && !facebook) return "";
@@ -750,11 +751,46 @@ function accountHTML() {
   return `<div class="account-row"><p>${who}</p>${google}${facebook}</div>`;
 }
 
+function connectHTML(profile) {
+  const linked = new Set(profile && profile.linked || []);
+  const row = (kind, label, on, enabled) => {
+    if (!enabled) {
+      return `<div class="connect"><div><b>${label}</b><div class="fine">Off until the Meta app is added</div></div></div>`;
+    }
+    const action = on ? "unlink" : "link";
+    const word = on ? "Disconnect" : "Connect";
+    return `<div class="connect"><div><b>${label}</b><div class="fine">${on ? "Connected" : "Not connected"}</div></div><button type="button" class="btn" data-auth="${kind}" data-auth-action="${action}">${word}</button></div>`;
+  };
+  return `<div class="connects">
+    ${row("google", "Google", linked.has("google.com"), GOOGLE_ENABLED)}
+    ${FACEBOOK_ENABLED ? row("facebook", "Facebook", linked.has("facebook.com"), true) : ""}
+  </div>`;
+}
+
 function bindAccount(root) {
   const google = root.querySelector("#google-btn");
   const facebook = root.querySelector("#facebook-btn");
   if (google) google.onclick = () => signIn("google", google);
   if (facebook) facebook.onclick = () => signIn("facebook", facebook);
+  root.querySelectorAll("[data-auth]").forEach((btn) => {
+    btn.onclick = () => {
+      if (btn.dataset.authAction === "unlink") disconnect(btn.dataset.auth, btn);
+      else signIn(btn.dataset.auth, btn);
+    };
+  });
+}
+
+async function disconnect(kind, button) {
+  if (button) button.disabled = true;
+  try {
+    const me = await unlinkSignIn(kind);
+    state.me = me;
+    toast("Disconnected");
+    render();
+  } catch (error) {
+    if (button) button.disabled = false;
+    toast(error && error.message ? error.message : "Couldn’t disconnect");
+  }
 }
 
 async function signIn(kind, button) {
@@ -793,7 +829,7 @@ function profileHTML(profile, mine) {
     <p class="fine">Best season ${best.record ? `${esc(best.record)} · ${best.slams}/4 Slams · ${best.score}` : "not played yet"}</p>
     ${recent ? `<ul class="recent">${recent}</ul>` : ""}
     ${editor}
-    ${mine ? accountHTML() : ""}
+    ${mine ? connectHTML(profile) : ""}
     <div class="stack" style="margin-top:12px"><button class="btn" id="close-btn">Close</button></div>`;
 }
 
@@ -810,10 +846,15 @@ function profileEditor(profile) {
     <label class="fine" for="name-input">Display name</label>
     <input class="name-field" id="name-input" maxlength="20" value="${esc(profile.displayName)}" ${wait ? "disabled" : ""} />
     ${wait ? `<p class="fine">You can change it again in ${days} day${days === 1 ? "" : "s"}.</p>` : ""}
-    <div class="avatar-pick">${picks}</div>
-    ${provider}
-    <label class="btn" for="photo-file">Upload a photo</label>
-    <input id="photo-file" type="file" accept="image/*" hidden />
+    <button type="button" class="btn" id="photo-toggle" aria-expanded="false">Change photo</button>
+    <div class="photo-panel" id="photo-panel">
+      <div class="photo-panel-inner">
+        <div class="avatar-pick">${picks}</div>
+        ${provider}
+        <label class="btn" for="photo-file">Upload a photo</label>
+        <input id="photo-file" type="file" accept="image/*" hidden />
+      </div>
+    </div>
     <button class="btn primary" id="save-profile" type="submit">Save profile</button>
   </form>`;
 }
@@ -919,20 +960,47 @@ function bindSheet() {
   bindAccount(sheetEl);
   const form = document.getElementById("profile-form");
   if (form) form.onsubmit = (event) => { event.preventDefault(); saveOwnProfile(); };
+  const photoToggle = document.getElementById("photo-toggle");
+  const photoPanel = document.getElementById("photo-panel");
+  const closePhotos = () => {
+    if (!photoPanel || !photoToggle) return;
+    photoPanel.classList.remove("open");
+    photoToggle.setAttribute("aria-expanded", "false");
+  };
+  if (photoToggle && photoPanel) {
+    photoToggle.onclick = () => {
+      const open = !photoPanel.classList.contains("open");
+      photoPanel.classList.toggle("open", open);
+      photoToggle.setAttribute("aria-expanded", String(open));
+    };
+  }
   sheetEl.querySelectorAll("[data-avatar]").forEach((btn) => {
     btn.onclick = () => {
       state.avatarPick = { kind: "builtin", id: btn.dataset.avatar };
       sheetEl.querySelectorAll("[data-avatar]").forEach((el) => el.classList.toggle("on", el === btn));
+      const head = sheetEl.querySelector(".profile-head img");
+      const chosen = btn.querySelector("img");
+      if (head && chosen) head.src = chosen.src;
+      closePhotos();
     };
   });
   const providerPhoto = document.getElementById("provider-photo");
-  if (providerPhoto) providerPhoto.onclick = () => { state.avatarPick = { kind: "provider" }; };
+  if (providerPhoto) providerPhoto.onclick = () => {
+    state.avatarPick = { kind: "provider" };
+    const head = sheetEl.querySelector(".profile-head img");
+    if (head && state.me && state.me.photoURL) head.src = state.me.photoURL;
+    closePhotos();
+    toast("Photo ready. Save to keep it.");
+  };
   const photo = document.getElementById("photo-file");
   if (photo) photo.onchange = async () => {
     const file = photo.files && photo.files[0];
     if (!file) return;
     try {
       state.avatarPick = await fileToAvatar(file);
+      const head = sheetEl.querySelector(".profile-head img");
+      if (head) head.src = state.avatarPick.data;
+      closePhotos();
       toast("Photo ready. Save to keep it.");
     } catch (error) {
       toast(error.message || "Could not use that photo");

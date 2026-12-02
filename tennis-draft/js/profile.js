@@ -115,13 +115,11 @@ export async function loadMe() {
     const ref = fs.doc(db, "users", user.uid);
     const snap = await fs.getDoc(ref);
     if (snap.exists()) {
-      const me = fromDoc(user.uid, snap.data());
-      me.anonymous = user.isAnonymous;
-      if (!user.isAnonymous) me.provider = providerKind(user) || me.provider;
+      const me = attachAuth(fromDoc(user.uid, snap.data()), user);
       writeLocal(me);
       return me;
     }
-    const created = await createGuest(user.uid);
+    const created = attachAuth(await createGuest(user.uid), user);
     writeLocal(created);
     return created;
   } catch {
@@ -280,11 +278,27 @@ export async function publishSeason(profile, entry) {
   return { profile: next, testName: isTestName(profile.displayName) };
 }
 
+function providerIds(user) {
+  return (user && user.providerData || []).map((item) => item.providerId);
+}
+
 function providerKind(user) {
-  const ids = (user.providerData || []).map((item) => item.providerId);
-  if (ids.includes("facebook.com")) return "facebook";
+  const ids = providerIds(user);
   if (ids.includes("google.com")) return "google";
+  if (ids.includes("facebook.com")) return "facebook";
   return "anonymous";
+}
+
+function attachAuth(profile, user) {
+  profile.linked = providerIds(user);
+  profile.anonymous = !profile.linked.length || !!user.isAnonymous;
+  if (!user.isAnonymous) profile.provider = providerKind(user);
+  if (!profile.photoURL && user.photoURL) profile.photoURL = user.photoURL;
+  return profile;
+}
+
+function providerFor(kind) {
+  return kind === "facebook" ? "facebook.com" : "google.com";
 }
 
 export async function linkSignIn(kind) {
@@ -296,7 +310,7 @@ export async function linkSignIn(kind) {
   let signed = user;
   let switched = false;
   try {
-    if (user && user.isAnonymous) {
+    if (user) {
       const linked = await authSdk.linkWithPopup(user, provider);
       signed = linked.user;
     } else {
@@ -312,16 +326,34 @@ export async function linkSignIn(kind) {
       const result = await authSdk.signInWithCredential(auth, cred);
       signed = result.user;
       switched = true;
-    } else if (code === "auth/popup-blocked" && user && user.isAnonymous) {
+    } else if (code === "auth/popup-blocked" && user) {
       await authSdk.linkWithRedirect(user, provider);
       return { redirect: true, switched: false, profile: null };
+    } else if (code === "auth/provider-already-linked") {
+      const me = attachAuth(await adoptProvider(fs, db, user), user);
+      writeLocal(me);
+      return { redirect: false, switched: false, profile: me };
     } else {
       throw error;
     }
   }
-  const me = await adoptProvider(fs, db, signed);
+  const me = attachAuth(await adoptProvider(fs, db, signed), signed);
   writeLocal(me);
   return { redirect: false, switched, profile: me };
+}
+
+export async function unlinkSignIn(kind) {
+  const { auth, user, db, fs, sdk } = await cloud();
+  const authSdk = await import(`${sdk}/firebase-auth.js`);
+  if (!user) throw new Error("Not signed in");
+  if (providerIds(user).length < 2) throw new Error("Link another sign-in before disconnecting this one");
+  const next = await authSdk.unlink(user, providerFor(kind));
+  const fresh = next.user || auth.currentUser;
+  const snap = await fs.getDoc(fs.doc(db, "users", fresh.uid));
+  const base = snap.exists() ? fromDoc(fresh.uid, snap.data()) : (cachedProfile() || { displayName: "Player" });
+  const me = attachAuth(base, fresh);
+  writeLocal(me);
+  return me;
 }
 
 async function adoptProvider(fs, db, user) {
