@@ -35,7 +35,7 @@ export const TUNING = {
   gapDivisor: 8,
   tourMean: 84,
   tourPull: 0.48,
-  formStd: 1.05,
+  formStd: 3,
   staGrowth: 0.62,
   bo5Sta: 0.38,
   lateMen: 1.55,
@@ -1065,19 +1065,12 @@ export function seasonScore(result, options = {}) {
   const raw = win + slams + masters + finals + small;
   const scaled = raw * scale;
   const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === mastersTarget && finalsText === "Champion";
-  // Below 84 the score is the scaled total, so a typical expert season stays put.
-  // Above 84 it is squeezed toward 99, which now needs almost every big title.
-  // WTA passes a scale under 1 so the same curve lines up with the ATP tour.
-  const knee = 84;
-  const ceiling = 108;
+  // Same curve for both tours. WTA passes a scale under 1 first so the
+  // combined board stays level. Match-to-match form already knocks a strong
+  // season into the 60s. 99 is only a perfect, undefeated sweep.
   let score;
   if (perfect) score = 100;
-  else if (scaled <= knee) score = Math.max(0, Math.round(scaled));
-  else {
-    const t = Math.min(1, (scaled - knee) / (ceiling - knee));
-    const eased = 1 - (1 - t) ** 2;
-    score = Math.min(99, Math.round(knee + eased * 15));
-  }
+  else score = Math.min(99, Math.max(0, Math.round(scaled)));
   return {
     score,
     label: scoreLabel(score),
