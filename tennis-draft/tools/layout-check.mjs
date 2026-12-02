@@ -73,6 +73,21 @@ async function prepare(page, payload) {
   await page.evaluate(async (raw) => {
     localStorage.setItem("tennis-draft-v1", raw);
     localStorage.setItem("tennis-draft-theme", "system");
+    localStorage.setItem("tennis-draft-profile-v1", JSON.stringify({
+      uid: "layout",
+      displayName: "Ada Lovelace",
+      anonymous: true,
+      provider: "anonymous",
+      photoURL: null,
+      avatar: { kind: "builtin", id: "avatar-01-ball" },
+      games: 4,
+      scoreSum: 280,
+      best: 99,
+      bestSeason: { score: 99, record: "80-8", slams: 3, masters: 2 },
+      recent: [{ score: 99, record: "80-8", slams: 3, masters: 2 }],
+      createdAt: "2026-01-02T00:00:00.000Z",
+      nameChangedAt: null,
+    }));
     const regs = await navigator.serviceWorker.getRegistrations();
     await Promise.all(regs.map((reg) => reg.unregister()));
   }, JSON.stringify(payload));
@@ -168,9 +183,11 @@ for (const scheme of SCHEMES) {
     await page.click("#summary");
     await page.waitForSelector(".stop");
     await measure(page, `${tag} history`);
-    await page.click("#submit-btn");
-    await page.waitForSelector("#name-input");
-    await measure(page, `${tag} submit`);
+    if (await page.locator("#submit-btn").count()) failures.push(`${tag} still asks for a score name`);
+    if (!(await page.locator("#share-btn").count())) failures.push(`${tag} share is missing`);
+    await page.click("#me-btn");
+    await page.waitForSelector(".profile-head, .who");
+    await measure(page, `${tag} profile`);
     await page.click("#close-btn");
     await page.click("#board-btn");
     await page.waitForSelector(".board");

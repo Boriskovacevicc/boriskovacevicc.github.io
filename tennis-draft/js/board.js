@@ -1,48 +1,20 @@
-// ATP / WTA leaderboard on the existing boki-games Firebase project.
-// Anonymous sign-in is already enabled. WTA is accepted by the rules and
-// reserved in the UI; this build only submits ATP scores.
-//
-// The public web config matches shared/store.config.js. It is not a secret.
+// ATP / WTA / combined leaderboard. Scores are written with the profile
+// update, in one transaction. This module only reads.
 
-import { hasDuplicatePlayer } from "./engine.js";
+import { cloud, currentUid } from "./cloud.js";
 
-const SDK = "https://www.gstatic.com/firebasejs/11.10.0";
 const COLLECTION = "tennisDraftScores";
 const CACHE_KEY = "tennis-draft-board-v1";
-const NAME_KEY = "tennis-draft-player-name";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAFwL_ldrdUFjy6oSAuaen79GCQfPDo86Y",
-  authDomain: "boki-games.firebaseapp.com",
-  projectId: "boki-games",
-  storageBucket: "boki-games.firebasestorage.app",
-  messagingSenderId: "1075568553770",
-  appId: "1:1075568553770:web:584e91ed74d4f5a24d3853",
-};
+export const TOURS = ["ATP", "WTA", "COMBINED"];
 
-export const TOURS = ["ATP", "WTA"];
-
-let boot = null;
 let db = null;
 let fs = null;
-let uid = null;
+
+export { currentUid };
 
 export function isTestName(name) {
   return String(name || "").toLowerCase().includes("test");
-}
-
-export function rememberedName() {
-  try {
-    return localStorage.getItem(NAME_KEY) || "";
-  } catch {
-    return "";
-  }
-}
-
-export function rememberName(name) {
-  try {
-    localStorage.setItem(NAME_KEY, name);
-  } catch { /* private mode */ }
 }
 
 export function loadBoardCache() {
@@ -71,26 +43,9 @@ export function startOfUtcWeek(now = new Date()) {
 }
 
 async function ensure() {
-  if (boot) return boot;
-  boot = (async () => {
-    const { initializeApp, getApps } = await import(`${SDK}/firebase-app.js`);
-    const { getAuth, signInAnonymously } = await import(`${SDK}/firebase-auth.js`);
-    fs = await import(`${SDK}/firebase-firestore.js`);
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    try {
-      db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache() });
-    } catch {
-      db = fs.getFirestore(app);
-    }
-    const auth = getAuth(app);
-    const cred = await signInAnonymously(auth);
-    uid = cred.user.uid;
-    return true;
-  })().catch((error) => {
-    boot = null;
-    throw error;
-  });
-  return boot;
+  const ready = await cloud();
+  db = ready.db;
+  fs = ready.fs;
 }
 
 function rowFromDoc(docSnap) {
@@ -155,49 +110,11 @@ export async function loadLeaderboard(tour = "COMBINED") {
     const weekRows = [...weekMap.values()]
       .sort((a, b) => b.score - a.score || String(b.createdAt).localeCompare(String(a.createdAt)))
       .slice(0, 100);
-    const payload = { tour, allTime: all, week: weekRows, uid, offline: false };
+    const payload = { tour, allTime: all, week: weekRows, uid: currentUid(), offline: false };
     saveBoardCache(payload);
     return payload;
   } catch (error) {
-    if (cachedTour) return { ...cachedTour, uid, offline: true, error: error && error.code };
-    return { tour, allTime: [], week: [], uid, offline: true, error: error && error.code };
+    if (cachedTour) return { ...cachedTour, uid: currentUid(), offline: true, error: error && error.code };
+    return { tour, allTime: [], week: [], uid: currentUid(), offline: true, error: error && error.code };
   }
-}
-
-export async function submitScore(entry) {
-  await ensure();
-  const name = String(entry.name || "").trim().replace(/\s+/g, " ");
-  if (name.length < 1 || name.length > 20) throw new Error("Name must be 1 to 20 characters");
-  const score = Math.round(Number(entry.score));
-  if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error("Score is out of range");
-  if (hasDuplicatePlayer((entry.build || []).map((slot) => ({ name: slot.player || slot.name })))) {
-    throw new Error("Each player can be drafted once");
-  }
-  const id = `atp_${uid}_${String(entry.resultId || Date.now()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40)}`;
-  const doc = {
-    tour: "ATP",
-    name,
-    score,
-    wins: Math.round(Number(entry.wins) || 0),
-    losses: Math.round(Number(entry.losses) || 0),
-    slams: Math.round(Number(entry.slams) || 0),
-    masters: Math.round(Number(entry.masters) || 0),
-    record: String(entry.record || "").slice(0, 12),
-    build: (entry.build || []).slice(0, 9).map((slot) => ({
-      attr: String(slot.attr || "").slice(0, 12),
-      player: String(slot.player || slot.name || "").slice(0, 40),
-      era: String(slot.era || "").slice(0, 20),
-      surface: slot.surface,
-      rating: Math.round(Number(slot.rating) || 0),
-    })).sort((a, b) => (a.player < b.player ? -1 : a.player > b.player ? 1 : 0)),
-    createdAt: fs.serverTimestamp(),
-    uid,
-  };
-  await fs.setDoc(fs.doc(db, COLLECTION, id), doc);
-  rememberName(name);
-  return { id, uid, name, testName: isTestName(name) };
-}
-
-export function currentUid() {
-  return uid;
 }
