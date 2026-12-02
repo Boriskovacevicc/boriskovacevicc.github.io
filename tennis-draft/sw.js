@@ -19,7 +19,7 @@ const ASSETS = [
   "./data/wta-players.json",
   "./flags/4x3/cn.svg", "./flags/4x3/by.svg", "./flags/4x3/kz.svg", "./flags/4x3/tn.svg",
   "./flags/4x3/hu.svg", "./flags/4x3/pt.svg", "./flags/4x3/kr.svg", "./flags/4x3/nz.svg",
-  "./flags/4x3/tr.svg", "./flags/4x3/tw.svg", "./flags/4x3/eg.svg",
+  "./flags/4x3/tr.svg", "./flags/4x3/tw.svg", "./flags/4x3/eg.svg", "./flags/4x3/il.svg",
   "./fonts/outfit-500.woff2",
   "./fonts/outfit-700.woff2",
   "./fonts/outfit-800.woff2",

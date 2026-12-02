@@ -64,7 +64,7 @@ const FLAG_FILE = {
   ROU: "ro", MEX: "mx", IND: "in", SVK: "sk", CYP: "cy", THA: "th", JPN: "jp",
   LAT: "lv", NOR: "no", DEN: "dk", GEO: "ge", URS: "su", YUG: "yu", TCH: "cz",
   CSK: "cz", GDR: "dd", DDR: "dd", CHN: "cn", BLR: "by", KAZ: "kz", TUN: "tn",
-  HUN: "hu", POR: "pt", KOR: "kr", NZL: "nz", TUR: "tr", TPE: "tw", EGY: "eg",
+  HUN: "hu", POR: "pt", KOR: "kr", NZL: "nz", TUR: "tr", TPE: "tw", EGY: "eg", ISR: "il",
 };
 const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", "#3a3424", "#16382f"];
 const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
