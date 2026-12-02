@@ -1014,9 +1014,18 @@ export function seasonScore(result) {
   small = Math.min(SCORE_WEIGHTS.smallCap, small);
   const raw = win + slams + masters + finals + small;
   const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === 9 && finalsText === "Champion";
-  let score = Math.max(0, Math.min(100, Math.round(raw)));
+  // Below 84 the score is the raw total, so a typical expert season stays put.
+  // Above 84 it is squeezed toward 99, which now needs almost every big title.
+  const knee = 84;
+  const ceiling = 108;
+  let score;
   if (perfect) score = 100;
-  else score = Math.min(99, score);
+  else if (raw <= knee) score = Math.max(0, Math.round(raw));
+  else {
+    const t = Math.min(1, (raw - knee) / (ceiling - knee));
+    const eased = 1 - (1 - t) ** 2;
+    score = Math.min(99, Math.round(knee + eased * 15));
+  }
   return {
     score,
     label: scoreLabel(score),

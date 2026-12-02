@@ -205,7 +205,38 @@ for (const scheme of SCHEMES) {
       const box = el.getBoundingClientRect();
       return box.width / box.height;
     }));
-    if (ratios.some((ratio) => Math.abs(ratio - 4 / 3) > 0.08)) {
+    const phoneRow = width <= 540 && height > width;
+    if (phoneRow) {
+      if (ratios.length !== 8 || ratios.some((ratio) => ratio < 4)) {
+        failures.push(`${tag} row ratio ${ratios.map((ratio) => ratio.toFixed(2)).join(",")}`);
+      }
+      const fit = await page.evaluate(() => {
+        const cards = [...document.querySelectorAll(".pcard")];
+        const card = cards[0].getBoundingClientRect();
+        const flag = cards[0].querySelector(".flag-field").getBoundingClientRect();
+        const last = cards.at(-1).getBoundingClientRect();
+        const banner = document.querySelector(".ad-slot").getBoundingClientRect();
+        return {
+          flagH: flag.height, cardH: card.height, flagW: flag.width, cardW: card.width,
+          flagTop: flag.top, flagBottom: flag.bottom, cardTop: card.top, cardBottom: card.bottom,
+          last: last.bottom, banner: banner.top,
+        };
+      });
+      const span = fit.flagW / fit.cardW;
+      const aspect = fit.flagW / fit.flagH;
+      if (Math.abs(aspect - 4 / 3) > 0.08) {
+        failures.push(`${tag} flag aspect ${aspect.toFixed(2)}`);
+      }
+      if (fit.flagTop > fit.cardTop + 1 || fit.flagBottom < fit.cardBottom - 1) {
+        failures.push(`${tag} flag does not fill the row`);
+      }
+      if (span < 0.4 || span > 0.52) {
+        failures.push(`${tag} flag span ${(span * 100).toFixed(0)}%`);
+      }
+      if (height >= 800 && fit.last > fit.banner + 1) {
+        failures.push(`${tag} eighth row sits under the banner ${fit.last.toFixed(0)} > ${fit.banner.toFixed(0)}`);
+      }
+    } else if (ratios.some((ratio) => Math.abs(ratio - 4 / 3) > 0.08)) {
       failures.push(`${tag} card ratio ${ratios.map((ratio) => ratio.toFixed(2)).join(",")}`);
     }
     const lockedClass = await page.locator("[data-slot='1']").getAttribute("class");
