@@ -1,7 +1,7 @@
 // Shared Firebase boot for 6–0 6–0. The web config matches shared/store.config.js.
 // It is not a secret. Anonymous sign-in is already enabled on boki-games.
 //
-// Google is on. Facebook stays off until a Meta app id is added.
+// Google and Facebook are both on. The Meta app id is set in Firebase.
 // There is no Apple sign-in and nothing here is billed.
 
 const SDK = "https://www.gstatic.com/firebasejs/11.10.0";
@@ -16,7 +16,7 @@ const firebaseConfig = {
 };
 
 export const GOOGLE_ENABLED = true;
-export const FACEBOOK_ENABLED = false;
+export const FACEBOOK_ENABLED = true;
 
 let boot = null;
 let db = null;
