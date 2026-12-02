@@ -1065,12 +1065,16 @@ export function seasonScore(result, options = {}) {
   const raw = win + slams + masters + finals + small;
   const scaled = raw * scale;
   const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === mastersTarget && finalsText === "Champion";
-  // Same curve for both tours. WTA passes a scale under 1 first so the
-  // combined board stays level. Match-to-match form already knocks a strong
-  // season into the 60s. 99 is only a perfect, undefeated sweep.
+  // Shared by both tours. WTA applies its scale first. A typical season
+  // stays in the 50s or low 60s, a good one in the 70s or 80s, and 90 needs
+  // a huge year. 99 is unreachable; 100 is only a perfect sweep.
+  let lifted;
+  if (scaled <= 35) lifted = scaled * (58 / 35);
+  else if (scaled <= 80) lifted = 58 + (scaled - 35) * (26 / 45);
+  else lifted = 84 + (scaled - 80) * (13 / 28);
   let score;
   if (perfect) score = 100;
-  else score = Math.min(99, Math.max(0, Math.round(scaled)));
+  else score = Math.min(99, Math.max(0, Math.round(lifted)));
   return {
     score,
     label: scoreLabel(score),
