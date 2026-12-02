@@ -114,24 +114,27 @@ function visible(rows) {
   return rows.filter((row) => row.name && !isTestName(row.name));
 }
 
-export async function loadLeaderboard(tour = "ATP") {
+export async function loadLeaderboard(tour = "COMBINED") {
   const cached = loadBoardCache();
   const cachedTour = cached && cached.tour === tour ? cached : null;
+  const combined = tour === "COMBINED";
   try {
     await ensure();
     const col = fs.collection(db, COLLECTION);
     let snaps;
     try {
-      snaps = await fs.getDocs(fs.query(
-        col,
-        fs.where("tour", "==", tour),
-        fs.orderBy("score", "desc"),
-        fs.limit(100),
-      ));
+      snaps = combined
+        ? await fs.getDocs(fs.query(col, fs.orderBy("score", "desc"), fs.limit(100)))
+        : await fs.getDocs(fs.query(
+          col,
+          fs.where("tour", "==", tour),
+          fs.orderBy("score", "desc"),
+          fs.limit(100),
+        ));
     } catch {
       snaps = await fs.getDocs(fs.query(col, fs.orderBy("score", "desc"), fs.limit(160)));
     }
-    const all = visible(snaps.docs.map(rowFromDoc).filter((row) => row.tour === tour))
+    const all = visible(snaps.docs.map(rowFromDoc).filter((row) => combined || row.tour === tour))
       .sort((a, b) => b.score - a.score || String(b.createdAt).localeCompare(String(a.createdAt)))
       .slice(0, 100);
     const weekStart = startOfUtcWeek().toISOString();
@@ -143,7 +146,7 @@ export async function loadLeaderboard(tour = "ATP") {
     let recent = [];
     try {
       const recentSnap = await fs.getDocs(fs.query(col, fs.orderBy("createdAt", "desc"), fs.limit(200)));
-      recent = visible(recentSnap.docs.map(rowFromDoc).filter((row) => row.tour === tour && row.createdAt && row.createdAt >= weekStart));
+      recent = visible(recentSnap.docs.map(rowFromDoc).filter((row) => (combined || row.tour === tour) && row.createdAt && row.createdAt >= weekStart));
     } catch { /* the top-100 week slice still stands */ }
     const weekMap = new Map();
     for (const row of [...week, ...recent]) weekMap.set(row.id, row);
