@@ -259,14 +259,15 @@ body::before {
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-columns: auto 1fr auto;
   grid-template-areas:
-    "mono name rate"
-    "mono meta rate";
+    "mono . rate"
+    "name name name"
+    "meta meta meta";
   column-gap: 8px;
   row-gap: 2px;
   align-items: center;
-  align-content: center;
+  align-content: end;
   text-align: left;
   border: 1px solid rgba(255,255,255,0.06);
   background: var(--card);
@@ -281,12 +282,12 @@ body::before {
 .flag-field {
   inset: 0;
   background: var(--flag) center / cover no-repeat;
-  opacity: 0.72;
+  opacity: 1;
   z-index: 0;
 }
 .flag-wash {
   z-index: 1;
-  background: linear-gradient(100deg, color-mix(in srgb, var(--card) 88%, transparent) 0%, color-mix(in srgb, var(--card) 62%, transparent) 48%, color-mix(in srgb, var(--card) 42%, transparent) 100%);
+  background: linear-gradient(to top, color-mix(in srgb, var(--card) 72%, transparent) 0%, color-mix(in srgb, var(--card) 28%, transparent) 42%, color-mix(in srgb, var(--card) 12%, transparent) 100%);
 }
 .flag-sheen {
   z-index: 2;
@@ -311,8 +312,10 @@ body::before {
 }
 .pcard-name {
   grid-area: name;
-  font-weight: 700; font-size: 13.5px; letter-spacing: -0.02em; line-height: 1.15;
+  font-weight: 700; font-size: 12px; letter-spacing: -0.02em; line-height: 1.15;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .pcard-meta { grid-area: meta; color: var(--faint); font-size: 11px; display: flex; gap: 4px; align-items: center; }
 .pcard-rate {
@@ -806,10 +809,9 @@ details[open] summary::after { content: "▴"; }
   .slot-v { font-size: 1.65rem; }
   .cards { gap: 14px; }
   .pcard { min-height: 0; padding: 16px 18px; border-radius: 18px; }
-  .pcard-name { font-size: 1.08rem; }
+  .pcard-name { font-size: 14px; }
   .pcard-rate { font-size: 2rem; }
   .mono { width: 46px; height: 46px; font-size: 15px; }
-  .pcard { grid-template-columns: 46px minmax(0, 1fr) auto; }
   .stage { padding: 16px; border-radius: 22px; }
   .result { gap: 22px; }
   .result-lead, .result-detail { gap: 18px; }
@@ -915,7 +917,6 @@ details[open] summary::after { content: "▴"; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .pcard {
     min-height: 0; padding: 4px 5px;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
   }
   .mono { width: 28px; height: 28px; font-size: 11px; border-radius: 8px; }
   .pcard-rate { font-size: 16px; }
@@ -950,7 +951,7 @@ html[data-theme="light"] body {
     linear-gradient(180deg, #fffdf8 0%, var(--bg) 28%);
 }
 html[data-theme="light"] body::before {
-  opacity: 0.22;
+  opacity: 0.09;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%2314241c' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>");
 }
 html[data-theme="light"] .stage,

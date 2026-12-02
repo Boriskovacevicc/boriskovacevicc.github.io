@@ -201,6 +201,13 @@ for (const scheme of SCHEMES) {
     }
     await page.click("[data-slot='0']");
     await page.waitForSelector(".pcard");
+    const ratios = await page.evaluate(() => [...document.querySelectorAll(".pcard")].map((el) => {
+      const box = el.getBoundingClientRect();
+      return box.width / box.height;
+    }));
+    if (ratios.some((ratio) => Math.abs(ratio - 4 / 3) > 0.08)) {
+      failures.push(`${tag} card ratio ${ratios.map((ratio) => ratio.toFixed(2)).join(",")}`);
+    }
     const lockedClass = await page.locator("[data-slot='1']").getAttribute("class");
     if (!lockedClass || !lockedClass.includes("locked")) failures.push(`${tag} second stat is not locked`);
     const before = (await page.locator(".pcard-name").allInnerTexts()).join("|");
