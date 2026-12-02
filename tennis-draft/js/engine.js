@@ -74,7 +74,10 @@ const POINTS = {
   M1000: { W: 1000, F: 650, SF: 400, QF: 200, R16: 100, R32: 50, R64: 10 },
   500: { W: 500, F: 330, SF: 200, QF: 100, R16: 50, R32: 0 },
   250: { W: 250, F: 165, SF: 100, QF: 50, R16: 25, R32: 0 },
+  125: { W: 125, F: 81, SF: 49, QF: 25, R16: 13, R32: 0 },
 };
+
+let activeCalendar = null;
 
 export const CALENDAR = [
   { id: "adelaide", name: "Adelaide", tier: "250", surface: "Hard", week: 1, endWeek: 1, bestOf: 3 },
@@ -101,6 +104,32 @@ export const CALENDAR = [
   { id: "paris", name: "Paris", tier: "M1000", surface: "Hard", week: 45, endWeek: 45, bestOf: 3, mandatory: true, indoor: true },
   { id: "finals", name: "ATP Finals", tier: "F", surface: "Hard", week: 47, endWeek: 47, bestOf: 3, indoor: true },
 ];
+
+export const WTA_CALENDAR = [
+  { id: "auckland", name: "Auckland", tier: "250", surface: "Hard", week: 1, endWeek: 1, bestOf: 3 },
+  { id: "adelaide", name: "Adelaide", tier: "250", surface: "Hard", week: 2, endWeek: 2, bestOf: 3 },
+  { id: "ao", name: "Australian Open", tier: "GS", surface: "Hard", week: 3, endWeek: 4, bestOf: 3 },
+  { id: "abudhabi", name: "Abu Dhabi Open", tier: "500", surface: "Hard", week: 6, endWeek: 6, bestOf: 3 },
+  { id: "doha", name: "Doha", tier: "M1000", surface: "Hard", week: 7, endWeek: 7, bestOf: 3, mandatory: true },
+  { id: "dubai", name: "Dubai", tier: "M1000", surface: "Hard", week: 8, endWeek: 8, bestOf: 3, mandatory: true },
+  { id: "iw", name: "Indian Wells", tier: "M1000", surface: "Hard", week: 10, endWeek: 11, bestOf: 3, mandatory: true },
+  { id: "miami", name: "Miami", tier: "M1000", surface: "Hard", week: 12, endWeek: 13, bestOf: 3, mandatory: true },
+  { id: "madrid", name: "Madrid", tier: "M1000", surface: "Clay", week: 17, endWeek: 18, bestOf: 3, mandatory: true },
+  { id: "rome", name: "Rome", tier: "M1000", surface: "Clay", week: 19, endWeek: 20, bestOf: 3, mandatory: true },
+  { id: "rg", name: "Roland Garros", tier: "GS", surface: "Clay", week: 22, endWeek: 23, bestOf: 3 },
+  { id: "birmingham", name: "Birmingham Open (WTA 125)", tier: "125", surface: "Grass", week: 24, endWeek: 24, bestOf: 3 },
+  { id: "eastbourne", name: "Eastbourne", tier: "500", surface: "Grass", week: 25, endWeek: 25, bestOf: 3 },
+  { id: "wim", name: "Wimbledon", tier: "GS", surface: "Grass", week: 27, endWeek: 28, bestOf: 3 },
+  { id: "canada", name: "Canada", tier: "M1000", surface: "Hard", week: 32, endWeek: 32, bestOf: 3, mandatory: true },
+  { id: "cincy", name: "Cincinnati", tier: "M1000", surface: "Hard", week: 33, endWeek: 33, bestOf: 3, mandatory: true },
+  { id: "uso", name: "US Open", tier: "GS", surface: "Hard", week: 35, endWeek: 36, bestOf: 3 },
+  { id: "wuhan", name: "Wuhan", tier: "M1000", surface: "Hard", week: 39, endWeek: 39, bestOf: 3, mandatory: true },
+  { id: "beijing", name: "Beijing", tier: "M1000", surface: "Hard", week: 40, endWeek: 41, bestOf: 3, mandatory: true },
+  { id: "tokyo", name: "Tokyo", tier: "500", surface: "Hard", week: 43, endWeek: 43, bestOf: 3 },
+  { id: "finals", name: "WTA Finals", tier: "F", surface: "Hard", week: 46, endWeek: 46, bestOf: 3, indoor: true },
+];
+
+activeCalendar = CALENDAR;
 
 const ROUND_ORDER = ["R128", "R64", "R32", "R16", "QF", "SF", "F"];
 
@@ -335,7 +364,7 @@ function totalPoints(player, week = 47) {
   const byId = player.ledger;
   let sum = Math.round(player.preseason * preseasonFade(week));
   const others = [];
-  for (const ev of CALENDAR) {
+  for (const ev of activeCalendar) {
     const pts = byId[ev.id];
     if (ev.tier === "F") {
       if (pts) sum += pts;
@@ -458,7 +487,7 @@ function userRank(tour) {
 
 function shouldSkip(user, event, rank) {
   if (rank > 8) return false;
-  if (event.tier === "250" && user.fatigue >= TUNING.skip250Fatigue) return true;
+  if ((event.tier === "250" || event.tier === "125") && user.fatigue >= TUNING.skip250Fatigue) return true;
   if (event.tier === "500" && user.fatigue >= TUNING.skip500Fatigue) return true;
   return false;
 }
@@ -783,10 +812,15 @@ function opponentView(player, late, rankMap) {
   return describeOpponent(player, late, rankMap);
 }
 
-export function simulateSeason(userRatings, db, rng = makeRng((Math.random() * 0x100000000) >>> 0)) {
+export function simulateSeason(userRatings, db, rng = makeRng((Math.random() * 0x100000000) >>> 0), options = {}) {
   if (!Array.isArray(userRatings) || userRatings.length !== 9) {
     throw new Error("A season needs nine attribute ratings");
   }
+  const previousCalendar = activeCalendar;
+  activeCalendar = options.calendar || CALENDAR;
+  const weights = options.weights || SCORE_WEIGHTS;
+  const mastersTarget = options.mastersTarget || 9;
+  const mastersName = options.mastersName || "Masters";
   const { tour, user, facePool } = buildTour(db, userRatings, rng);
   const tournaments = [];
   let wins = 0;
@@ -807,7 +841,7 @@ export function simulateSeason(userRatings, db, rng = makeRng((Math.random() * 0
     }
   };
 
-  for (const event of CALENDAR) {
+  for (const event of activeCalendar) {
     refreshScores(tour, event.week);
     const rank = userRank(tour);
     recover(user, event);
@@ -933,11 +967,15 @@ export function simulateSeason(userRatings, db, rng = makeRng((Math.random() * 0
     tournaments,
     ratings: user.ratings.Hard.slice(),
   };
+  result.tour = options.tour || "ATP";
+  result.mastersTarget = mastersTarget;
+  result.mastersName = mastersName;
   result.headline = headlineOf(result);
-  const scored = seasonScore(result);
+  const scored = seasonScore(result, { weights, mastersTarget, scale: options.scale });
   result.seasonScore = scored.score;
   result.scoreLabel = scored.label;
   result.scoreParts = scored.parts;
+  activeCalendar = previousCalendar;
   return result;
 }
 
@@ -946,7 +984,7 @@ const SCORE_WEIGHTS = {
   slam: { W: 10, F: 6, SF: 3, QF: 1.5, R16: 0.5 },
   master: { W: 2, F: 1.2, SF: 0.6, QF: 0.25 },
   finals: { W: 12, F: 7, SF: 4, RR: 2 },
-  small: { 500: { W: 2.5, F: 1.2, SF: 0.5 }, 250: { W: 1.5, F: 0.7, SF: 0.3 } },
+  small: { 500: { W: 2.5, F: 1.2, SF: 0.5 }, 250: { W: 1.5, F: 0.7, SF: 0.3 }, 125: { W: 0.8, F: 0.4, SF: 0.15 } },
   smallCap: 8,
 };
 
@@ -969,13 +1007,25 @@ export function scoreLabel(score) {
 // 18, the Finals 12. 500s and 250s can add up to 8, then the total stops at
 // 100, so resting from those events does not take points away. A season with
 // no wins scores 0.
-export function seasonScore(result) {
+export const WTA_WEIGHTS = {
+  win: 30,
+  slam: { W: 10, F: 6, SF: 3, QF: 1.5, R16: 0.5 },
+  master: { W: 1.8, F: 1.08, SF: 0.54, QF: 0.22 },
+  finals: { W: 12, F: 7, SF: 4, RR: 2 },
+  small: { 500: { W: 2.5, F: 1.2, SF: 0.5 }, 250: { W: 1.5, F: 0.7, SF: 0.3 }, 125: { W: 0.8, F: 0.4, SF: 0.15 } },
+  smallCap: 8,
+};
+
+export function seasonScore(result, options = {}) {
+  const weights = options.weights || SCORE_WEIGHTS;
+  const mastersTarget = options.mastersTarget || 9;
+  const scale = options.scale || 1;
   const wins = result.wins || 0;
   const losses = result.losses || 0;
   const played = wins + losses;
   const empty = {
     win: 0, slams: 0, masters: 0, finals: 0, small: 0,
-    winMax: SCORE_WEIGHTS.win, slamMax: 40, masterMax: 18, finalsMax: 12, smallMax: SCORE_WEIGHTS.smallCap,
+    winMax: weights.win, slamMax: 40, masterMax: 18, finalsMax: 12, smallMax: weights.smallCap,
     slamTitles: 0, masterTitles: 0, smallTitles: 0,
     finalsText: "Did not qualify",
     raw: 0, perfect: false,
@@ -983,7 +1033,7 @@ export function seasonScore(result) {
   if (!wins || !played) {
     return { score: 0, label: scoreLabel(0), parts: empty };
   }
-  const win = losses === 0 ? SCORE_WEIGHTS.win : (SCORE_WEIGHTS.win * wins) / played;
+  const win = losses === 0 ? weights.win : (weights.win * wins) / played;
   let slams = 0;
   let masters = 0;
   let finals = 0;
@@ -997,32 +1047,34 @@ export function seasonScore(result) {
     if (t.skipped) continue;
     if (t.round !== "W") enteredAllWon = false;
     if (t.tier === "GS") {
-      slams += SCORE_WEIGHTS.slam[t.round] || 0;
+      slams += weights.slam[t.round] || 0;
       if (t.round === "W") slamTitles += 1;
     } else if (t.tier === "M1000") {
-      masters += SCORE_WEIGHTS.master[t.round] || 0;
+      masters += weights.master[t.round] || 0;
       if (t.round === "W") masterTitles += 1;
     } else if (t.tier === "F") {
       const key = t.round === "RR" ? "RR" : t.round;
-      finals = SCORE_WEIGHTS.finals[key] || 0;
+      finals = weights.finals[key] || 0;
       finalsText = t.round === "W" ? "Champion" : t.round === "F" ? "Finalist" : t.round === "SF" ? "Semi-final" : "Round robin";
-    } else if (t.tier === "500" || t.tier === "250") {
-      small += SCORE_WEIGHTS.small[t.tier][t.round] || 0;
+    } else if (t.tier === "500" || t.tier === "250" || t.tier === "125") {
+      small += (weights.small[t.tier] && weights.small[t.tier][t.round]) || 0;
       if (t.round === "W") smallTitles += 1;
     }
   }
-  small = Math.min(SCORE_WEIGHTS.smallCap, small);
+  small = Math.min(weights.smallCap, small);
   const raw = win + slams + masters + finals + small;
-  const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === 9 && finalsText === "Champion";
-  // Below 84 the score is the raw total, so a typical expert season stays put.
+  const scaled = raw * scale;
+  const perfect = losses === 0 && enteredAllWon && slamTitles === 4 && masterTitles === mastersTarget && finalsText === "Champion";
+  // Below 84 the score is the scaled total, so a typical expert season stays put.
   // Above 84 it is squeezed toward 99, which now needs almost every big title.
+  // WTA passes a scale under 1 so the same curve lines up with the ATP tour.
   const knee = 84;
   const ceiling = 108;
   let score;
   if (perfect) score = 100;
-  else if (raw <= knee) score = Math.max(0, Math.round(raw));
+  else if (scaled <= knee) score = Math.max(0, Math.round(scaled));
   else {
-    const t = Math.min(1, (raw - knee) / (ceiling - knee));
+    const t = Math.min(1, (scaled - knee) / (ceiling - knee));
     const eased = 1 - (1 - t) ** 2;
     score = Math.min(99, Math.round(knee + eased * 15));
   }
@@ -1039,7 +1091,7 @@ export function seasonScore(result) {
       slamMax: 40,
       masterMax: 18,
       finalsMax: 12,
-      smallMax: SCORE_WEIGHTS.smallCap,
+      smallMax: weights.smallCap,
       slamTitles,
       masterTitles,
       smallTitles,
@@ -1052,7 +1104,9 @@ export function seasonScore(result) {
 
 export function headlineOf(r) {
   const place = r.rank === 1 ? "year-end No. 1" : `year-end No. ${r.rank}`;
-  return `${r.slamsWon}/4 Slams, ${r.mastersWon}/9 Masters, record ${r.wins}-${r.losses}, ${place}`;
+  const target = r.mastersTarget || 9;
+  const label = r.mastersName || "Masters";
+  return `${r.slamsWon}/4 Slams, ${r.mastersWon}/${target} ${label}, record ${r.wins}-${r.losses}, ${place}`;
 }
 
 export function roundLabel(round, tier) {

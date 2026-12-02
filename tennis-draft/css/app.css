@@ -85,8 +85,9 @@ body::before {
   pointer-events: none;
   z-index: 0;
   opacity: 0.16;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%23dff25a' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>") center bottom / min(980px, 120%) auto no-repeat;
-  mask-image: linear-gradient(to top, #000 0%, transparent 88%);
+  background-color: var(--accent);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>") center bottom / min(980px, 120%) auto no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>") center bottom / min(980px, 120%) auto no-repeat;
 }
 .app {
   position: relative;
@@ -101,6 +102,31 @@ body::before {
   padding-right: var(--safe-r);
 }
 
+.tour-switch {
+  flex: 1 0 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+}
+.tour-tab {
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.tour-tab.on { background: var(--accent); color: var(--on-ball); }
+.view.tour-swap { animation: tour-fade 280ms ease; }
+@keyframes tour-fade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
 .top {
   display: flex;
   align-items: center;
@@ -457,7 +483,7 @@ body::before {
   opacity: 0.72; will-change: transform;
   animation: aurora-drift 7s ease-in-out infinite alternate;
 }
-.aurora i:nth-child(1) { background: #dff25a; left: -8%; top: 6%; }
+.aurora i:nth-child(1) { background: var(--accent); left: -8%; top: 6%; }
 .aurora i:nth-child(2) { background: #3dba6e; right: -12%; top: 12%; animation-duration: 9s; }
 .aurora i:nth-child(3) { background: #6aa2ff; left: 22%; bottom: -16%; animation-duration: 8s; }
 .aurora i:nth-child(4) { background: #f6ffb0; right: 12%; bottom: 4%; width: 34%; height: 34%; animation-duration: 6.5s; opacity: 0.45; }
@@ -968,9 +994,17 @@ html[data-theme="light"] body {
     radial-gradient(900px 420px at 50% -10%, rgba(223, 242, 90, 0.35), transparent 55%),
     linear-gradient(180deg, #fffdf8 0%, var(--bg) 28%);
 }
-html[data-theme="light"] body::before {
-  opacity: 0.09;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 460'><g fill='none' stroke='%2314241c' stroke-width='1.6' stroke-linejoin='round'><path d='M150 430 L650 430 L548 150 L252 150 Z'/><path d='M400 430 L400 150'/><path d='M188 330 L612 330'/><path d='M214 240 L586 240'/><path d='M236 190 L564 190'/></g></svg>");
+html[data-theme="light"] body::before { opacity: 0.09; }
+html[data-tour="WTA"] {
+  --accent: #ff4d9a;
+  --line: rgba(255, 77, 154, 0.22);
+  --stat-hot: #ff4d9a;
+  --accent-text: #ff4d9a;
+}
+html[data-theme="light"][data-tour="WTA"] {
+  --stat-hot: #a31858;
+  --accent-text: #a31858;
+  --line: rgba(163, 24, 88, 0.2);
 }
 html[data-theme="light"] .stage,
 html[data-theme="light"] .era-window,
@@ -1069,11 +1103,11 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
   .view:has(.cards) .slot { min-height: 0; padding: 2px 4px; }
   .view:has(.cards) .slot-v { font-size: 13px; }
   .view:has(.cards) .slot-k { font-size: 8px; }
-  .view:has(.cards) .stage { padding: 6px; }
-  .view:has(.cards) .stage-head { margin-bottom: 3px; min-height: 0; }
+  .view:has(.cards) .stage { padding: 4px; }
+  .view:has(.cards) .stage-head { margin-bottom: 2px; min-height: 0; }
   .view:has(.cards) .era-window,
   .view:has(.cards) .era-row,
-  .view:has(.cards) .reroll { height: 28px; }
+  .view:has(.cards) .reroll { height: 24px; }
 }
 @media (max-height: 520px) {
   .view:has(.cards) .stage { padding: 4px; }

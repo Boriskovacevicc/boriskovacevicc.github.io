@@ -16,6 +16,7 @@ import {
   unlinkSignIn,
   loadMe,
   loadProfile,
+  tourSplit,
   nameCooldown,
   publishSeason,
   saveProfile,
@@ -26,6 +27,8 @@ import {
   FAMOUS_SEASONS,
   SURFACES,
   makeRng,
+  WTA_CALENDAR,
+  WTA_WEIGHTS,
   opponentText,
   roundLabel,
   hasDuplicatePlayer,
@@ -60,7 +63,8 @@ const FLAG_FILE = {
   NED: "nl", BRA: "br", UKR: "ua", BUL: "bg", BEL: "be", GRE: "gr", PER: "pe",
   ROU: "ro", MEX: "mx", IND: "in", SVK: "sk", CYP: "cy", THA: "th", JPN: "jp",
   LAT: "lv", NOR: "no", DEN: "dk", GEO: "ge", URS: "su", YUG: "yu", TCH: "cz",
-  CSK: "cz", GDR: "dd", DDR: "dd",
+  CSK: "cz", GDR: "dd", DDR: "dd", CHN: "cn", BLR: "by", KAZ: "kz", TUN: "tn",
+  HUN: "hu", POR: "pt", KOR: "kr", NZL: "nz", TUR: "tr", TPE: "tw", EGY: "eg", ISR: "il",
 };
 const INKS = ["#1b3d34", "#3a2c24", "#1d2e4e", "#3c2434", "#24382a", "#2a2c44", "#3a3424", "#16382f"];
 const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
@@ -93,12 +97,15 @@ const state = {
   byId: new Map(),
   eras: ERAS,
   save: save0,
-  draft: save0.draft || freshDraft(),
+  draft: (save0.drafts && save0.drafts[save0.tour === "WTA" ? "WTA" : "ATP"]) || (save0.tour === "WTA" ? freshDraft() : (save0.draft || freshDraft())),
   view: "draft",
   result: null,
   board: loadBoardCache(),
   boardTab: "all",
   boardTour: "COMBINED",
+  tour: save0.tour === "WTA" ? "WTA" : "ATP",
+  atpPlayers: [],
+  wtaPlayers: [],
   me: cachedProfile(),
   boardLoading: false,
   sheet: null,
@@ -177,8 +184,46 @@ function filledCount() {
   return state.draft.slots.filter(Boolean).length;
 }
 
+function tourOptions() {
+  if (state.tour !== "WTA") return { tour: "ATP" };
+  return { tour: "WTA", calendar: WTA_CALENDAR, weights: WTA_WEIGHTS, mastersTarget: 10, mastersName: "WTA 1000s", scale: 0.93 };
+}
+
+function useTourPlayers() {
+  state.players = state.tour === "WTA" ? state.wtaPlayers : state.atpPlayers;
+  state.byId = new Map();
+  for (const player of state.players) state.byId.set(pid(player), player);
+  document.documentElement.dataset.tour = state.tour === "WTA" ? "WTA" : "ATP";
+}
+
+function setTour(next) {
+  if (next !== "ATP" && next !== "WTA") return;
+  if (next === state.tour) return;
+  state.save.drafts = state.save.drafts || { ATP: null, WTA: null };
+  state.save.drafts[state.tour] = state.draft;
+  state.tour = next;
+  state.save.tour = next;
+  state.draft = state.save.drafts[next] || freshDraft();
+  state.view = "draft";
+  state.result = null;
+  state.sheet = null;
+  state.panel = null;
+  try { localStorage.setItem("tennis-draft-tour", next); } catch { /* private mode */ }
+  useTourPlayers();
+  persist();
+  if (viewEl) {
+    viewEl.classList.remove("tour-swap");
+    void viewEl.offsetWidth;
+    viewEl.classList.add("tour-swap");
+  }
+  render();
+}
+
 function persist() {
   state.save.draft = state.draft;
+  state.save.tour = state.tour;
+  state.save.drafts = state.save.drafts || { ATP: null, WTA: null };
+  state.save.drafts[state.tour] = state.draft;
   state.save.adsRemoved = !!state.save.adsRemoved;
   writeSave(state.save);
   bannerEl.hidden = !!state.save.adsRemoved;
@@ -352,8 +397,12 @@ function renderHeader() {
   const n = filledCount();
   const pips = ATTRS.map((_, i) => `<i class="pip ${state.draft.slots[i] ? "on" : ""}"></i>`).join("");
   headerEl.innerHTML = `
+    <div class="tour-switch" role="tablist" aria-label="Tour">
+      <button type="button" class="tour-tab ${state.tour === "ATP" ? "on" : ""}" data-tour-pick="ATP">ATP</button>
+      <button type="button" class="tour-tab ${state.tour === "WTA" ? "on" : ""}" data-tour-pick="WTA">WTA</button>
+    </div>
     <button type="button" class="brand" id="home-btn">
-      <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--accent)"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
       <div>
         <div class="brand-name" aria-label="${BRAND}"><span>6–0</span><span>6–0</span></div>
         <div class="brand-sub">${state.view === "result" ? "Season" : `${n} of 9`}</div>
@@ -374,6 +423,9 @@ function renderHeader() {
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
   document.getElementById("info-btn").onclick = openInfo;
   document.getElementById("home-btn").onclick = goHome;
+  headerEl.querySelectorAll("[data-tour-pick]").forEach((btn) => {
+    btn.onclick = () => setTour(btn.dataset.tourPick);
+  });
   document.getElementById("me-btn").onclick = () => openOwnProfile();
   headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
@@ -836,6 +888,7 @@ function profileHTML(profile, mine) {
       <div><b>${profile.best || 0}</b><span>Best</span></div>
     </div>
     <p class="fine">Best season ${best.record ? `${esc(best.record)} · ${best.slams}/4 Slams · ${best.score}` : "not played yet"}</p>
+    ${profile.tours ? `<p class="fine">ATP ${profile.tours.ATP.games} games, avg ${profile.tours.ATP.games ? Math.round(profile.tours.ATP.scoreSum / profile.tours.ATP.games) : 0}. WTA ${profile.tours.WTA.games} games, avg ${profile.tours.WTA.games ? Math.round(profile.tours.WTA.scoreSum / profile.tours.WTA.games) : 0}.</p>` : ""}
     ${recent ? `<ul class="recent">${recent}</ul>` : ""}
     ${editor}
     ${mine ? connectHTML(profile) : ""}
@@ -876,6 +929,7 @@ async function openOwnProfile() {
     const me = await loadMe();
     if (me) {
       state.me = me;
+      me.tours = await tourSplit(me.uid);
       if (state.sheet?.kind === "profile" && state.sheet.mine) {
         state.sheet.profile = me;
         renderSheet();
@@ -892,6 +946,7 @@ async function openProfile(uid) {
   try {
     const profile = mine ? (await loadMe()) : await loadProfile(uid);
     if (mine && profile) state.me = profile;
+    if (profile) profile.tours = await tourSplit(uid);
     if (state.sheet?.kind === "profile") {
       state.sheet.profile = profile;
       state.sheet.mine = mine;
@@ -916,6 +971,7 @@ async function publishResult(result) {
       masters: result.mastersWon,
       record: `${result.wins}-${result.losses}`,
       resultId: result.id,
+      tour: state.tour,
       build: (result.slots || []).map((slot) => ({
         attr: slot.attr,
         player: slot.name,
@@ -1057,7 +1113,7 @@ async function startSim() {
   const t0 = performance.now();
   let result;
   try {
-    result = simulateSeason(slots.map((s) => s.rating), state.players, state.rng);
+    result = simulateSeason(slots.map((s) => s.rating), state.players, state.rng, tourOptions());
   } catch (err) {
     console.error(err);
     state.busy = false;
@@ -1244,7 +1300,9 @@ function scoreBreakdown(r) {
   if (!p) return "";
   const line = (label, value, max) => `<div class="score-line"><span>${esc(label)}</span><b>${value} / ${max}</b></div>`;
   return `<div class="score-math">
-    <p>Win rate is 30, the four Slams are 40, the nine Masters are 18 and the Finals are 12. Titles at 500s and 250s can add up to 8, and the total stops at 100. Skipping a 250 or a 500 does not cost anything. 100 means you won every event you entered, including all four Slams, all nine Masters and the Finals, and you did not lose a match.</p>
+    <p>${state.tour === "WTA"
+      ? "Win rate is 30, the four Slams are 40, the ten WTA 1000s are 18 and the WTA Finals are 12. Titles at 500s, 250s and 125s can add up to 8, and the total stops at 100. Skipping a smaller event does not cost anything."
+      : "Win rate is 30, the four Slams are 40, the nine Masters are 18 and the Finals are 12. Titles at 500s and 250s can add up to 8, and the total stops at 100. Skipping a 250 or a 500 does not cost anything. 100 means you won every event you entered, including all four Slams, all nine Masters and the Finals, and you did not lose a match."}</p>
     ${line(`Win rate ${r.wins}–${r.losses}`, p.win, p.winMax)}
     ${line(`Slams, ${p.slamTitles}/4 titles`, p.slams, p.slamMax)}
     ${line(`Masters, ${p.masterTitles}/9 titles`, p.masters, p.masterMax)}
@@ -1524,15 +1582,23 @@ document.addEventListener("keydown", (event) => {
 
 async function boot() {
   try {
-    const res = await fetch("./data/atp-players.json");
-    if (!res.ok) throw new Error(String(res.status));
-    state.players = await res.json();
+    const [atpRes, wtaRes] = await Promise.all([
+      fetch("./data/atp-players.json"),
+      fetch("./data/wta-players.json"),
+    ]);
+    if (!atpRes.ok || !wtaRes.ok) throw new Error("players");
+    state.atpPlayers = await atpRes.json();
+    state.wtaPlayers = await wtaRes.json();
   } catch (err) {
     viewEl.innerHTML = `<p class="error">The player list didn't load. Check the connection and reload.</p>`;
     console.error(err);
     return;
   }
-  for (const player of state.players) state.byId.set(pid(player), player);
+  try {
+    const remembered = localStorage.getItem("tennis-draft-tour");
+    if (!state.save.tour && (remembered === "WTA" || remembered === "ATP")) state.tour = remembered;
+  } catch { /* keep the saved tour */ }
+  useTourPlayers();
   if (!state.draft?.slots || state.draft.slots.length !== 9 || !state.draft.offers) state.draft = freshDraft();
   sealDraft();
   state.view = "draft";
