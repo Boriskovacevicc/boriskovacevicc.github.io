@@ -160,6 +160,14 @@ button:focus-visible, .slot:focus-visible, .pcard:focus-visible, .build-card:foc
   transition: border-color 160ms ease, transform 160ms ease;
 }
 .slot.active { border-color: var(--ball); box-shadow: 0 0 0 1px rgba(223,242,90,0.35); }
+.slot.locked { opacity: 0.42; }
+.hint {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink);
+}
 .slot.filled { background: var(--card-2); }
 .slot:active { transform: scale(0.98); }
 .slot-k { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }

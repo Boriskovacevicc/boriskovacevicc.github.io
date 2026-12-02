@@ -15,6 +15,8 @@ import {
   makeRng,
   opponentText,
   roundLabel,
+  hasDuplicatePlayer,
+  personKey,
   seasonScore,
   simulateSeason,
 } from "./engine.js";
@@ -179,14 +181,24 @@ function playerOf(id) {
   return state.byId.get(id);
 }
 
+function takenPeople() {
+  const taken = new Set();
+  for (const slot of state.draft.slots) {
+    if (slot) taken.add(personKey(slot));
+  }
+  return taken;
+}
+
 function rollOffer(index) {
-  const used = new Set(state.draft.slots.filter(Boolean).map((s) => s.playerId));
+  const taken = takenPeople();
   const rng = state.rng;
-  let era = ERAS[rng.int(ERAS.length)];
-  let pool = state.players.filter((p) => p.era === era && !used.has(pid(p)));
-  if (pool.length < 8) {
-    era = ERAS[rng.int(ERAS.length)];
-    pool = state.players.filter((p) => p.era === era && !used.has(pid(p)));
+  const start = rng.int(ERAS.length);
+  let era = ERAS[start];
+  let pool = [];
+  for (let attempt = 0; attempt < ERAS.length; attempt++) {
+    era = ERAS[(start + attempt) % ERAS.length];
+    pool = state.players.filter((p) => p.era === era && !taken.has(personKey(p)));
+    if (pool.length >= 8) break;
   }
   const bag = pool.slice();
   rng.shuffle(bag);
@@ -196,9 +208,31 @@ function rollOffer(index) {
   }));
   state.draft.offers[index] = { era, cards };
   state.draft.active = index;
+  for (let i = 0; i < 9; i++) {
+    if (i !== index && !state.draft.slots[i]) state.draft.offers[i] = null;
+  }
+}
+
+function sealDraft() {
+  const draft = state.draft;
+  if (!draft?.offers || !draft.slots) return;
+  const active = draft.active;
+  for (let i = 0; i < 9; i++) {
+    if (draft.slots[i] || i !== active) draft.offers[i] = null;
+  }
+  if (active != null && draft.slots[active]) draft.active = null;
+}
+
+function offerIsOpen() {
+  const active = state.draft.active;
+  return active != null && !state.draft.slots[active] && !!state.draft.offers[active];
 }
 
 function openSlot(index) {
+  if (offerIsOpen() && state.draft.active !== index) {
+    toast("Pick a player for this stat first");
+    return;
+  }
   const slot = state.draft.slots[index];
   if (slot) {
     state.sheet = { kind: "locked", index };
@@ -218,6 +252,7 @@ function confirmCard(cardIndex) {
   if (!offer) return;
   const card = offer.cards[cardIndex];
   const player = playerOf(card.playerId);
+  if (!player || takenPeople().has(personKey(player))) return;
   const key = ATTRS[state.draft.active];
   state.draft.slots[state.draft.active] = {
     playerId: card.playerId,
@@ -263,13 +298,17 @@ function rerollSurface(cardIndex) {
 }
 
 function scrubPlayer(playerId) {
-  const taken = new Set(state.draft.slots.filter(Boolean).map((s) => s.playerId));
-  taken.add(playerId);
+  const taken = takenPeople();
+  const picked = playerOf(playerId);
+  if (picked) taken.add(personKey(picked));
   for (const offer of state.draft.offers) {
     if (!offer) continue;
-    offer.cards = offer.cards.filter((c) => !taken.has(c.playerId));
+    offer.cards = offer.cards.filter((c) => {
+      const player = playerOf(c.playerId);
+      return player && !taken.has(personKey(player));
+    });
     const have = new Set(offer.cards.map((c) => c.playerId));
-    const pool = state.players.filter((p) => p.era === offer.era && !taken.has(pid(p)) && !have.has(pid(p)));
+    const pool = state.players.filter((p) => p.era === offer.era && !taken.has(personKey(p)) && !have.has(pid(p)));
     state.rng.shuffle(pool);
     while (offer.cards.length < 8 && pool.length) {
       const player = pool.pop();
@@ -402,18 +441,20 @@ function renderDraft() {
   const offer = currentOffer();
   const anim = draft.anim;
   draft.anim = null;
+  const committed = offerIsOpen();
   const slots = draft.slots.map((slot, i) => {
     const meta = ATTR_META[i];
     const active = draft.active === i ? "active" : "";
+    const locked = committed && draft.active !== i ? "locked" : "";
     const seen = draft.offers[i] && !slot ? "seen" : "";
     if (!slot) {
-      return `<button class="slot ${active} ${seen}" data-slot="${i}" aria-pressed="${draft.active === i}">
+      return `<button class="slot ${active} ${seen} ${locked}" data-slot="${i}" aria-pressed="${draft.active === i}" ${locked ? "aria-disabled=\"true\"" : ""}>
         <span class="slot-k">${esc(meta.name)}</span>
         <span class="slot-v dim">—</span>
-        <span class="slot-sub">Open</span>
+        <span class="slot-sub">${locked ? "Locked" : active ? "Pick" : "Open"}</span>
       </button>`;
     }
-    return `<button class="slot filled ${active}" data-slot="${i}" data-player-id="${esc(slot.playerId)}" data-surface="${esc(slot.surface)}" data-attr="${esc(slot.attr)}">
+    return `<button class="slot filled ${active} ${locked}" data-slot="${i}" ${locked ? "aria-disabled=\"true\"" : `data-player-id="${esc(slot.playerId)}" data-surface="${esc(slot.surface)}" data-attr="${esc(slot.attr)}"`}>
       <span class="dot ${slot.surface.toLowerCase()}" aria-hidden="true"></span>
       <span class="slot-k">${esc(meta.name)}</span>
       <span class="slot-v ${statHot(slot.rating)}">${slot.rating}</span>
@@ -426,7 +467,7 @@ function renderDraft() {
     stage = `<div class="stage"><p class="ghost">Nine attributes, nine players. The season is ready when you are.</p>
       <button class="go pulse" id="sim-btn">Simulate season</button></div>`;
   } else if (!offer) {
-    stage = `<div class="stage"><p class="ghost">Tap an open attribute. A random era deals eight players, and you take that one number from one of them. Each slot is dealt once. You get one era reroll and one surface reroll for the whole draft.</p></div>`;
+    stage = `<div class="stage"><p class="ghost">Tap an open attribute. A random era deals eight players, and you take that one number from one of them. Once those eight are showing, the other stats stay locked until you pick. You get one era reroll and one surface reroll for the whole draft.</p></div>`;
   } else {
     const rows = anim === "spin" ? eraRows(offer.era) : [offer.era];
     const strip = rows.map((era) => `<div class="era-row">${esc(era)}</div>`).join("");
@@ -435,6 +476,7 @@ function renderDraft() {
       ? `<button class="reroll" disabled>Era used</button>`
       : `<button class="reroll" id="era-btn">Reroll era</button>`;
     stage = `<div class="stage">
+      ${commitHint()}
       <div class="stage-head">
         <div class="era-window" aria-live="polite"><div class="era-strip" id="era-strip">${strip}</div></div>
         ${eraBtn}
@@ -507,8 +549,19 @@ function cardHTML(card, index, deal) {
   </button>`;
 }
 
+function commitHint() {
+  if (state.commitHintSeen) return "";
+  state.commitHintSeen = true;
+  try {
+    if (localStorage.getItem("tennis-draft-commit-hint")) return "";
+    localStorage.setItem("tennis-draft-commit-hint", "1");
+  } catch { /* show the line once anyway */ }
+  return `<p class="hint">Pick one of these eight. The other stats stay locked until you do.</p>`;
+}
+
 function bindTips(root) {
   root.querySelectorAll("[data-player-id]").forEach((el) => {
+    if (el.classList.contains("locked")) return;
     el.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "touch") return;
       if (!fineHover.matches) return;
@@ -742,6 +795,10 @@ function handle() {
 
 async function startSim() {
   if (state.busy || filledCount() < 9) return;
+  if (hasDuplicatePlayer(state.draft.slots)) {
+    toast("Each player can be drafted once");
+    return;
+  }
   state.busy = true;
   state.view = "sim";
   state.sheet = null;
@@ -1255,6 +1312,7 @@ async function boot() {
   }
   for (const player of state.players) state.byId.set(pid(player), player);
   if (!state.draft?.slots || state.draft.slots.length !== 9 || !state.draft.offers) state.draft = freshDraft();
+  sealDraft();
   state.view = "draft";
   state.result = null;
   state.save.screen = "draft";

@@ -134,18 +134,23 @@ service cloud.firestore {
       function buildItem(item) {
         return item is map
           && item.attr is string
-          && item.attr.size() >= 1
-          && item.attr.size() <= 12
           && item.player is string
-          && item.player.size() >= 1
-          && item.player.size() <= 40
           && item.era is string
-          && item.era.size() >= 1
-          && item.era.size() <= 20
           && item.surface in ['Grass', 'Clay', 'Hard']
-          && (item.rating is int || item.rating is float)
+          && item.rating is int
           && item.rating >= 0
           && item.rating <= 99;
+      }
+      // Names are stored in order. A repeated player, including another era, is not strictly increasing.
+      function uniquePlayers() {
+        return request.resource.data.build[0].player < request.resource.data.build[1].player
+          && request.resource.data.build[1].player < request.resource.data.build[2].player
+          && request.resource.data.build[2].player < request.resource.data.build[3].player
+          && request.resource.data.build[3].player < request.resource.data.build[4].player
+          && request.resource.data.build[4].player < request.resource.data.build[5].player
+          && request.resource.data.build[5].player < request.resource.data.build[6].player
+          && request.resource.data.build[6].player < request.resource.data.build[7].player
+          && request.resource.data.build[7].player < request.resource.data.build[8].player;
       }
       allow read: if signedIn();
       allow create: if signedIn()
@@ -171,6 +176,7 @@ service cloud.firestore {
         && buildItem(request.resource.data.build[6])
         && buildItem(request.resource.data.build[7])
         && buildItem(request.resource.data.build[8])
+        && uniquePlayers()
         && request.resource.data.keys().hasOnly([
           'tour', 'name', 'score', 'wins', 'losses', 'slams', 'masters',
           'record', 'build', 'createdAt', 'uid'
