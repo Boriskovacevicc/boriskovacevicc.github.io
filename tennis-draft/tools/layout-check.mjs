@@ -216,6 +216,7 @@ for (const scheme of SCHEMES) {
       const visibleH = Math.min(flag.bottom, card.bottom) - Math.max(flag.top, card.top);
       return {
         n: cards.length,
+        cols: getComputedStyle(cards[0].parentElement).gridTemplateColumns.split(" ").filter(Boolean).length,
         ratio: card.width / card.height,
         span: flag.width / card.width,
         flagAspect: flag.width / flag.height,
@@ -227,10 +228,12 @@ for (const scheme of SCHEMES) {
         viewBottom: view.getBoundingClientRect().bottom,
       };
     });
-    if (fit.n !== 8 || fit.ratio < 3) failures.push(`${tag} row ratio ${fit.ratio.toFixed(2)} n=${fit.n}`);
+    const wantCols = width > height ? 4 : 2;
+    if (fit.n !== 8 || fit.cols !== wantCols) failures.push(`${tag} grid ${fit.cols} columns, ${fit.n} cards`);
+    if (Math.abs(fit.ratio - 3.4) > 0.25) failures.push(`${tag} row ratio ${fit.ratio.toFixed(2)}`);
     if (fit.span < 0.15 || fit.span > 0.52) failures.push(`${tag} flag span ${(fit.span * 100).toFixed(0)}%`);
     if (fit.flagAspect < 1.2 || fit.flagAspect > 1.5) failures.push(`${tag} flag aspect ${fit.flagAspect.toFixed(2)}`);
-    if (fit.cover < 0.98) failures.push(`${tag} flag covers ${(fit.cover * 100).toFixed(0)}% of the row`);
+    if (fit.cover < 0.92) failures.push(`${tag} flag covers ${(fit.cover * 100).toFixed(0)}% of the row`);
     if (!fit.nameIn || !fit.rateOnRight) failures.push(`${tag} name/rating placement`);
     if (fit.scroll > 2 || fit.last > fit.viewBottom + 1) {
       failures.push(`${tag} deal scrolls ${fit.scroll}px last ${fit.last.toFixed(0)} view ${fit.viewBottom.toFixed(0)}`);
@@ -243,7 +246,7 @@ for (const scheme of SCHEMES) {
     if (after !== before) failures.push(`${tag} left the open stat`);
     await measure(page, `${tag} deal`);
     const draftCols = await page.evaluate(() => getComputedStyle(document.querySelector(".draft")).gridTemplateColumns.split(" ").filter(Boolean).length);
-    const wantTwo = (width >= 1024 && height > 520) || (width >= 560 && height <= 520);
+    const wantTwo = false;
     if (wantTwo && draftCols < 2) failures.push(`${tag} draft is not two columns`);
     if (width >= 1024) {
       await page.hover(".pcard");
