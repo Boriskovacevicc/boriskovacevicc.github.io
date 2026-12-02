@@ -184,6 +184,12 @@ for (const scheme of SCHEMES) {
     }
     await page.click("[data-slot='0']");
     await page.waitForSelector(".pcard");
+    const lockedClass = await page.locator("[data-slot='1']").getAttribute("class");
+    if (!lockedClass || !lockedClass.includes("locked")) failures.push(`${tag} second stat is not locked`);
+    const before = (await page.locator(".pcard-name").allInnerTexts()).join("|");
+    await page.locator("[data-slot='1']").click({ force: true });
+    const after = (await page.locator(".pcard-name").allInnerTexts()).join("|");
+    if (after !== before) failures.push(`${tag} left the open stat`);
     await measure(page, `${tag} deal`);
     const draftCols = await page.evaluate(() => getComputedStyle(document.querySelector(".draft")).gridTemplateColumns.split(" ").filter(Boolean).length);
     const wantTwo = (width >= 1024 && height > 520) || (width >= 560 && height <= 520);
@@ -245,6 +251,9 @@ async function checkChrome(page, tag, scheme) {
   if (info.modal !== "true") failures.push(`${tag} info dialog is not modal`);
   if (!/one era reroll/i.test(info.text) || !/one surface reroll/i.test(info.text) || !/100/.test(info.text)) {
     failures.push(`${tag} info copy is missing the rules`);
+  }
+  if (!/stay locked/i.test(info.text) || !/only once/i.test(info.text)) {
+    failures.push(`${tag} info copy is missing the draft locks`);
   }
   await measure(page, `${tag} info`);
   const popBox = await page.locator("#info-pop").boundingBox();

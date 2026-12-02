@@ -4,6 +4,8 @@
 //
 // The public web config matches shared/store.config.js. It is not a secret.
 
+import { hasDuplicatePlayer } from "./engine.js";
+
 const SDK = "https://www.gstatic.com/firebasejs/11.10.0";
 const COLLECTION = "tennisDraftScores";
 const CACHE_KEY = "tennis-draft-board-v1";
@@ -168,6 +170,9 @@ export async function submitScore(entry) {
   if (name.length < 1 || name.length > 20) throw new Error("Name must be 1 to 20 characters");
   const score = Math.round(Number(entry.score));
   if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error("Score is out of range");
+  if (hasDuplicatePlayer((entry.build || []).map((slot) => ({ name: slot.player || slot.name })))) {
+    throw new Error("Each player can be drafted once");
+  }
   const id = `atp_${uid}_${String(entry.resultId || Date.now()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40)}`;
   const doc = {
     tour: "ATP",
@@ -184,7 +189,7 @@ export async function submitScore(entry) {
       era: String(slot.era || "").slice(0, 20),
       surface: slot.surface,
       rating: Math.round(Number(slot.rating) || 0),
-    })),
+    })).sort((a, b) => (a.player < b.player ? -1 : a.player > b.player ? 1 : 0)),
     createdAt: fs.serverTimestamp(),
     uid,
   };

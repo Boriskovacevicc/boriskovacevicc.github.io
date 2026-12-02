@@ -122,6 +122,24 @@ export function playerId(p) {
   return `${p.era}::${p.name}`;
 }
 
+// The same person can have a card in more than one era. A draft may take him once.
+export function personKey(value) {
+  const name = value && typeof value === "object" ? (value.name || value.player || "") : value;
+  return String(name || "").trim().toLowerCase();
+}
+
+export function hasDuplicatePlayer(slots) {
+  const seen = new Set();
+  for (const slot of slots || []) {
+    if (!slot) continue;
+    const key = personKey(slot);
+    if (!key) continue;
+    if (seen.has(key)) return true;
+    seen.add(key);
+  }
+  return false;
+}
+
 export function makeRng(seed) {
   let a = seed >>> 0;
   const next = () => {
