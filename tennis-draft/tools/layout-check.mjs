@@ -149,6 +149,13 @@ for (const scheme of SCHEMES) {
     await page.setViewportSize({ width, height });
     const tag = `${scheme} ${width}x${height}`;
     await prepare(page, save);
+    await page.waitForSelector(".slot");
+    if (width === 384 && height === 824 && await page.locator(".score-num").count()) {
+      failures.push(`${tag} reopen showed the old result`);
+    }
+    await page.click("#hist-btn");
+    await page.waitForSelector("[data-hist]");
+    await page.click("[data-hist]");
     await page.waitForSelector(".score-num");
     await measure(page, `${tag} result`);
     if (width >= 1024 && height > 520) {

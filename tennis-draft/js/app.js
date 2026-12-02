@@ -53,6 +53,10 @@ const ERAS = ["Pre-1980s", "1980s", "1990s", "2000s", "2010s", "2020s"];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const THEME_KEY = "tennis-draft-theme";
 const BRAND = "6–0 6–0";
+const STAT_HIGHLIGHT = 90;
+function statHot(value) {
+  return Number(value) >= STAT_HIGHLIGHT ? "hot" : "";
+}
 const headerEl = document.getElementById("header");
 const viewEl = document.getElementById("view");
 const appEl = document.querySelector(".app");
@@ -79,7 +83,7 @@ const state = {
   result: null,
   board: loadBoardCache(),
   boardTab: "all",
-  boardTour: "ATP",
+  boardTour: "COMBINED",
   boardLoading: false,
   sheet: null,
   panel: null,
@@ -295,13 +299,13 @@ function renderHeader() {
   const n = filledCount();
   const pips = ATTRS.map((_, i) => `<i class="pip ${state.draft.slots[i] ? "on" : ""}"></i>`).join("");
   headerEl.innerHTML = `
-    <div class="brand">
+    <button type="button" class="brand" id="home-btn">
       <svg class="ball-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path d="M9 7.5c2.4 3.2 2.4 13.8 0 17M23 7.5c-2.4 3.2-2.4 13.8 0 17" fill="none" stroke="#1c2e12" stroke-width="1.7" stroke-linecap="round"/></svg>
       <div>
         <div class="brand-name" aria-label="${BRAND}"><span>6–0</span><span>6–0</span></div>
         <div class="brand-sub">${state.view === "result" ? "Season" : `${n} of 9`}</div>
       </div>
-    </div>
+    </button>
     <div class="pips" aria-hidden="true">${pips}</div>
     <div class="header-tools">
       ${themeSwitchHTML()}
@@ -315,6 +319,7 @@ function renderHeader() {
   document.getElementById("hist-btn").onclick = () => { state.panel = "history"; renderSheet(); };
   document.getElementById("set-btn").onclick = () => { state.panel = "settings"; renderSheet(); };
   document.getElementById("info-btn").onclick = openInfo;
+  document.getElementById("home-btn").onclick = goHome;
   headerEl.querySelectorAll("[data-theme-choice]").forEach((btn) => {
     btn.onclick = () => applyTheme(btn.dataset.themeChoice, true);
   });
@@ -411,7 +416,7 @@ function renderDraft() {
     return `<button class="slot filled ${active}" data-slot="${i}" data-player-id="${esc(slot.playerId)}" data-surface="${esc(slot.surface)}" data-attr="${esc(slot.attr)}">
       <span class="dot ${slot.surface.toLowerCase()}" aria-hidden="true"></span>
       <span class="slot-k">${esc(meta.name)}</span>
-      <span class="slot-v ${slot.rating >= 94 ? "hot" : ""}">${slot.rating}</span>
+      <span class="slot-v ${statHot(slot.rating)}">${slot.rating}</span>
       <span class="slot-sub">${esc(slot.name)}</span>
     </button>`;
   }).join("");
@@ -498,7 +503,7 @@ function cardHTML(card, index, deal) {
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
     <span class="pcard-meta"><span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
-    <strong class="pcard-rate ${rating >= 94 ? "hot" : ""}">${rating}</strong>
+    <strong class="pcard-rate ${statHot(rating)}">${rating}</strong>
   </button>`;
 }
 
@@ -579,7 +584,7 @@ function tipHTML(player, surface, attr) {
     const value = player.surface[surface][key];
     const delta = value - player.base[key];
     const sign = delta === 0 ? "0" : delta > 0 ? `+${delta}` : String(delta);
-    return `<div class="tip-row ${key === attr ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><b>${value}</b><small>${sign}</small></div>`;
+    return `<div class="tip-row ${key === attr ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><b class="${statHot(value)}">${value}</b><small>${sign}</small></div>`;
   }).join("");
   return `<p class="tip-name">${esc(player.name)}</p>
     <p class="tip-meta">${esc(player.era)} · ${esc(surface)}</p>
@@ -629,7 +634,7 @@ function pickHTML(cardIndex) {
     <div class="rate-block ${state.draft.flip === cardIndex ? "flipping" : ""}">
       <div>
         <div class="rate-label">${esc(meta.name)} on ${esc(card.surface)}</div>
-        <strong class="${rating >= 94 ? "hot" : ""}">${rating}</strong>
+        <strong class="${statHot(rating)}">${rating}</strong>
       </div>
       <span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span>
     </div>
@@ -658,7 +663,7 @@ function lockedHTML(index) {
 function bars(player, surface, key) {
   return `<div class="bars">${ATTRS.map((attr, i) => {
     const value = player.surface[surface][attr];
-    return `<div class="bar ${attr === key ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><i style="--w:${value}%"></i><b>${value}</b></div>`;
+    return `<div class="bar ${attr === key ? "hot" : ""}"><span>${esc(ATTR_META[i].name)}</span><i style="--w:${value}%"></i><b class="${statHot(value)}">${value}</b></div>`;
   }).join("")}</div>`;
 }
 
@@ -884,7 +889,7 @@ function renderResult() {
   }
   const scored = { score: r.seasonScore ?? 0, label: r.scoreLabel || "Rough year", parts: r.scoreParts };
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
-  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${s.rating >= 94 ? "hot" : ""}">${s.rating}</b></div>`).join("");
+  const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${statHot(s.rating)}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
     <div class="result-lead">
       <p class="kicker">Season complete</p>
@@ -994,9 +999,7 @@ function renderBoard() {
   const data = state.board || { allTime: [], week: [], offline: true, tour: "ATP" };
   const rows = state.boardTab === "week" ? (data.week || []) : (data.allTime || []);
   const mine = currentUid();
-  const list = state.boardTour === "WTA"
-    ? `<p class="soon">The WTA board is coming soon.</p>`
-    : rows.length
+  const list = rows.length
       ? rows.map((row, i) => `<article class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" style="animation-delay:${Math.min(i, 12) * 28}ms">
           <span class="board-rank">${i + 1}</span>
           <span class="board-name">${esc(row.name)}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
@@ -1006,12 +1009,13 @@ function renderBoard() {
   viewEl.innerHTML = `<section class="board">
     <p class="kicker">Leaderboard${data.offline ? " · saved on this device" : ""}</p>
     <div class="tabs" role="tablist">
+      <button class="tab ${state.boardTour === "COMBINED" ? "on" : ""}" data-tour="COMBINED">Combined</button>
       <button class="tab ${state.boardTour === "ATP" ? "on" : ""}" data-tour="ATP">ATP</button>
       <button class="tab ${state.boardTour === "WTA" ? "on" : ""}" data-tour="WTA">WTA</button>
     </div>
     <div class="tabs">
-      <button class="tab ${state.boardTab === "all" ? "on" : ""}" data-span="all" ${state.boardTour === "WTA" ? "disabled" : ""}>All-time</button>
-      <button class="tab ${state.boardTab === "week" ? "on" : ""}" data-span="week" ${state.boardTour === "WTA" ? "disabled" : ""}>This week</button>
+      <button class="tab ${state.boardTab === "all" ? "on" : ""}" data-span="all">All-time</button>
+      <button class="tab ${state.boardTab === "week" ? "on" : ""}" data-span="week">This week</button>
     </div>
     ${list}
     <button class="btn" id="board-back">Back</button>
@@ -1019,8 +1023,7 @@ function renderBoard() {
   viewEl.querySelectorAll("[data-tour]").forEach((btn) => {
     btn.onclick = () => {
       state.boardTour = btn.dataset.tour;
-      if (state.boardTour === "ATP") refreshBoard();
-      else renderBoard();
+      refreshBoard();
     };
   });
   viewEl.querySelectorAll("[data-span]").forEach((btn) => {
@@ -1082,6 +1085,18 @@ function detailLine(t) {
     return who ? `${record}, lost to ${who} ${t.score || ""}`.trim() : record;
   }
   return who ? `lost to ${who} ${t.score || ""}`.trim() : roundLabel(t.round, t.tier);
+}
+
+function draftInProgress() {
+  const draft = state.draft;
+  if (!draft) return false;
+  return (draft.slots || []).some(Boolean) || (draft.offers || []).some(Boolean);
+}
+
+function goHome() {
+  if (state.view === "draft" && !draftInProgress()) return;
+  if (draftInProgress() && !window.confirm("Start a fresh draft? This one will be cleared.")) return;
+  playAgain();
 }
 
 function playAgain() {
@@ -1240,13 +1255,10 @@ async function boot() {
   }
   for (const player of state.players) state.byId.set(pid(player), player);
   if (!state.draft?.slots || state.draft.slots.length !== 9 || !state.draft.offers) state.draft = freshDraft();
-  if (state.save.screen === "result" && state.save.resultId && filledCount() === 0 && !state.draft.offers.some(Boolean)) {
-    const found = state.save.history.find((r) => r.id === state.save.resultId);
-    if (found) {
-      state.result = found;
-      state.view = "result";
-    }
-  }
+  state.view = "draft";
+  state.result = null;
+  state.save.screen = "draft";
+  state.save.resultId = null;
   bannerEl.hidden = !!state.save.adsRemoved;
   viewEl.addEventListener("scroll", () => {
     viewScroll = viewEl.scrollTop;
