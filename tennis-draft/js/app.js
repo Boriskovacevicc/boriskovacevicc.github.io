@@ -594,7 +594,8 @@ function spinEra() {
   const strip = document.getElementById("era-strip");
   if (!strip) return;
   const rows = strip.children.length;
-  const h = 36;
+  const row = strip.firstElementChild;
+  const h = row ? row.getBoundingClientRect().height : 36;
   strip.style.transition = "none";
   strip.style.transform = "translateY(0)";
   requestAnimationFrame(() => {
