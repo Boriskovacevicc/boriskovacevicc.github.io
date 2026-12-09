@@ -56,7 +56,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; max-width: 100%; overflow: hidden; }
+html, body { min-height: 100%; max-width: 100%; }
+html.drafting, html.drafting body, html.modal-open, html.modal-open body { height: 100%; overflow: hidden; }
 html { background: var(--bg); }
 body {
   margin: 0;
@@ -67,7 +68,6 @@ body {
   font-family: Outfit, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
 }
 button, input { font: inherit; color: inherit; }
@@ -92,14 +92,16 @@ body::before {
 .app {
   position: relative;
   z-index: 1;
-  height: 100svh;
-  height: 100dvh;
-  max-height: 100dvh;
-  min-height: 0;
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding-left: var(--safe-l);
   padding-right: var(--safe-r);
+}
+html.drafting .app {
+  height: 100svh;
+  height: 100dvh;
+  max-height: 100dvh;
 }
 
 .tour-switch {
@@ -172,11 +174,11 @@ body::before {
 
 .view {
   min-height: 0; max-width: 100%;
-  overflow-x: clip; overflow-y: auto;
+  overflow: visible;
   overflow-anchor: none;
   padding: 4px 12px 12px;
-  -webkit-overflow-scrolling: touch;
 }
+html.drafting .view { overflow: hidden; }
 .draft, .result, .board, .stage, .summary, .stop { min-width: 0; max-width: 100%; }
 .draft { display: grid; gap: 10px; align-content: start; }
 

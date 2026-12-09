@@ -1,4 +1,4 @@
-const CACHE = "tennis-draft-v31";
+const CACHE = "tennis-draft-v32";
 const ASSETS = [
   "./",
   "./index.html",
@@ -42,34 +42,31 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
-    ),
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((hit) => {
+    caches.open(CACHE).then((cache) => cache.match(event.request).then((hit) => {
       const fetched = fetch(event.request)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          }
+          if (res && res.ok) cache.put(event.request, res.clone());
           return res;
         })
-        .catch(() => hit || caches.match("./index.html"));
+        .catch(() => hit || cache.match("./index.html"));
       return hit || fetched;
-    }),
+    })),
   );
 });
