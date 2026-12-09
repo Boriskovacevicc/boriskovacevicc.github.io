@@ -67,6 +67,24 @@ function rowFromDoc(docSnap) {
   };
 }
 
+async function withProfileNames(rows) {
+  const ids = [...new Set(rows.map((row) => row.uid).filter(Boolean))];
+  if (!ids.length) return rows;
+  const names = new Map();
+  await Promise.all(ids.map(async (uid) => {
+    try {
+      const snap = await fs.getDoc(fs.doc(db, "users", uid));
+      const name = snap.exists() ? String(snap.data().displayName || "").trim() : "";
+      if (name) names.set(uid, name);
+    } catch { /* keep the name stored on the score */ }
+  }));
+  if (!names.size) return rows;
+  return rows.map((row) => {
+    const name = names.get(row.uid);
+    return name ? { ...row, name } : row;
+  });
+}
+
 function visible(rows) {
   return rows.filter((row) => row.name && !isTestName(row.name));
 }
@@ -91,9 +109,10 @@ export async function loadLeaderboard(tour = "COMBINED") {
     } catch {
       snaps = await fs.getDocs(fs.query(col, fs.orderBy("score", "desc"), fs.limit(160)));
     }
-    const all = visible(snaps.docs.map(rowFromDoc).filter((row) => combined || row.tour === tour))
+    const mapped = await withProfileNames(snaps.docs.map(rowFromDoc));
+    const all = visible(mapped.filter((row) => combined || row.tour === tour))
       .sort((a, b) => b.score - a.score || String(b.createdAt).localeCompare(String(a.createdAt)))
-      .slice(0, 100);
+      .slice(0, 50);
     const weekStart = startOfUtcWeek().toISOString();
     const week = all
       .filter((row) => row.createdAt && row.createdAt >= weekStart)
@@ -103,7 +122,7 @@ export async function loadLeaderboard(tour = "COMBINED") {
     let recent = [];
     try {
       const recentSnap = await fs.getDocs(fs.query(col, fs.orderBy("createdAt", "desc"), fs.limit(200)));
-      recent = visible(recentSnap.docs.map(rowFromDoc).filter((row) => (combined || row.tour === tour) && row.createdAt && row.createdAt >= weekStart));
+      recent = visible((await withProfileNames(recentSnap.docs.map(rowFromDoc))).filter((row) => (combined || row.tour === tour) && row.createdAt && row.createdAt >= weekStart));
     } catch { /* the top-100 week slice still stands */ }
     const weekMap = new Map();
     for (const row of [...week, ...recent]) weekMap.set(row.id, row);

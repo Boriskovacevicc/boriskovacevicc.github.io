@@ -883,7 +883,7 @@ function profileHTML(profile, mine) {
   const since = whenDate(profile.createdAt);
   const editor = mine ? profileEditor(profile) : "";
   return `${handle()}
-    <div class="profile-head">${profileAvatar(profile)}<div><div class="who">${esc(profile.displayName)}</div><p class="fine">${since ? `Member since ${esc(since)}` : "Member"}</p></div></div>
+    <div class="profile-head">${profileAvatar(profile)}<div><div class="who-line"><div class="who" id="profile-name">${esc(profile.displayName)}</div>${mine ? `<button type="button" class="name-edit" id="name-edit" aria-label="Change name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button>` : ""}</div><p class="fine" id="name-wait" hidden></p><p class="fine">${since ? `Member since ${esc(since)}` : "Member"}</p></div></div>
     <div class="profile-stats">
       <div><b>${games}</b><span>Games</span></div>
       <div><b>${avg}</b><span>Average</span></div>
@@ -909,7 +909,7 @@ function profileEditor(profile) {
   return `<form class="profile-form" id="profile-form">
     <label class="fine" for="name-input">Display name</label>
     <input class="name-field" id="name-input" maxlength="20" value="${esc(profile.displayName)}" ${wait ? "disabled" : ""} />
-    ${wait ? `<p class="fine">You can change it again in ${days} day${days === 1 ? "" : "s"}.</p>` : ""}
+    ${wait ? `<p class="fine">You can change your name again in ${days} day${days === 1 ? "" : "s"}.</p>` : ""}
     <button type="button" class="btn" id="photo-toggle" aria-expanded="false">Change photo</button>
     <div class="photo-panel" id="photo-panel">
       <div class="photo-panel-inner">
@@ -1002,6 +1002,7 @@ function settingsHTML() {
       </div>
       <button class="switch ${on ? "on" : ""}" id="ads-btn" role="switch" aria-checked="${on}" aria-label="Remove ads"><i></i></button>
     </div>
+    <p class="fine" style="margin-top:14px"><a href="./privacy.html">Privacy policy</a></p>
     <div class="stack" style="margin-top:12px"><button class="btn" id="close-btn">Close</button></div>`;
 }
 
@@ -1027,6 +1028,8 @@ function bindSheet() {
   bindAccount(sheetEl);
   const form = document.getElementById("profile-form");
   if (form) form.onsubmit = (event) => { event.preventDefault(); saveOwnProfile(); };
+  const nameEdit = document.getElementById("name-edit");
+  if (nameEdit) nameEdit.onclick = startNameEdit;
   const photoToggle = document.getElementById("photo-toggle");
   const photoPanel = document.getElementById("photo-panel");
   const closePhotos = () => {
@@ -1496,8 +1499,30 @@ async function shareResult(result) {
   }
 }
 
+function startNameEdit() {
+  const profile = state.sheet && state.sheet.profile;
+  if (!profile) return;
+  const wait = nameCooldown(profile);
+  const note = document.getElementById("name-wait");
+  if (wait) {
+    const days = Math.max(1, Math.ceil(wait / 86400000));
+    if (note) {
+      note.hidden = false;
+      note.textContent = `You can change your name again in ${days} day${days === 1 ? "" : "s"}.`;
+    }
+    return;
+  }
+  const who = document.getElementById("profile-name");
+  if (!who || who.querySelector("input")) return;
+  who.outerHTML = `<form class="name-inline" id="name-inline"><input class="name-field" id="name-inline-input" maxlength="20" value="${esc(profile.displayName)}" aria-label="Display name" /><button class="btn" type="submit">Save</button></form>`;
+  const inline = document.getElementById("name-inline");
+  inline.onsubmit = (event) => { event.preventDefault(); saveOwnProfile(); };
+  const field = document.getElementById("name-inline-input");
+  if (field) field.focus();
+}
+
 async function saveOwnProfile() {
-  const input = document.getElementById("name-input");
+  const input = document.getElementById("name-inline-input") || document.getElementById("name-input");
   const button = document.getElementById("save-profile");
   if (button) button.disabled = true;
   try {
