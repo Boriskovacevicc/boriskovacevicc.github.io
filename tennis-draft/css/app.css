@@ -1147,7 +1147,20 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
 .build div {
   aspect-ratio: auto; padding: 4px 10px; align-items: center; min-height: 0;
 }
-.result .row-actions { grid-template-columns: 1fr 1fr; margin-top: 4px; }
+.result { grid-template-columns: minmax(0, 1fr); }
+.result .row-actions { grid-column: auto; grid-template-columns: 1fr 1fr; margin-top: 4px; }
+.result-top { display: grid; gap: 8px; }
+@media (max-width: 700px) {
+  .result { gap: 8px; }
+  .result .score-num { font-size: 64px; }
+  .result .score-label { font-size: 16px; }
+  .result .headline { font-size: 13px; margin: 0; }
+  .result .stats { gap: 6px; }
+  .result .stat { padding: 6px 6px 8px; }
+  .result .stat b { font-size: 22px; }
+  .result .rank-line { font-size: 16px; }
+  .result .meta-line { font-size: 13px; margin: 0; }
+}
 .result .build { grid-template-columns: 1fr; gap: 4px; }
 .result .build-card {
   aspect-ratio: auto;
