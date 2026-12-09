@@ -434,6 +434,7 @@ body::before {
   padding: 8px 16px calc(16px + var(--safe-b));
   max-height: min(86dvh, 720px);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   animation: rise 280ms cubic-bezier(.16,.84,.32,1);
 }
 .handle {
@@ -618,6 +619,7 @@ details[open] summary::after { content: "▴"; }
   width: min(420px, calc(100% - 24px - var(--safe-l) - var(--safe-r)));
   max-height: calc(100dvh - 24px - var(--safe-t) - var(--safe-b));
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--card); color: var(--ink);
   border: 1px solid var(--line); border-radius: 22px;
   box-shadow: var(--shadow);
@@ -1200,7 +1202,8 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
   .result .build { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 900px) and (orientation: landscape) {
-  .view { overflow: hidden; padding: 8px 16px; }
+  .view { padding: 8px 16px; }
+  .view:has(.draft) { overflow: hidden; }
   .draft,
   .view:has(.cards) .draft {
     height: 100%;
@@ -1230,9 +1233,6 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
   .draft .slot-sub { font-size: 14px; line-height: 1.15; display: block; }
   .stage { height: 100%; min-height: 0; overflow: hidden; }
   .result {
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
     align-content: start;
     gap: 10px;
   }
