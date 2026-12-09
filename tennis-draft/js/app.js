@@ -1264,6 +1264,10 @@ function renderResult() {
         <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
         <p class="score-label">${esc(scored.label || "")}</p>
       </div>
+      <div class="row-actions">
+        <button class="btn" id="again-btn">Play again</button>
+        <button class="btn primary" id="share-btn">Share result</button>
+      </div>
       <h1 class="headline">${esc(r.headline)}</h1>
       <div class="stats">
         <div class="stat"><b>${r.slamsWon}/4</b><span>Slams</span></div>
@@ -1283,10 +1287,6 @@ function renderResult() {
         ${scoreBreakdown(r)}
         ${r.tournaments.map(stopHTML).join("")}
       </details>
-    </div>
-    <div class="row-actions">
-      <button class="btn" id="again-btn">Play again</button>
-      <button class="btn primary" id="share-btn">Share result</button>
     </div>
     ${accountHTML()}
   </article>`;
