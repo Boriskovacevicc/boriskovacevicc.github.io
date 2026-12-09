@@ -201,7 +201,10 @@ export async function saveProfile(profile, { displayName, avatar } = {}) {
   if (renaming) {
     const problem = nameProblem(nextName);
     if (problem) throw new Error(problem);
-    if (nameCooldown(profile)) throw new Error("You can change your name again in a week");
+    if (nameCooldown(profile)) {
+      const days = Math.max(1, Math.ceil(nameCooldown(profile) / 86400000));
+      throw new Error(`You can change your name again in ${days} day${days === 1 ? "" : "s"}`);
+    }
   }
   const nextAvatar = avatar || profile.avatar;
   if (profile.local || !profile.uid) {

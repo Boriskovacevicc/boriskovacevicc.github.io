@@ -1135,3 +1135,22 @@ html[data-theme="light"] .pcard { border-color: rgba(20, 40, 28, 0.12); }
 @media (min-width: 1024px) {
   .view:has(.cards) .draft { grid-template-columns: 1fr; }
 }
+.who-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.name-edit {
+  width: 28px; height: 28px; flex: none; border: 0; border-radius: 8px; padding: 0;
+  background: transparent; color: var(--muted); display: grid; place-items: center;
+}
+.name-edit svg { width: 16px; height: 16px; }
+.name-inline { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.name-inline .name-field { height: 36px; min-width: 0; flex: 1; }
+.build { grid-template-columns: 1fr; gap: 4px; }
+.build div {
+  aspect-ratio: auto; padding: 4px 10px; align-items: center; min-height: 0;
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+  .draft .slots { gap: 4px; }
+  .draft .slot { padding: 3px 8px; min-height: 0; gap: 0; }
+  .draft .slot-v { font-size: 15px; line-height: 1; }
+  .draft .slot-k { font-size: 9px; }
+  .draft .slot-sub { font-size: 10px; line-height: 1.1; }
+}
