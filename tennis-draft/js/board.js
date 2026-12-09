@@ -53,7 +53,7 @@ function rowFromDoc(docSnap) {
   const created = data.createdAt && data.createdAt.toDate ? data.createdAt.toDate().toISOString() : null;
   return {
     id: docSnap.id,
-    tour: data.tour || "ATP",
+    tour: data.tour === "WTA" ? "WTA" : "ATP",
     name: data.name || "",
     score: Number(data.score) || 0,
     wins: Number(data.wins) || 0,

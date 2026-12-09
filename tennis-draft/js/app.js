@@ -1360,10 +1360,10 @@ function renderBoard() {
       ? rows.map((row, i) => `<button type="button" class="board-row ${row.uid && row.uid === mine ? "mine" : ""}" data-uid="${esc(row.uid || "")}" style="animation-delay:${Math.min(i, 12) * 28}ms">
           <span class="board-rank">${i + 1}</span>
           <span class="board-name">${esc(publicName(row.name))}<small>${esc(row.record || "")}${row.slams != null ? ` · ${row.slams}/4 Slams` : ""}</small></span>
-          <span class="board-score">${row.score}</span>
+          <span class="board-score ${row.tour === "WTA" ? "wta" : "atp"}">${row.score}</span>
         </button>`).join("")
       : `<p class="soon">${data.offline ? "No saved board on this device yet." : "No scores yet."}</p>`;
-  viewEl.innerHTML = `<section class="board">
+  viewEl.innerHTML = `<section class="board" data-board="${esc(state.boardTour || "COMBINED")}">
     <p class="kicker">Leaderboard${data.offline ? " · saved on this device" : ""}</p>
     <div class="tabs" role="tablist">
       <button class="tab ${state.boardTour === "COMBINED" ? "on" : ""}" data-tour="COMBINED">Combined</button>

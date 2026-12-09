@@ -1,4 +1,4 @@
-const CACHE = "tennis-draft-v29";
+const CACHE = "tennis-draft-v30";
 const ASSETS = [
   "./",
   "./index.html",
