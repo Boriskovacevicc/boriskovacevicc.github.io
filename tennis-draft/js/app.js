@@ -1277,15 +1277,19 @@ function renderResult() {
         <button class="btn primary" id="share-btn">Share result</button>
       </div>
     </div>
-    <h2 class="section-title">Your build</h2>
-    <div class="build">${build}</div>
     <details class="summary" id="summary">
       <summary>Season summary</summary>
       ${scoreBreakdown(r)}
       ${(r.tournaments || []).map(stopHTML).join("")}
     </details>
-    <h2 class="section-title">Famous seasons</h2>
-    <div class="cmp-list">${rows}</div>
+    <details class="summary">
+      <summary>Your build</summary>
+      <div class="build">${build}</div>
+    </details>
+    <details class="summary">
+      <summary>Famous seasons</summary>
+      <div class="cmp-list">${rows}</div>
+    </details>
     ${accountHTML()}
   </article>`;
   document.getElementById("again-btn").onclick = playAgain;
