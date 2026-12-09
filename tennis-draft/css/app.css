@@ -759,6 +759,12 @@ details[open] summary::after { content: "▴"; }
 .board-name { font-weight: 700; }
 .board-name small { display: block; color: var(--faint); font-weight: 500; font-size: 12px; }
 .board-score { font-weight: 800; font-size: 22px; letter-spacing: -0.04em; color: var(--accent-text); }
+.board[data-board="ATP"] .board-score { color: #dff25a; }
+.board[data-board="WTA"] .board-score { color: #ff4d9a; }
+.board[data-board="COMBINED"] .board-score.atp { color: #dff25a; }
+.board[data-board="COMBINED"] .board-score.wta { color: #ff4d9a; }
+.board[data-board="COMBINED"] .tab.on { background: var(--ink); color: var(--bg); }
+.board[data-board="COMBINED"] .board-row.mine { box-shadow: inset 3px 0 0 var(--ink); }
 .soon { padding: 28px 8px; color: var(--muted); text-align: center; }
 .name-field {
   width: 100%; height: 48px; border-radius: 14px;
@@ -1037,6 +1043,11 @@ html[data-theme="light"] .board-row.mine {
   color: #14241c;
   box-shadow: inset 3px 0 0 #4d6b00;
 }
+html[data-theme="light"] .board[data-board="ATP"] .board-score,
+html[data-theme="light"] .board[data-board="COMBINED"] .board-score.atp { color: #4d6b00; }
+html[data-theme="light"] .board[data-board="WTA"] .board-score,
+html[data-theme="light"] .board[data-board="COMBINED"] .board-score.wta { color: #a31858; }
+html[data-theme="light"] .board[data-board="COMBINED"] .board-row.mine { box-shadow: inset 3px 0 0 var(--ink); }
 html[data-theme="light"] .board-row.mine .board-name,
 html[data-theme="light"] .board-row.mine .board-rank,
 html[data-theme="light"] .board-row.mine .board-name small { color: #14241c; }
