@@ -15,6 +15,13 @@ function clamp(n) {
   return Math.max(50, Math.min(99, Math.round(n)));
 }
 
+// Serve and net skip the personal surface profile. Every player gets the same
+// shift: grass up, hard neutral, clay down.
+const SURFACE = {
+  SRV: { Hard: 0, Clay: -5, Grass: 3 },
+  NET: { Hard: 0, Clay: -3, Grass: 3 },
+};
+
 function player(era, [name, country, peak, shape, boost]) {
   const level = peak <= 1 ? 93 : peak <= 3 ? 90 : peak <= 8 ? 86 : peak <= 16 ? 82 : peak <= 30 ? 77 : 72;
   const off = SHAPE[shape] || SHAPE.base;
@@ -31,7 +38,11 @@ function player(era, [name, country, peak, shape, boost]) {
   for (const court of ["Hard", "Clay", "Grass"]) {
     surface[court] = {};
     for (const key of ATTRS) {
-      const touch = key === "SRV" || key === "FH" || key === "MOV" || key === "NET" ? profile[court] : Math.round(profile[court] / 2);
+      if (key === "SRV" || key === "NET") {
+        surface[court][key] = clamp(base[key] + SURFACE[key][court]);
+        continue;
+      }
+      const touch = key === "FH" || key === "MOV" ? profile[court] : Math.round(profile[court] / 2);
       surface[court][key] = clamp(base[key] + touch);
     }
   }
