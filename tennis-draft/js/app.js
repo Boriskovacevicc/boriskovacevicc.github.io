@@ -385,6 +385,7 @@ function currentOffer() {
 
 function render() {
   closeTip();
+  document.documentElement.classList.toggle("drafting", state.view === "draft");
   renderHeader();
   if (state.view === "sim") renderSim();
   else if (state.view === "result") renderResult();
@@ -488,6 +489,7 @@ function openInfo() {
   closeTip();
   infoScrim.hidden = false;
   infoPop.hidden = false;
+  document.documentElement.classList.add("modal-open");
   if (appEl) appEl.inert = true;
   infoPop.focus();
 }
@@ -496,6 +498,7 @@ function closeInfo() {
   if (infoPop.hidden) return;
   infoPop.hidden = true;
   infoScrim.hidden = true;
+  document.documentElement.classList.toggle("modal-open", !!(state.sheet || state.panel));
   if (appEl) appEl.inert = false;
   const back = document.getElementById("info-btn");
   if (back) back.focus();
@@ -721,6 +724,7 @@ function renderSheet() {
   scrimEl.hidden = !open;
   sheetEl.hidden = !open;
   document.body.classList.toggle("sheet-open", !!open);
+  document.documentElement.classList.toggle("modal-open", !!open || !infoPop.hidden);
   if (!open) {
     sheetEl.innerHTML = "";
     return;
