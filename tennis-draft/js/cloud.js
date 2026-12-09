@@ -16,7 +16,7 @@ const firebaseConfig = {
 };
 
 export const GOOGLE_ENABLED = true;
-export const FACEBOOK_ENABLED = true;
+export const FACEBOOK_ENABLED = false;
 
 let boot = null;
 let db = null;
