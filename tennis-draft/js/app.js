@@ -1258,15 +1258,11 @@ function renderResult() {
   const animate = state.animatedScoreId !== r.id && !reduceMotion;
   const build = (r.slots || []).map((s) => `<div class="build-card" tabindex="0" data-player-id="${esc(s.playerId)}" data-surface="${esc(s.surface)}" data-attr="${esc(s.attr)}" style="${flagStyle(s.country)}">${flagLayers()}<span>${esc(attrMeta(s.attr).name)} · ${esc(s.name)}</span><b class="${statHot(s.rating)}">${s.rating}</b></div>`).join("");
   viewEl.innerHTML = `<article class="result">
-    <div class="result-lead">
+    <div class="result-top">
       <p class="kicker">Season complete</p>
       <div class="score-hero">
         <p class="score-num" id="score-num" data-score="${scored.score}">${animate ? "0" : scored.score}</p>
         <p class="score-label">${esc(scored.label || "")}</p>
-      </div>
-      <div class="row-actions">
-        <button class="btn" id="again-btn">Play again</button>
-        <button class="btn primary" id="share-btn">Share result</button>
       </div>
       <h1 class="headline">${esc(r.headline)}</h1>
       <div class="stats">
@@ -1276,18 +1272,20 @@ function renderResult() {
       </div>
       <p class="rank-line">${r.rank === 1 ? `Year-end <em>No. 1</em>` : `Year-end <em>No. ${r.rank}</em>`}</p>
       <p class="meta-line">${r.titles} titles · best streak ${r.bestStreak} · ${Number(r.points).toLocaleString("en-US")} pts</p>
+      <div class="row-actions">
+        <button class="btn" id="again-btn">Play again</button>
+        <button class="btn primary" id="share-btn">Share result</button>
+      </div>
     </div>
-    <div class="result-detail">
-      <h2 class="section-title">Famous seasons</h2>
-      <div class="cmp-list">${rows}</div>
-      <h2 class="section-title">Your build</h2>
-      <div class="build">${build}</div>
-      <details class="summary" id="summary">
-        <summary>Season summary</summary>
-        ${scoreBreakdown(r)}
-        ${r.tournaments.map(stopHTML).join("")}
-      </details>
-    </div>
+    <h2 class="section-title">Your build</h2>
+    <div class="build">${build}</div>
+    <details class="summary" id="summary">
+      <summary>Season summary</summary>
+      ${scoreBreakdown(r)}
+      ${(r.tournaments || []).map(stopHTML).join("")}
+    </details>
+    <h2 class="section-title">Famous seasons</h2>
+    <div class="cmp-list">${rows}</div>
     ${accountHTML()}
   </article>`;
   document.getElementById("again-btn").onclick = playAgain;
