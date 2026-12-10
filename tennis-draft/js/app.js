@@ -187,7 +187,7 @@ function filledCount() {
 
 function tourOptions() {
   if (state.tour !== "WTA") return { tour: "ATP" };
-  return { tour: "WTA", calendar: WTA_CALENDAR, weights: WTA_WEIGHTS, mastersTarget: 10, mastersName: "WTA 1000s", scale: 0.93 };
+  return { tour: "WTA", calendar: WTA_CALENDAR, weights: WTA_WEIGHTS, mastersTarget: 10, mastersName: "WTA 1000s", scale: 1.16 };
 }
 
 function useTourPlayers() {
