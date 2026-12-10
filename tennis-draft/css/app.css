@@ -220,7 +220,11 @@ html.drafting .view { overflow: hidden; }
 }
 .slot .dot {
   position: absolute; top: 8px; right: 8px;
-  width: 7px; height: 7px; border-radius: 50%;
+  display: inline-block;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
 }
 .dot.grass { background: var(--grass); }
 .dot.clay { background: var(--clay); }
@@ -357,7 +361,12 @@ html.drafting .view { overflow: hidden; }
   font-weight: 800; font-size: clamp(14px, 52cqh, 32px); letter-spacing: -0.05em; line-height: 1;
 }
 .pcard-rate .dot {
-  width: 0.42em; height: 0.42em; min-width: 8px; min-height: 8px; flex: none;
+  display: inline-block;
+  width: 8px; height: 8px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-style: normal;
 }
 .pcard .flag-field,
 .pcard .flag-sheen {

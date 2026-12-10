@@ -989,7 +989,6 @@ async function publishResult(result) {
     result.submitted = true;
     state.me = sent.profile;
     persist();
-    toast(sent.testName ? "Saved. Test names stay off the board." : "Saved to the leaderboard");
   } catch (error) {
     console.error(error);
   }
