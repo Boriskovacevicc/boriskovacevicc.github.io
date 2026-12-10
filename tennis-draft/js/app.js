@@ -618,7 +618,7 @@ function cardHTML(card, index, deal) {
     <span class="mono" style="background:${ink(player.name)}">${esc(monogram(player.name))}</span>
     <span class="pcard-name">${esc(player.name)}</span>
     <span class="pcard-meta"><span class="chip ${card.surface.toLowerCase()}">${esc(card.surface)}</span></span>
-    <strong class="pcard-rate ${statHot(rating)}">${rating}</strong>
+    <strong class="pcard-rate ${statHot(rating)}">${rating}<i class="dot ${esc(card.surface.toLowerCase())}" aria-hidden="true"></i></strong>
   </button>`;
 }
 

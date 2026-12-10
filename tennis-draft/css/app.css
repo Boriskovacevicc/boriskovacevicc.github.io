@@ -353,7 +353,11 @@ html.drafting .view { overflow: hidden; }
 .pcard-meta { grid-area: meta; color: var(--faint); font-size: clamp(9px, 24cqh, 12px); display: flex; gap: 4px; align-items: center; min-width: 0; }
 .pcard-rate {
   grid-area: rate;
+  display: inline-flex; align-items: center; gap: 0.22em;
   font-weight: 800; font-size: clamp(14px, 52cqh, 32px); letter-spacing: -0.05em; line-height: 1;
+}
+.pcard-rate .dot {
+  width: 0.42em; height: 0.42em; min-width: 8px; min-height: 8px; flex: none;
 }
 .pcard .flag-field,
 .pcard .flag-sheen {
