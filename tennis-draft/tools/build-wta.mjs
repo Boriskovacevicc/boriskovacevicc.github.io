@@ -23,11 +23,14 @@ const SURFACE = {
 };
 
 function player(era, [name, country, peak, shape, boost]) {
-  const level = peak <= 1 ? 93 : peak <= 3 ? 90 : peak <= 8 ? 86 : peak <= 16 ? 82 : peak <= 30 ? 77 : 72;
+  // Levels sit near the ATP peak-rank curve. Boosts are halved so one weapon
+  // spikes without lifting the whole stat line into the 90s.
+  const level = peak <= 1 ? 83 : peak <= 3 ? 80 : peak <= 8 ? 79 : peak <= 16 ? 77 : peak <= 30 ? 75 : 72;
   const off = SHAPE[shape] || SHAPE.base;
   const base = {};
   ATTRS.forEach((key, i) => {
-    base[key] = clamp(level + off[i] + ((boost && boost[key]) || 0));
+    const extra = Math.round(((boost && boost[key]) || 0) * 0.5);
+    base[key] = clamp(level + off[i] + extra);
   });
   const profile = {
     Grass: shape === "serve" || shape === "net" ? 3 : shape === "clay" ? -2 : 1,
@@ -384,6 +387,101 @@ const EXTRA = {
   ],
 };
 
+function applyStat(p, key) {
+  for (const court of ["Hard", "Clay", "Grass"]) {
+    if (key === "SRV" || key === "NET") {
+      p.surface[court][key] = clamp(p.base[key] + SURFACE[key][court]);
+      continue;
+    }
+    const touch = key === "FH" || key === "MOV" ? p.profile[court] : Math.round(p.profile[court] / 2);
+    p.surface[court][key] = clamp(p.base[key] + touch);
+  }
+}
+
+function setHard(p, key, hard) {
+  if (key === "SRV" || key === "NET") p.base[key] = hard;
+  else {
+    const touch = key === "FH" || key === "MOV" ? p.profile.Hard : Math.round(p.profile.Hard / 2);
+    p.base[key] = hard - touch;
+  }
+  applyStat(p, key);
+}
+
+function refreshOvr(p) {
+  for (const court of ["Hard", "Clay", "Grass"]) {
+    p.ovr[court] = Math.round((ATTRS.reduce((sum, key) => sum + p.surface[court][key], 0) / ATTRS.length) * 10) / 10;
+  }
+  p.all_court = Math.round(((p.ovr.Hard + p.ovr.Clay + p.ovr.Grass) / 3) * 10) / 10;
+}
+
+// Maps the built card onto the ATP rating curve. Anchors are monotonic, so a
+// higher raw number never comes out lower.
+const CURVE = [[60, 64], [66, 66], [72, 70], [76, 73], [78, 77], [80, 81], [82, 85], [84, 90], [86, 93], [91, 98], [99, 99]];
+
+function stretch(v) {
+  if (v <= CURVE[0][0]) return CURVE[0][1];
+  for (let i = 1; i < CURVE.length; i++) {
+    const [x0, y0] = CURVE[i - 1];
+    const [x1, y1] = CURVE[i];
+    if (v <= x1) return Math.max(40, Math.min(99, Math.round(y0 + (y1 - y0) * (v - x0) / (x1 - x0))));
+  }
+  return 99;
+}
+
+function stretchAll(players) {
+  for (const p of players) {
+    for (const key of ATTRS) p.base[key] = stretch(p.base[key]);
+    for (const court of ["Hard", "Clay", "Grass"]) {
+      for (const key of ATTRS) p.surface[court][key] = stretch(p.surface[court][key]);
+    }
+  }
+}
+
+// 99s are one signature stat, not a No. 1's whole card. Hard-court target;
+// serve and net then take the shared grass-up / clay-down shift.
+const SIGNATURES = [
+  ["Serena Williams", "2000s", "SRV", 99],
+  ["Serena Williams", "2010s", "SRV", 99],
+  ["Steffi Graf", "1980s", "FH", 99],
+  ["Steffi Graf", "1990s", "FH", 99],
+  ["Justine Henin", "2000s", "BH", 99],
+  ["Martina Hingis", "1990s", "TCH", 99],
+  ["Martina Navratilova", "1980s", "NET", 96],
+  ["Aryna Sabalenka", "2020s", "SRV", 96],
+  ["Aryna Sabalenka", "2020s", "FH", 96],
+  ["Naomi Osaka", "2010s", "SRV", 95],
+  ["Naomi Osaka", "2010s", "FH", 94],
+  ["Naomi Osaka", "2020s", "SRV", 95],
+  ["Naomi Osaka", "2020s", "FH", 94],
+];
+
+function polish(players) {
+  stretchAll(players);
+  const pinned = new Set(SIGNATURES.map(([name, era, key]) => `${era}::${name}::${key}`));
+  for (const p of players) {
+    for (const key of ATTRS) {
+      if (pinned.has(`${p.era}::${p.name}::${key}`)) continue;
+      if (p.base[key] > 97) p.base[key] = 97;
+      for (const court of ["Hard", "Clay", "Grass"]) {
+        if (p.surface[court][key] > 97) p.surface[court][key] = 97;
+      }
+    }
+  }
+  for (const [name, era, key, hard] of SIGNATURES) {
+    const p = players.find((row) => row.name === name && row.era === era);
+    if (p) setHard(p, key, hard);
+  }
+  for (const p of players) {
+    if (p.name !== "Naomi Osaka") continue;
+    for (const key of ATTRS) {
+      if (key === "SRV" || key === "FH") continue;
+      const touch = key === "MOV" ? p.profile.Hard : (key === "NET" ? 0 : Math.round(p.profile.Hard / 2));
+      if (p.base[key] + touch > 90) setHard(p, key, 90);
+    }
+  }
+  for (const p of players) refreshOvr(p);
+}
+
 const out = [];
 for (const [era, rows] of Object.entries(ERAS)) {
   const list = rows.filter((row) => row[0] !== "Jannik is not here" && row[0] !== "Na Li" && row[0] !== "Amélie Mauresmo");
@@ -396,5 +494,6 @@ for (const [era, rows] of Object.entries(ERAS)) {
   for (const row of all) out.push(player(era, row));
 }
 if (process.exitCode) process.exit(process.exitCode);
-writeFileSync(new URL("../data/wta-players.json", import.meta.url), JSON.stringify(out, null, 1));
+polish(out);
+writeFileSync(new URL("../data/wta-players.json", import.meta.url), JSON.stringify(out, null, 1) + "\n");
 console.log("wrote", out.length);
