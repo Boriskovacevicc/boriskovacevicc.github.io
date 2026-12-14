@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.playdoublebagel.app",
+      "sha256_cert_fingerprints": [
+        "FD:9E:76:9F:E4:CC:3B:FA:56:68:F9:60:38:6F:89:0D:26:14:45:60:08:28:5B:FA:D5:CF:A3:18:77:90:6E:CD"
+      ]
+    }
+  }
+]

@@ -98,6 +98,9 @@ body::before {
   padding-left: var(--safe-l);
   padding-right: var(--safe-r);
 }
+.app:has(#banner:not([hidden])) {
+  padding-bottom: calc(50px + var(--safe-b));
+}
 html.drafting .app {
   height: 100svh;
   height: 100dvh;
@@ -421,6 +424,11 @@ html.drafting .view { overflow: hidden; }
 .go.pulse { animation: pulse 700ms ease 1; }
 
 .ad-slot {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: calc(50px + var(--safe-b));
   padding-bottom: var(--safe-b);
   display: flex; align-items: center; justify-content: center;
@@ -956,6 +964,7 @@ details[open] summary::after { content: "▴"; }
   .top { padding: calc(4px + var(--safe-t)) 8px 4px; }
   .icon-btn { width: 34px; height: 34px; }
   .ad-slot { height: calc(22px + var(--safe-b)); }
+  .app:has(#banner:not([hidden])) { padding-bottom: calc(22px + var(--safe-b)); }
   .view { padding: 4px 8px 6px; }
   .score-num { font-size: 56px; }
   .stat { padding: 6px 8px 8px; }

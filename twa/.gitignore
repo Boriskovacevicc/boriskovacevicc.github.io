@@ -1,0 +1,9 @@
+*.jks
+*.keystore
+android.keystore
+local.properties
+.gradle/
+**/build/
+*.apk
+*.aab
+*.idsig
