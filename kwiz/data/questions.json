@@ -3129,6 +3129,386 @@
           "flag": "scotland",
           "alt": "Blue field with a white saltire",
           "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Japan is white with a red what?",
+          "answers": [
+            "Disc",
+            "Cross",
+            "Star",
+            "Stripe"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many stripes are on the flag of the United States?",
+          "answers": [
+            "13",
+            "50",
+            "15",
+            "7"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The stripes on the United States flag stand for the original what?",
+          "answers": [
+            "Colonies",
+            "States",
+            "Presidents",
+            "Oceans"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The stars on the United States flag stand for the what?",
+          "answers": [
+            "States",
+            "Original colonies",
+            "Presidents",
+            "Wars"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many stars are on the flag of the United States?",
+          "answers": [
+            "50",
+            "13",
+            "48",
+            "52"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The French flag is blue, white and what?",
+          "answers": [
+            "Red",
+            "Green",
+            "Yellow",
+            "Black"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Italian flag is green, white and what?",
+          "answers": [
+            "Red",
+            "Blue",
+            "Yellow",
+            "Black"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The German flag is black, red and what?",
+          "answers": [
+            "Gold",
+            "White",
+            "Green",
+            "Blue"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The flag of the United Kingdom is called the Union what?",
+          "answers": [
+            "Jack",
+            "Cross",
+            "Saltire",
+            "Ensign"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The flag of Canada has a red what in the centre?",
+          "answers": [
+            "Maple leaf",
+            "Cross",
+            "Star",
+            "Bear"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The flag of Switzerland is red with a white what?",
+          "answers": [
+            "Cross",
+            "Star",
+            "Circle",
+            "Crescent"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The flag of China is red with yellow what?",
+          "answers": [
+            "Stars",
+            "Stripes",
+            "Dragons",
+            "Circles"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Union Jack joins the crosses of England, Scotland and which other?",
+          "answers": [
+            "Ireland",
+            "Wales",
+            "France",
+            "Norway"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "England's red cross on white is the cross of which saint?",
+          "answers": [
+            "George",
+            "Andrew",
+            "Patrick",
+            "David"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Scotland's white saltire is the cross of which saint?",
+          "answers": [
+            "Andrew",
+            "George",
+            "Patrick",
+            "David"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Wales shows a red what?",
+          "answers": [
+            "Dragon",
+            "Lion",
+            "Leek",
+            "Cross"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A Nordic cross, as on the flags of Sweden and Denmark, sits where?",
+          "answers": [
+            "Toward the hoist",
+            "In the exact centre",
+            "In the fly only",
+            "Along the bottom edge"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Sweden is blue with a yellow what?",
+          "answers": [
+            "Cross",
+            "Circle",
+            "Star",
+            "Stripe"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Denmark is red with a white what?",
+          "answers": [
+            "Cross",
+            "Circle",
+            "Star",
+            "Stripe"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Brazil is green, with a yellow what?",
+          "answers": [
+            "Diamond",
+            "Circle only",
+            "Cross",
+            "Star"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of India is saffron, white and what?",
+          "answers": [
+            "Green",
+            "Blue",
+            "Red",
+            "Black"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The wheel on the flag of India is the Ashoka what?",
+          "answers": [
+            "Chakra",
+            "Lotus",
+            "Star",
+            "Sun"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Australia includes the Union Jack and the Southern what?",
+          "answers": [
+            "Cross",
+            "Crown",
+            "Star only",
+            "Boomerang"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Turkey is red, with a white crescent and what?",
+          "answers": [
+            "Star",
+            "Cross",
+            "Sun",
+            "Moon only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The flag of Spain has red, yellow and which colour again?",
+          "answers": [
+            "Red",
+            "Blue",
+            "Green",
+            "White"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "How many yellow stars are on the flag of China?",
+          "answers": [
+            "5",
+            "1",
+            "4",
+            "50"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Nepal is unusual because its national flag is not a what?",
+          "answers": [
+            "Rectangle",
+            "Red flag",
+            "Flag with a symbol",
+            "Flag with two colours"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The national flag of Switzerland is which shape?",
+          "answers": [
+            "Square",
+            "A long rectangle",
+            "A triangle",
+            "A circle"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The red saltire on the Union Jack stands for which saint?",
+          "answers": [
+            "Patrick",
+            "George",
+            "Andrew",
+            "David"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The blue rectangle of stars on the United States flag is called the what?",
+          "answers": [
+            "Canton",
+            "Hoist",
+            "Fly",
+            "Field"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Norway's flag is red, with a blue cross outlined in what?",
+          "answers": [
+            "White",
+            "Yellow",
+            "Green",
+            "Black"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many horizontal stripes are on the flag of Greece?",
+          "answers": [
+            "9",
+            "5",
+            "7",
+            "13"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The flag of Israel has a Star of David between two blue what?",
+          "answers": [
+            "Stripes",
+            "Crosses",
+            "Stars",
+            "Triangles"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Canada's maple-leaf flag was adopted in which year?",
+          "answers": [
+            "1965",
+            "1867",
+            "1982",
+            "1945"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The 50-star flag of the United States dates from which year?",
+          "answers": [
+            "1960",
+            "1776",
+            "1959",
+            "1818"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many spokes does the wheel on India's flag have?",
+          "answers": [
+            "24",
+            "12",
+            "16",
+            "32"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Each star on the flag of China has how many points?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Wales is missing from the Union Jack. Its dragon stands on green and what?",
+          "answers": [
+            "White",
+            "Red",
+            "Blue",
+            "Gold"
+          ],
+          "difficulty": "hard"
         }
       ]
     },

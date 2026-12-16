@@ -45,13 +45,13 @@ for (const topic of bank.topics) {
   for (const item of topic.questions) {
     const answers = item.answers || [];
     t(`${topic.name} question has 4 answers`, answers.length === 4 && new Set(answers).size === 4 && item.q);
-    if (topic.name === "Flags") {
+    if (topic.name === "Flags" && item.flag) {
       t(`flag ${item.flag} draws`, FLAG_IDS.includes(item.flag) && flagSvg(item.flag).includes("<svg"));
       seen.add(item.flag);
     }
     if (known[item.q]) t(`fact ${item.q}`, answers[0] === known[item.q]);
   }
-  if (topic.name === "Flags") t("every flag question is unique", seen.size === topic.questions.length);
+  if (topic.name === "Flags") t("every flag picture is unique", seen.size === topic.questions.filter((item) => item.flag).length);
 }
 
 if (failed) {
