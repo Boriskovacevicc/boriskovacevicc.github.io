@@ -23060,6 +23060,486 @@
             "Inflate the tyres"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "A green traffic light means drivers may do what?",
+          "answers": [
+            "Go",
+            "Stop",
+            "Reverse",
+            "Park on the crossing"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An amber traffic light means drivers should prepare to do what?",
+          "answers": [
+            "Stop",
+            "Speed up",
+            "Turn around always",
+            "Sound the horn"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In the United States, traffic keeps to which side of the road?",
+          "answers": [
+            "The right",
+            "The left",
+            "Either side",
+            "The middle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In Britain, traffic keeps to which side of the road?",
+          "answers": [
+            "The left",
+            "The right",
+            "Either side",
+            "The middle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "On most cars, the cover over the engine is at which end?",
+          "answers": [
+            "The front",
+            "The back",
+            "The roof",
+            "Under the seats only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The boot, or trunk, is usually at which end?",
+          "answers": [
+            "The back",
+            "The front",
+            "The roof",
+            "The side only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mirrors mounted on the doors are called what?",
+          "answers": [
+            "Wing mirrors",
+            "Rear-view mirrors only",
+            "Periscopes",
+            "Headlights"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A fuel gauge shows how much what is left?",
+          "answers": [
+            "Fuel",
+            "Oil only",
+            "Air in the tyres",
+            "Brake fluid only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A convertible has a roof that can do what?",
+          "answers": [
+            "Fold down",
+            "Come off as a door",
+            "Turn into a sail",
+            "Become the bonnet"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The car's underlying frame is the what?",
+          "answers": [
+            "Chassis",
+            "Cabin",
+            "Bumper",
+            "Dashboard"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Springs in the suspension soften what?",
+          "answers": [
+            "Bumps",
+            "The horn",
+            "The paint",
+            "The radio"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A puncture lets the air out of a what?",
+          "answers": [
+            "Tyre",
+            "Battery",
+            "Radiator",
+            "Headlight"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Waste gases leave the engine through the what?",
+          "answers": [
+            "Exhaust",
+            "Radiator cap",
+            "Fuel filler",
+            "Air vent of the cabin only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Many cars are started with a key or a what?",
+          "answers": [
+            "Button",
+            "Horn",
+            "Wiper",
+            "Handbrake"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A car park is a place to leave a what?",
+          "answers": [
+            "Car",
+            "Boat",
+            "Train",
+            "Plane"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Model T went on sale in which year?",
+          "answers": [
+            "1908",
+            "1886",
+            "1913",
+            "1938"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "An automatic car changes gear without which pedal?",
+          "answers": [
+            "The clutch",
+            "The brake",
+            "The accelerator",
+            "The footrest"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a manual car, the pedal on the left is usually the what?",
+          "answers": [
+            "Clutch",
+            "Brake",
+            "Accelerator",
+            "Horn"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a manual car, the pedal on the right is the what?",
+          "answers": [
+            "Accelerator",
+            "Clutch",
+            "Brake",
+            "Handbrake"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hazard lights flash to warn others of a what?",
+          "answers": [
+            "Problem",
+            "Left turn only",
+            "Right turn only",
+            "Clear road"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A rev counter shows how fast the engine is what?",
+          "answers": [
+            "Turning",
+            "Moving along the road only",
+            "Using fuel in litres",
+            "Cooling"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The lowest forward gear, used to pull away, is which gear?",
+          "answers": [
+            "First",
+            "Top",
+            "Reverse",
+            "Neutral"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Four-wheel drive can send power to how many wheels?",
+          "answers": [
+            "4",
+            "2",
+            "1",
+            "6"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pistons move up and down inside what?",
+          "answers": [
+            "Cylinders",
+            "Tyres",
+            "The exhaust only",
+            "The battery"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "While the engine runs, the alternator charges the what?",
+          "answers": [
+            "Battery",
+            "Tyres",
+            "Washer bottle only",
+            "Horn"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "An air filter cleans air on its way into the what?",
+          "answers": [
+            "Engine",
+            "Cabin only",
+            "Boot",
+            "Fuel tank"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Stability control helps to prevent a what?",
+          "answers": [
+            "Skid",
+            "Puncture",
+            "Flat battery",
+            "Red light"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A disc brake presses pads against a spinning what?",
+          "answers": [
+            "Disc",
+            "Drum only",
+            "Tyre wall",
+            "Flywheel"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sliding on a thin film of water on the road is called what?",
+          "answers": [
+            "Aquaplaning",
+            "Coasting",
+            "Stalling",
+            "Coasting in neutral only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Karl Benz's Patent-Motorwagen was built in which year?",
+          "answers": [
+            "1886",
+            "1908",
+            "1876",
+            "1896"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Ford's moving assembly line for the Model T began in which year?",
+          "answers": [
+            "1913",
+            "1908",
+            "1927",
+            "1886"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three-point seatbelt was patented in which year?",
+          "answers": [
+            "1959",
+            "1949",
+            "1969",
+            "1939"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first electric traffic light was installed in Cleveland in which year?",
+          "answers": [
+            "1914",
+            "1868",
+            "1928",
+            "1903"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A typical car's electrical system uses how many volts?",
+          "answers": [
+            "12",
+            "6",
+            "24",
+            "48"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Glow plugs help a diesel engine to start when it is what?",
+          "answers": [
+            "Cold",
+            "Hot",
+            "Out of oil",
+            "In top gear"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Many cars steer with a rack and what?",
+          "answers": [
+            "Pinion",
+            "Pulley",
+            "Chain",
+            "Belt only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "RPM means revolutions per what?",
+          "answers": [
+            "Minute",
+            "Mile",
+            "Metre",
+            "Month"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A four-stroke cycle ends with which stroke?",
+          "answers": [
+            "Exhaust",
+            "Intake",
+            "Compression",
+            "Power"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The differential lets the driven wheels turn at different what?",
+          "answers": [
+            "Speeds",
+            "Heights",
+            "Colours",
+            "Pressures"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Shock absorbers damp the bouncing of the what?",
+          "answers": [
+            "Springs",
+            "Tyres' tread only",
+            "Seats only",
+            "Wipers"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Antifreeze is added so the coolant is less likely to what?",
+          "answers": [
+            "Freeze",
+            "Boil only as its sole job",
+            "Evaporate in the sun",
+            "Turn to oil"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A timing belt keeps the crankshaft in step with the what?",
+          "answers": [
+            "Camshaft",
+            "Gearbox",
+            "Alternator only",
+            "Differential"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The crankshaft turns the pistons' motion into what?",
+          "answers": [
+            "Rotation",
+            "A straight push only",
+            "Electricity directly",
+            "Heat only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A dipstick is used to check the level of the what?",
+          "answers": [
+            "Oil",
+            "Fuel in the tank",
+            "Brake fluid only",
+            "Washer water only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The starter motor is there to do what?",
+          "answers": [
+            "Start the engine",
+            "Steer the car",
+            "Pump the tyres",
+            "Wipe the screen"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Crumple zones are meant to absorb energy in a what?",
+          "answers": [
+            "Crash",
+            "Car wash",
+            "Tight corner only",
+            "Hill start"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A temperature gauge warns if the engine is getting too what?",
+          "answers": [
+            "Hot",
+            "Quiet",
+            "Slow",
+            "Light"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Neutral in a gearbox means the engine is not driving the what?",
+          "answers": [
+            "Wheels",
+            "Lights",
+            "Horn",
+            "Heater"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -23387,6 +23867,496 @@
             "End the game"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "Mario often sets out to rescue Princess whom?",
+          "answers": [
+            "Peach",
+            "Zelda",
+            "Daisy",
+            "Pauline"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mario's spiked, turtle-like enemy is named what?",
+          "answers": [
+            "Bowser",
+            "Wario",
+            "Donkey Kong",
+            "King K. Rool"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The green dinosaur who helps Mario is named what?",
+          "answers": [
+            "Yoshi",
+            "Birdo",
+            "Yoshi's brother",
+            "Koopa"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pac-Man moves through the maze eating what?",
+          "answers": [
+            "Dots",
+            "Bricks",
+            "Coins of Mario",
+            "Rings"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A list of the best scores is a what?",
+          "answers": [
+            "High-score table",
+            "Save file",
+            "Map",
+            "Manual"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Old arcade machines were often started with a what?",
+          "answers": [
+            "Coin",
+            "Password",
+            "Disc",
+            "Cartridge only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A bar that shows how much life a character has left is a what?",
+          "answers": [
+            "Health bar",
+            "Map",
+            "Timer of the console",
+            "Title"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The opening screen that shows the game's name is the what?",
+          "answers": [
+            "Title screen",
+            "Credits",
+            "Pause menu only",
+            "High-score table"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An item that makes a character stronger or faster is a what?",
+          "answers": [
+            "Power-up",
+            "Glitch",
+            "Credit",
+            "Bug"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pinball players hit the ball with what?",
+          "answers": [
+            "Flippers",
+            "Bats of cricket",
+            "Rackets",
+            "Clubs"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A game played by one person is called what?",
+          "answers": [
+            "Single-player",
+            "Multiplayer",
+            "A co-op only",
+            "An arcade only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pressing buttons on a pad in your hands means you are using a what?",
+          "answers": [
+            "Controller",
+            "Monitor",
+            "Cartridge",
+            "Cable"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Stopping a game for a moment, without ending it, is a what?",
+          "answers": [
+            "Pause",
+            "Reset",
+            "Crash",
+            "Save-delete"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A stage or section of a game is often called a what?",
+          "answers": [
+            "Level",
+            "Credit",
+            "Pixel",
+            "Byte"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The goal in a race game is to do what first?",
+          "answers": [
+            "Finish",
+            "Crash",
+            "Pause",
+            "Lose a life"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Sound from a game can be heard through what?",
+          "answers": [
+            "Speakers",
+            "The cartridge pins",
+            "The power light",
+            "The coin slot"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The princess in The Legend of Zelda is named what?",
+          "answers": [
+            "Zelda",
+            "Peach",
+            "Samus",
+            "Link"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Link's kingdom is called what?",
+          "answers": [
+            "Hyrule",
+            "Mushroom Kingdom",
+            "Hyrule's neighbour",
+            "Corneria"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sonic collects what as he runs?",
+          "answers": [
+            "Rings",
+            "Coins",
+            "Stars",
+            "Cherries"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sonic's two-tailed friend is named what?",
+          "answers": [
+            "Tails",
+            "Knuckles",
+            "Amy",
+            "Shadow"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sonic was the mascot of which company?",
+          "answers": [
+            "Sega",
+            "Nintendo",
+            "Atari",
+            "Sony"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Mario is most closely linked with which company?",
+          "answers": [
+            "Nintendo",
+            "Sega",
+            "Atari",
+            "Namco"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A Super Mushroom makes Mario do what?",
+          "answers": [
+            "Grow",
+            "Shrink",
+            "Fly at once",
+            "Turn into metal"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "An extra life is often called a what?",
+          "answers": [
+            "1-up",
+            "Power pellet",
+            "Continue coin",
+            "Boss key"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Clearing four lines at once in Tetris is called a what?",
+          "answers": [
+            "Tetris",
+            "Bingo",
+            "A combo of three",
+            "A T-spin only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pac-Man is chased by how many ghosts?",
+          "answers": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pong is based on which real game?",
+          "answers": [
+            "Table tennis",
+            "Tennis on grass",
+            "Squash",
+            "Badminton"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A cross of arrows for up, down, left and right is a what?",
+          "answers": [
+            "D-pad",
+            "Joystick only of one stick",
+            "Trackball",
+            "Light gun"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "RPG stands for role-playing what?",
+          "answers": [
+            "Game",
+            "Guide",
+            "Graphic",
+            "Goal"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Donkey Kong is a giant what?",
+          "answers": [
+            "Ape",
+            "Turtle",
+            "Dinosaur",
+            "Mushroom"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In North America, Sega's Mega Drive was called the what?",
+          "answers": [
+            "Genesis",
+            "Master System",
+            "Saturn",
+            "Dreamcast"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Shigeru Miyamoto is the designer linked with Mario and which series?",
+          "answers": [
+            "The Legend of Zelda",
+            "Sonic the Hedgehog",
+            "Metroid",
+            "Final Fantasy"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Pac-Man was designed by whom?",
+          "answers": [
+            "Toru Iwatani",
+            "Alexey Pajitnov",
+            "Shigeru Miyamoto",
+            "Nolan Bushnell"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The red ghost in Pac-Man is named what?",
+          "answers": [
+            "Blinky",
+            "Pinky",
+            "Inky",
+            "Clyde"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three golden triangles in Zelda are called the what?",
+          "answers": [
+            "Triforce",
+            "Tri-Force of coins",
+            "Master Stones",
+            "Goddess cubes"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In Donkey Kong, the hero was first called what?",
+          "answers": [
+            "Jumpman",
+            "Luigi",
+            "Pauline",
+            "Donkey Kong"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Legend of Zelda game was released in which year?",
+          "answers": [
+            "1986",
+            "1985",
+            "1983",
+            "1991"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The bounty hunter in Metroid is named what?",
+          "answers": [
+            "Samus Aran",
+            "Lara Croft",
+            "Simon Belmont",
+            "Mega Man"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Street Fighter II was released in which year?",
+          "answers": [
+            "1991",
+            "1987",
+            "1994",
+            "1985"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Ryu's fireball attack is called a what?",
+          "answers": [
+            "Hadouken",
+            "Shoryuken",
+            "Tatsumaki",
+            "Sonic boom"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Ryu's rival, who wears a red headband, is named what?",
+          "answers": [
+            "Ken",
+            "Guile",
+            "Chun-Li",
+            "Akuma"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Sony's first PlayStation launched in Japan in which year?",
+          "answers": [
+            "1994",
+            "1990",
+            "1996",
+            "2000"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Nintendo 64 was released in which year?",
+          "answers": [
+            "1996",
+            "1990",
+            "1994",
+            "2001"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Doom was first released in which year?",
+          "answers": [
+            "1993",
+            "1991",
+            "1996",
+            "1989"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The NES is often described as how many bits?",
+          "answers": [
+            "8",
+            "16",
+            "32",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Super Nintendo is often described as how many bits?",
+          "answers": [
+            "16",
+            "8",
+            "32",
+            "64"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A character controlled by the computer, not by a player, is an what?",
+          "answers": [
+            "NPC",
+            "Avatar",
+            "Boss only",
+            "Sprite only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "FPS, as a kind of game, means first-person what?",
+          "answers": [
+            "Shooter",
+            "Strategy",
+            "Sports",
+            "Simulator only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A small moving picture of a character on screen is a what?",
+          "answers": [
+            "Sprite",
+            "Pixel",
+            "Polygon only",
+            "Texture"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -23714,6 +24684,506 @@
             "The Matrix"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "Dorothy's dog in The Wizard of Oz is named what?",
+          "answers": [
+            "Toto",
+            "Rin Tin Tin",
+            "Lassie",
+            "Beethoven"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In The Wizard of Oz, the road Dorothy follows is which colour?",
+          "answers": [
+            "Yellow",
+            "Red",
+            "Blue",
+            "Green"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Jaws is about a giant what?",
+          "answers": [
+            "Shark",
+            "Whale",
+            "Crocodile",
+            "Squid"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "E.T. wants to go where?",
+          "answers": [
+            "Home",
+            "To school",
+            "To the Moon",
+            "To the sea"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Jedi draw on a mystical energy called the what?",
+          "answers": [
+            "Force",
+            "Power ring",
+            "Phoenix",
+            "Matrix"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Luke Skywalker's sister is named what?",
+          "answers": [
+            "Leia",
+            "Padmé",
+            "Rey",
+            "Amidala"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The smuggler who flies the Millennium Falcon is named what?",
+          "answers": [
+            "Han Solo",
+            "Lando Calrissian",
+            "Chewbacca",
+            "Obi-Wan"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Indiana Jones is known for a hat and a what?",
+          "answers": [
+            "Whip",
+            "Sword",
+            "Lasso",
+            "Staff"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Hollywood is a film district of which city?",
+          "answers": [
+            "Los Angeles",
+            "New York",
+            "Chicago",
+            "San Francisco"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A shot that fills the screen with a face is a what?",
+          "answers": [
+            "Close-up",
+            "Wide shot",
+            "Aerial shot",
+            "Long shot"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A short advert between programmes is a what?",
+          "answers": [
+            "Commercial",
+            "Credit",
+            "Trailer only of the same film",
+            "Subtitle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A comedy film is meant to make people do what?",
+          "answers": [
+            "Laugh",
+            "Cry only",
+            "Fall asleep",
+            "Leave at once"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A horror film is meant to feel what?",
+          "answers": [
+            "Scary",
+            "Instructive only",
+            "Silent",
+            "Historical only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mickey Mouse is famous for large round what?",
+          "answers": [
+            "Ears",
+            "Shoes",
+            "Eyes",
+            "Gloves"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Kermit, of the Muppets, is a what?",
+          "answers": [
+            "Frog",
+            "Pig",
+            "Bear",
+            "Dog"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A poster outside a cinema advertises a what?",
+          "answers": [
+            "Film",
+            "Train",
+            "Meal only",
+            "Book only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Humphrey Bogart starred in which 1942 film?",
+          "answers": [
+            "Casablanca",
+            "Citizen Kane",
+            "Psycho",
+            "Jaws"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Citizen Kane was released in which year?",
+          "answers": [
+            "1941",
+            "1939",
+            "1942",
+            "1950"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "It's a Wonderful Life was released in which year?",
+          "answers": [
+            "1946",
+            "1939",
+            "1952",
+            "1942"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Sound of Music is set in which country?",
+          "answers": [
+            "Austria",
+            "Switzerland",
+            "Germany",
+            "Italy"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Singin' in the Rain is about films gaining what?",
+          "answers": [
+            "Sound",
+            "Colour",
+            "Wide screens",
+            "3D"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Doctor travels in a ship disguised as a what?",
+          "answers": [
+            "Police box",
+            "Telephone kiosk",
+            "Red post box",
+            "Black cab"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Doctor's famous enemies in metal casings are called what?",
+          "answers": [
+            "Daleks",
+            "Cybermen",
+            "Weeping Angels",
+            "Sontarans"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The captain of the original starship Enterprise is named what?",
+          "answers": [
+            "Kirk",
+            "Picard",
+            "Pike",
+            "Sisko"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Mr Spock is from which planet?",
+          "answers": [
+            "Vulcan",
+            "Earth",
+            "Romulus",
+            "Qo'noS"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Han Solo's tall co-pilot is named what?",
+          "answers": [
+            "Chewbacca",
+            "Yoda",
+            "Jabba",
+            "Boba Fett"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Han Solo's ship is the Millennium what?",
+          "answers": [
+            "Falcon",
+            "Eagle",
+            "Hawk",
+            "Condor"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The small green Jedi teacher is named what?",
+          "answers": [
+            "Yoda",
+            "Grogu",
+            "Wicket",
+            "Jabba"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The battle station in the first Star Wars film is the Death what?",
+          "answers": [
+            "Star",
+            "Moon",
+            "Planet",
+            "Comet"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the story, Darth Vader is Luke Skywalker's what?",
+          "answers": [
+            "Father",
+            "Uncle",
+            "Brother",
+            "Teacher only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Rocky is a film about which sport?",
+          "answers": [
+            "Boxing",
+            "Wrestling",
+            "Running",
+            "Baseball"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Replacing dialogue with another language's voices is called what?",
+          "answers": [
+            "Dubbing",
+            "Subtitling",
+            "Editing",
+            "Casting"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Gone with the Wind was released in which year?",
+          "answers": [
+            "1939",
+            "1937",
+            "1941",
+            "1946"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Disney's Snow White and the Seven Dwarfs was released in which year?",
+          "answers": [
+            "1937",
+            "1928",
+            "1940",
+            "1950"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "2001: A Space Odyssey was directed by whom?",
+          "answers": [
+            "Stanley Kubrick",
+            "Ridley Scott",
+            "George Lucas",
+            "Steven Spielberg"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Raiders of the Lost Ark was released in which year?",
+          "answers": [
+            "1981",
+            "1977",
+            "1984",
+            "1989"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Terminator was directed by whom?",
+          "answers": [
+            "James Cameron",
+            "Ridley Scott",
+            "John Carpenter",
+            "George Miller"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Alien was directed by whom?",
+          "answers": [
+            "Ridley Scott",
+            "James Cameron",
+            "Steven Spielberg",
+            "George Lucas"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Blade Runner was first released in which year?",
+          "answers": [
+            "1982",
+            "1979",
+            "1984",
+            "1992"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Empire Strikes Back was released in which year?",
+          "answers": [
+            "1980",
+            "1977",
+            "1983",
+            "1986"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In Citizen Kane, Rosebud is a what?",
+          "answers": [
+            "Sled",
+            "Boat",
+            "Horse",
+            "Rose bush"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Jazz Singer, an early feature-length talkie, was released in which year?",
+          "answers": [
+            "1927",
+            "1920",
+            "1933",
+            "1915"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Metropolis, Fritz Lang's silent science-fiction film, was released in which year?",
+          "answers": [
+            "1927",
+            "1919",
+            "1931",
+            "1922"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The original Star Trek series first aired in which year?",
+          "answers": [
+            "1966",
+            "1963",
+            "1969",
+            "1977"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The TARDIS is famously bigger on the what?",
+          "answers": [
+            "Inside",
+            "Outside",
+            "Left",
+            "Roof"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Toy Story, an early full-length computer-animated film, came out in which year?",
+          "answers": [
+            "1995",
+            "1991",
+            "1988",
+            "1999"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Traditional cinema film runs at how many frames a second?",
+          "answers": [
+            "24",
+            "12",
+            "30",
+            "16"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Stop-motion moves a model a little between each what?",
+          "answers": [
+            "Frame",
+            "Reel",
+            "Scene only",
+            "Credit"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Cannes film festival is held in which country?",
+          "answers": [
+            "France",
+            "Italy",
+            "Spain",
+            "The United States"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Charlie Chaplin was born in which city?",
+          "answers": [
+            "London",
+            "New York",
+            "Paris",
+            "Hollywood"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -24041,6 +25511,486 @@
             "The delta mud only"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "A river always flows which way, from high ground?",
+          "answers": [
+            "Downhill",
+            "Uphill",
+            "In a circle only",
+            "Only north"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A bridge is built so people can do what to a river?",
+          "answers": [
+            "Cross it",
+            "Stop it",
+            "Drink it all",
+            "Reverse it"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A structure that holds a river back is a what?",
+          "answers": [
+            "Dam",
+            "Bridge",
+            "Ford",
+            "Weir of sand only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Water stored behind a dam is often a what?",
+          "answers": [
+            "Reservoir",
+            "Delta",
+            "Spring",
+            "Rapid"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A waterway dug by people is a what?",
+          "answers": [
+            "Canal",
+            "Tributary",
+            "Spring",
+            "Glacier"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The moving water in a river is the what?",
+          "answers": [
+            "Current",
+            "Tide of the moon only",
+            "Bank",
+            "Source"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A shallow place where people can wade across is a what?",
+          "answers": [
+            "Ford",
+            "Delta",
+            "Lock",
+            "Weir"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An area of land with water all round it, in a river, is an what?",
+          "answers": [
+            "Island",
+            "Bank",
+            "Mouth",
+            "Source"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Boats travel on a river that is deep enough. The river is then what?",
+          "answers": [
+            "Navigable",
+            "Dry",
+            "Frozen always",
+            "Underground only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A fast, shallow stretch of a river is a what?",
+          "answers": [
+            "Rapid",
+            "Pool",
+            "Delta",
+            "Lock"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mud carried by a river is called what?",
+          "answers": [
+            "Silt",
+            "Lava",
+            "Ore",
+            "Salt only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Fish that live in a river are in what kind of water, if it is not the sea?",
+          "answers": [
+            "Fresh water",
+            "Salt water only",
+            "Ink",
+            "Ice"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A map often draws a river as a what?",
+          "answers": [
+            "Line",
+            "Dot",
+            "Square",
+            "Circle only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "After heavy rain, a river may rise and do what?",
+          "answers": [
+            "Flood",
+            "Freeze always",
+            "Flow backwards always",
+            "Disappear"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The start of a stream in the hills may be a what?",
+          "answers": [
+            "Spring",
+            "Delta",
+            "Estuary",
+            "Dam"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "People cross a small stream on stepping what?",
+          "answers": [
+            "Stones",
+            "Clouds",
+            "Dunes",
+            "Waves"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A river's water finally may join the what?",
+          "answers": [
+            "Sea",
+            "Sky",
+            "Desert sand only",
+            "A volcano"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Missouri flows into which larger river?",
+          "answers": [
+            "The Mississippi",
+            "The Colorado",
+            "The Hudson",
+            "The St Lawrence"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Grand Canyon was cut mainly by which river?",
+          "answers": [
+            "The Colorado",
+            "The Missouri",
+            "The Rio Grande",
+            "The Columbia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Ganges flows into which bay?",
+          "answers": [
+            "The Bay of Bengal",
+            "The Persian Gulf",
+            "The Red Sea",
+            "The Arabian Sea only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Mississippi flows into which gulf?",
+          "answers": [
+            "The Gulf of Mexico",
+            "The Gulf of California",
+            "Hudson Bay",
+            "The Gulf of St Lawrence"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Thames flows into which sea?",
+          "answers": [
+            "The North Sea",
+            "The Irish Sea",
+            "The English Channel",
+            "The Baltic Sea"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Rhine rises in which country?",
+          "answers": [
+            "Switzerland",
+            "Germany",
+            "The Netherlands",
+            "France"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Dnieper flows through which capital?",
+          "answers": [
+            "Kyiv",
+            "Warsaw",
+            "Minsk",
+            "Bucharest"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Florence stands on which river?",
+          "answers": [
+            "The Arno",
+            "The Po",
+            "The Tiber",
+            "The Adige"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Cologne stands on which river?",
+          "answers": [
+            "The Rhine",
+            "The Elbe",
+            "The Danube",
+            "The Oder"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hamburg stands on which river?",
+          "answers": [
+            "The Elbe",
+            "The Rhine",
+            "The Weser only",
+            "The Oder"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Lisbon stands on which river?",
+          "answers": [
+            "The Tagus",
+            "The Douro",
+            "The Guadiana",
+            "The Ebro"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Warsaw stands on which river?",
+          "answers": [
+            "The Vistula",
+            "The Oder",
+            "The Danube",
+            "The Elbe"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Prague stands on which river?",
+          "answers": [
+            "The Vltava",
+            "The Danube",
+            "The Elbe",
+            "The Oder"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Dublin stands on which river?",
+          "answers": [
+            "The Liffey",
+            "The Shannon",
+            "The Lagan",
+            "The Boyne"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The longest river in the United Kingdom is the what?",
+          "answers": [
+            "Severn",
+            "Thames",
+            "Trent",
+            "Clyde"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The longest river in Ireland is the what?",
+          "answers": [
+            "Shannon",
+            "Liffey",
+            "Bann",
+            "Barrow"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Volga flows into which sea?",
+          "answers": [
+            "The Caspian Sea",
+            "The Black Sea",
+            "The Baltic Sea",
+            "The White Sea"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The White Nile leaves which great lake?",
+          "answers": [
+            "Lake Victoria",
+            "Lake Tanganyika",
+            "Lake Malawi",
+            "Lake Chad"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Blue Nile rises in which country?",
+          "answers": [
+            "Ethiopia",
+            "Uganda",
+            "Sudan",
+            "Egypt"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Blue Nile and the White Nile meet in which city?",
+          "answers": [
+            "Khartoum",
+            "Cairo",
+            "Addis Ababa",
+            "Juba"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Amazon's commonly cited headwaters are in which country?",
+          "answers": [
+            "Peru",
+            "Brazil",
+            "Colombia",
+            "Ecuador"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Seine reaches the sea through which channel?",
+          "answers": [
+            "The English Channel",
+            "The North Sea",
+            "The Bay of Biscay",
+            "The Mediterranean"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Po flows into which sea?",
+          "answers": [
+            "The Adriatic",
+            "The Tyrrhenian Sea",
+            "The Ligurian Sea",
+            "The Ionian Sea"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Niagara River joins Lake Erie to which lake?",
+          "answers": [
+            "Lake Ontario",
+            "Lake Huron",
+            "Lake Michigan",
+            "Lake Superior"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The longest river in Canada is the what?",
+          "answers": [
+            "Mackenzie",
+            "St Lawrence",
+            "Yukon",
+            "Fraser"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A cut-off bend that leaves a curved lake is an what?",
+          "answers": [
+            "Oxbow lake",
+            "Delta",
+            "Estuary",
+            "Rapid"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The land drained by a river is its what?",
+          "answers": [
+            "Basin",
+            "Mouth",
+            "Bank",
+            "Bed only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Yellow River of China is also called the what?",
+          "answers": [
+            "Huang He",
+            "Yangtze",
+            "Pearl",
+            "Mekong"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Irrawaddy is the great river of which country?",
+          "answers": [
+            "Myanmar",
+            "Thailand",
+            "Vietnam",
+            "Laos"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A wide curve in a river's course is a what?",
+          "answers": [
+            "Meander",
+            "Tributary",
+            "Spring",
+            "Lock"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Indus is the great river of which country?",
+          "answers": [
+            "Pakistan",
+            "Bangladesh",
+            "Nepal",
+            "Sri Lanka"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -24366,6 +26316,496 @@
             "The 17th",
             "The 20th",
             "The 16th"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The events of a story are its what?",
+          "answers": [
+            "Plot",
+            "Index",
+            "Glossary",
+            "Spine"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Aladdin's lamp holds a what?",
+          "answers": [
+            "Genie",
+            "Dragon",
+            "Knight",
+            "Wizard of a school"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A set of three related books is a what?",
+          "answers": [
+            "Trilogy",
+            "Chapter",
+            "Sonnet",
+            "Haiku"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A book with a soft cover is a what?",
+          "answers": [
+            "Paperback",
+            "Hardback",
+            "Scroll",
+            "Atlas only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A book with a stiff cover is a what?",
+          "answers": [
+            "Hardback",
+            "Paperback",
+            "Pamphlet",
+            "Magazine only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Many fairy tales begin with the words once upon a what?",
+          "answers": [
+            "Time",
+            "Midnight",
+            "Hill",
+            "Ship"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The name of a book is its what?",
+          "answers": [
+            "Title",
+            "Chapter",
+            "Index",
+            "Blurb only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pictures in a story are often drawn by an what?",
+          "answers": [
+            "Illustrator",
+            "Printer",
+            "Binder",
+            "Bookseller"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Words spoken by characters are called what?",
+          "answers": [
+            "Dialogue",
+            "A preface",
+            "A footnote only",
+            "An index"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A part of a play, smaller than an act, is a what?",
+          "answers": [
+            "Scene",
+            "Verse",
+            "Canto",
+            "Stanza"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Who wrote Macbeth?",
+          "answers": [
+            "William Shakespeare",
+            "Christopher Marlowe",
+            "Ben Jonson",
+            "John Webster"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A story told to teach a lesson, like Aesop's, is a what?",
+          "answers": [
+            "Fable",
+            "Epic",
+            "Diary",
+            "Atlas"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The person a story is mainly about is often the what?",
+          "answers": [
+            "Hero",
+            "Publisher",
+            "Printer",
+            "Critic"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A bookmark helps you find your what?",
+          "answers": [
+            "Place",
+            "Author",
+            "Publisher",
+            "Price"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Rhyming words end with the same what?",
+          "answers": [
+            "Sound",
+            "Letter only as a capital",
+            "Number",
+            "Chapter"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A play is performed on a what?",
+          "answers": [
+            "Stage",
+            "Spine",
+            "Cover",
+            "Index"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Great Expectations was written by whom?",
+          "answers": [
+            "Charles Dickens",
+            "Thomas Hardy",
+            "George Eliot",
+            "Anthony Trollope"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Odyssey is traditionally credited to whom?",
+          "answers": [
+            "Homer",
+            "Virgil",
+            "Ovid",
+            "Sophocles"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Gulliver's Travels was written by whom?",
+          "answers": [
+            "Jonathan Swift",
+            "Daniel Defoe",
+            "Henry Fielding",
+            "Samuel Johnson"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Robinson Crusoe was written by whom?",
+          "answers": [
+            "Daniel Defoe",
+            "Jonathan Swift",
+            "Robert Louis Stevenson",
+            "Walter Scott"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Treasure Island was written by whom?",
+          "answers": [
+            "Robert Louis Stevenson",
+            "Daniel Defoe",
+            "Rudyard Kipling",
+            "J. M. Barrie"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Alice's Adventures in Wonderland was written by whom?",
+          "answers": [
+            "Lewis Carroll",
+            "Edward Lear",
+            "Beatrix Potter",
+            "A. A. Milne"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Jungle Book was written by whom?",
+          "answers": [
+            "Rudyard Kipling",
+            "J. M. Barrie",
+            "Robert Louis Stevenson",
+            "Arthur Conan Doyle"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Peter Pan was written by whom?",
+          "answers": [
+            "J. M. Barrie",
+            "Lewis Carroll",
+            "A. A. Milne",
+            "Kenneth Grahame"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Little Prince was written by whom?",
+          "answers": [
+            "Antoine de Saint-Exupéry",
+            "Jules Verne",
+            "Victor Hugo",
+            "Alexandre Dumas"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Raven was written by whom?",
+          "answers": [
+            "Edgar Allan Poe",
+            "Walt Whitman",
+            "Emily Dickinson",
+            "Robert Frost"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In Moby-Dick, the great whale is which colour?",
+          "answers": [
+            "White",
+            "Grey",
+            "Black",
+            "Blue"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Adventures of Huckleberry Finn was written by whom?",
+          "answers": [
+            "Mark Twain",
+            "Herman Melville",
+            "Nathaniel Hawthorne",
+            "Jack London"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sherlock Holmes's companion is Doctor who?",
+          "answers": [
+            "Watson",
+            "Lestrade",
+            "Moriarty",
+            "Hudson"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Count Dracula's castle is in which region?",
+          "answers": [
+            "Transylvania",
+            "Bavaria",
+            "Tuscany",
+            "Bohemia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In Mary Shelley's book, Frankenstein is the name of the what?",
+          "answers": [
+            "Scientist",
+            "Monster only",
+            "Ship",
+            "Town"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The miser in A Christmas Carol is named what?",
+          "answers": [
+            "Ebenezer Scrooge",
+            "Bob Cratchit",
+            "Jacob Marley",
+            "Tiny Tim"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Aeneid was written by whom?",
+          "answers": [
+            "Virgil",
+            "Horace",
+            "Ovid",
+            "Homer"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Divine Comedy was written by whom?",
+          "answers": [
+            "Dante Alighieri",
+            "Petrarch",
+            "Boccaccio",
+            "Virgil"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Canterbury Tales were written by whom?",
+          "answers": [
+            "Geoffrey Chaucer",
+            "William Langland",
+            "John Gower",
+            "Thomas Malory"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Paradise Lost was written by whom?",
+          "answers": [
+            "John Milton",
+            "Edmund Spenser",
+            "John Donne",
+            "Andrew Marvell"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Les Misérables was written by whom?",
+          "answers": [
+            "Victor Hugo",
+            "Émile Zola",
+            "Gustave Flaubert",
+            "Honoré de Balzac"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Crime and Punishment was written by whom?",
+          "answers": [
+            "Fyodor Dostoevsky",
+            "Leo Tolstoy",
+            "Ivan Turgenev",
+            "Anton Chekhov"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Anna Karenina was written by whom?",
+          "answers": [
+            "Leo Tolstoy",
+            "Fyodor Dostoevsky",
+            "Nikolai Gogol",
+            "Anton Chekhov"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Moby-Dick was written by whom?",
+          "answers": [
+            "Herman Melville",
+            "Mark Twain",
+            "Nathaniel Hawthorne",
+            "Henry James"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Great Gatsby was written by whom?",
+          "answers": [
+            "F. Scott Fitzgerald",
+            "Ernest Hemingway",
+            "John Steinbeck",
+            "William Faulkner"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "To Kill a Mockingbird was written by whom?",
+          "answers": [
+            "Harper Lee",
+            "Truman Capote",
+            "Flannery O'Connor",
+            "Eudora Welty"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Old Man and the Sea was written by whom?",
+          "answers": [
+            "Ernest Hemingway",
+            "John Steinbeck",
+            "F. Scott Fitzgerald",
+            "Jack London"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Lord of the Flies was written by whom?",
+          "answers": [
+            "William Golding",
+            "George Orwell",
+            "Aldous Huxley",
+            "Graham Greene"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Sherlock Holmes lives at 221B which street?",
+          "answers": [
+            "Baker Street",
+            "Oxford Street",
+            "Fleet Street",
+            "Downing Street"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A Shakespearean sonnet has how many lines?",
+          "answers": [
+            "14",
+            "12",
+            "10",
+            "16"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A line of iambic pentameter has how many strong beats?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "10"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Tale of Genji is a classic of which country?",
+          "answers": [
+            "Japan",
+            "China",
+            "Korea",
+            "India"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Epic of Gilgamesh comes from which ancient region?",
+          "answers": [
+            "Mesopotamia",
+            "Egypt",
+            "Greece",
+            "Rome"
           ],
           "difficulty": "hard"
         }
