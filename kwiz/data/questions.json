@@ -6690,6 +6690,326 @@
             "Knee"
           ],
           "difficulty": "hard"
+        },
+        {
+          "q": "The player who guards the goal is the what?",
+          "answers": [
+            "Goalkeeper",
+            "Striker",
+            "Referee",
+            "Captain"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The referee starts and stops play with a what?",
+          "answers": [
+            "Whistle",
+            "Flag",
+            "Coin",
+            "Card"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A match begins at the centre spot with a what?",
+          "answers": [
+            "Kick-off",
+            "Corner",
+            "Throw-in",
+            "Penalty"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many goalkeepers does one team have on the pitch?",
+          "answers": [
+            "1",
+            "2",
+            "0",
+            "11"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Outfield players may not touch the ball with their what?",
+          "answers": [
+            "Hands",
+            "Feet",
+            "Head",
+            "Chest"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A foul outside the penalty area usually leads to a what?",
+          "answers": [
+            "Free kick",
+            "Corner",
+            "Goal kick",
+            "Drop ball"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The break between the two halves is called what?",
+          "answers": [
+            "Half-time",
+            "Extra time",
+            "Stoppage time",
+            "A kick-off"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A score of 0–0 is called what?",
+          "answers": [
+            "Nil-nil",
+            "A hat-trick",
+            "A penalty",
+            "Extra time"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The team playing at its own ground is the what?",
+          "answers": [
+            "Home side",
+            "Away side",
+            "Neutral side",
+            "Fourth official"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A player brought on to replace a teammate is a what?",
+          "answers": [
+            "Substitute",
+            "Referee",
+            "Linesman",
+            "Captain"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Besides the goalkeeper, a full team has how many other players on the pitch?",
+          "answers": [
+            "10",
+            "9",
+            "11",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The round marking in the middle of the pitch is the centre what?",
+          "answers": [
+            "Circle",
+            "Box",
+            "Arc",
+            "Spot only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Studs on a boot help the player grip the what?",
+          "answers": [
+            "Ground",
+            "Ball",
+            "Post",
+            "Glove"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Each goal adds how many to that team's score?",
+          "answers": [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The two teams wear different what, so they can be told apart?",
+          "answers": [
+            "Kits",
+            "Whistles",
+            "Laws",
+            "Pitches"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "If an attacker last touches the ball before it crosses the goal line, the restart is a what?",
+          "answers": [
+            "Goal kick",
+            "Corner",
+            "Throw-in",
+            "Penalty"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The small rectangle in front of the goal is the what?",
+          "answers": [
+            "6-yard box",
+            "18-yard box",
+            "Centre circle",
+            "Penalty arc"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "At a free kick, opponents must be at least how far from the ball?",
+          "answers": [
+            "10 yards",
+            "6 yards",
+            "12 yards",
+            "18 yards"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A player can be given offside only in which half?",
+          "answers": [
+            "The opponent's half",
+            "Their own half",
+            "The centre circle",
+            "Either half"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many assistant referees run the touchlines in a standard match?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "From an indirect free kick, another player must touch the ball before it can be a what?",
+          "answers": [
+            "Goal",
+            "Throw-in",
+            "Corner",
+            "Kick-off"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which body makes the Laws of the Game?",
+          "answers": [
+            "The IFAB",
+            "A single club",
+            "The match referee alone",
+            "The team captains"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Laws say a match cannot continue if a team has fewer than how many players?",
+          "answers": [
+            "7",
+            "8",
+            "9",
+            "6"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Laws say the half-time interval must not exceed how many minutes?",
+          "answers": [
+            "15",
+            "5",
+            "30",
+            "45"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first men's FIFA World Cup was played in which year?",
+          "answers": [
+            "1930",
+            "1950",
+            "1966",
+            "1924"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country won the first men's FIFA World Cup?",
+          "answers": [
+            "Uruguay",
+            "Brazil",
+            "Italy",
+            "England"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country hosted the 1966 men's World Cup?",
+          "answers": [
+            "England",
+            "Brazil",
+            "Mexico",
+            "Italy"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country won the 1966 men's World Cup?",
+          "answers": [
+            "England",
+            "West Germany",
+            "Brazil",
+            "Portugal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country won the 1986 men's World Cup?",
+          "answers": [
+            "Argentina",
+            "West Germany",
+            "Italy",
+            "France"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country won the 2010 men's World Cup?",
+          "answers": [
+            "Spain",
+            "The Netherlands",
+            "Germany",
+            "Brazil"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which country hosted the 2010 men's World Cup?",
+          "answers": [
+            "South Africa",
+            "Brazil",
+            "Germany",
+            "France"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A standard adult match ball is size what?",
+          "answers": [
+            "5",
+            "4",
+            "3",
+            "1"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -7157,6 +7477,346 @@
             "Break point"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "A match between two players is called what?",
+          "answers": [
+            "Singles",
+            "Doubles",
+            "A tie-break",
+            "A set"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In doubles, each team has how many players?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The net divides the court into how many sides?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The line across each end of the court is the what?",
+          "answers": [
+            "Baseline",
+            "Service line",
+            "Tramline",
+            "Centre mark"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A ball that lands outside the lines is called what?",
+          "answers": [
+            "Out",
+            "In",
+            "A let",
+            "An ace"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The official in the high chair is the what?",
+          "answers": [
+            "Umpire",
+            "Ball kid",
+            "Coach",
+            "Receiver"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Roland-Garros is another name for which tournament?",
+          "answers": [
+            "The French Open",
+            "Wimbledon",
+            "The US Open",
+            "The Australian Open"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Before hitting a serve, the server stands behind which line?",
+          "answers": [
+            "The baseline",
+            "The service line",
+            "The net",
+            "The sideline"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A serve is struck before the tossed ball does what?",
+          "answers": [
+            "Bounces",
+            "Crosses the net",
+            "Is caught",
+            "Stops"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Balls at most tournaments are which colour?",
+          "answers": [
+            "Yellow",
+            "White",
+            "Orange",
+            "Red"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Wimbledon, the French Open and the US Open are three Grand Slams. Which is the fourth?",
+          "answers": [
+            "The Australian Open",
+            "The Italian Open",
+            "The Canadian Open",
+            "The Davis Cup"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The player who hits the serve back is the what?",
+          "answers": [
+            "Receiver",
+            "Umpire",
+            "Coach",
+            "Ball kid"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Players must dress almost entirely in white at which Grand Slam?",
+          "answers": [
+            "Wimbledon",
+            "The French Open",
+            "The US Open",
+            "The Australian Open"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Every point starts with a what?",
+          "answers": [
+            "Serve",
+            "Volley",
+            "Lob",
+            "Smash"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "For a right-handed player, a forehand is played on which side?",
+          "answers": [
+            "The right",
+            "The left",
+            "Behind the back only",
+            "Between the feet"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The hitting surface of a racket is made of what?",
+          "answers": [
+            "Strings",
+            "Wood only",
+            "Rubber pimples",
+            "Leather"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How high is the tennis net at the posts?",
+          "answers": [
+            "3 feet 6 inches",
+            "3 feet",
+            "4 feet",
+            "2 feet 6 inches"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A doubles court is how many feet wide?",
+          "answers": [
+            "36",
+            "27",
+            "78",
+            "21"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "From the server's view, the right-hand court is called the what?",
+          "answers": [
+            "Deuce court",
+            "Advantage court",
+            "Tramline",
+            "Baseline"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "When a score is called, whose points are said first?",
+          "answers": [
+            "The server's",
+            "The receiver's",
+            "The player who is behind",
+            "Whoever won the last point"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Open Era of tennis began in which year?",
+          "answers": [
+            "1968",
+            "1877",
+            "1972",
+            "1988"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Wimbledon championship was held in which year?",
+          "answers": [
+            "1877",
+            "1968",
+            "1925",
+            "1905"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "At the Grand Slams, new balls first come out after how many games?",
+          "answers": [
+            "7",
+            "5",
+            "9",
+            "11"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The US Open moved to Flushing Meadows in which year?",
+          "answers": [
+            "1978",
+            "1968",
+            "1988",
+            "1924"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Australian Open moved to the present Melbourne Park site in which year?",
+          "answers": [
+            "1988",
+            "1978",
+            "1968",
+            "1905"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A tie-break must be won by how many points?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Advantage to the receiver is called what?",
+          "answers": [
+            "Advantage out",
+            "Advantage in",
+            "Deuce",
+            "A break"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In a rally, a ball that clips the net and lands in is what?",
+          "answers": [
+            "Still in play",
+            "A let",
+            "A fault",
+            "Out"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Two missed serves in a row are a what?",
+          "answers": [
+            "Double fault",
+            "Let",
+            "Ace",
+            "Foot fault"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Touching the baseline before the serve is struck is a what?",
+          "answers": [
+            "Foot fault",
+            "Double fault",
+            "Let",
+            "Hindrance"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The side alleys used in doubles are called what?",
+          "answers": [
+            "Tramlines",
+            "Baselines",
+            "Service boxes",
+            "Centre marks"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The service line is how many feet from the net?",
+          "answers": [
+            "21",
+            "18",
+            "27",
+            "39"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The international federation introduced yellow balls in which year?",
+          "answers": [
+            "1972",
+            "1968",
+            "1986",
+            "1877"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Before a tie-break, a set is won by leading by how many games?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -7644,6 +8304,326 @@
             "Rome"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "The Colosseum stands in which city?",
+          "answers": [
+            "Rome",
+            "Athens",
+            "Paris",
+            "Cairo"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Great Wall is in which country?",
+          "answers": [
+            "China",
+            "India",
+            "Japan",
+            "Korea"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pharaoh was a ruler of which land?",
+          "answers": [
+            "Egypt",
+            "Rome",
+            "Greece",
+            "Persia"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Julius Caesar was a leader of which civilisation?",
+          "answers": [
+            "Rome",
+            "Greece",
+            "Egypt",
+            "Persia"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The United States declared independence from which country?",
+          "answers": [
+            "Britain",
+            "France",
+            "Spain",
+            "Portugal"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Napoleon was from which country?",
+          "answers": [
+            "France",
+            "Italy",
+            "Spain",
+            "Austria"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Titanic was a what?",
+          "answers": [
+            "Ship",
+            "Airship",
+            "Train",
+            "Submarine"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Berlin Wall divided which city?",
+          "answers": [
+            "Berlin",
+            "Vienna",
+            "Prague",
+            "Warsaw"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The D-Day landings of 1944 were in which country?",
+          "answers": [
+            "France",
+            "Belgium",
+            "Italy",
+            "Germany"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Neil Armstrong was from which country?",
+          "answers": [
+            "The United States",
+            "Britain",
+            "Russia",
+            "Canada"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Columbus's 1492 voyage was backed by which country?",
+          "answers": [
+            "Spain",
+            "Portugal",
+            "England",
+            "France"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The language of ancient Rome was what?",
+          "answers": [
+            "Latin",
+            "Greek",
+            "Arabic",
+            "Sanskrit"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Medieval castles were built mainly for what?",
+          "answers": [
+            "Defence",
+            "Farming only",
+            "Worship only",
+            "Trade only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The ancient Olympic Games were held in which country?",
+          "answers": [
+            "Greece",
+            "Italy",
+            "Egypt",
+            "France"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The First World War is also called the Great what?",
+          "answers": [
+            "War",
+            "Fire",
+            "Plague",
+            "Trek"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An emperor rules an what?",
+          "answers": [
+            "Empire",
+            "Republic only",
+            "City-state only",
+            "Parish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Spanish Armada sailed against England in which year?",
+          "answers": [
+            "1588",
+            "1066",
+            "1605",
+            "1485"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Gunpowder Plot in Britain was in which year?",
+          "answers": [
+            "1605",
+            "1588",
+            "1666",
+            "1534"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Bolsheviks took power in Russia in which year?",
+          "answers": [
+            "1917",
+            "1905",
+            "1929",
+            "1945"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first atomic bomb used in war was dropped on which city?",
+          "answers": [
+            "Hiroshima",
+            "Nagasaki",
+            "Tokyo",
+            "Kyoto"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Hundred Years' War is usually said to have ended in which year?",
+          "answers": [
+            "1453",
+            "1337",
+            "1415",
+            "1558"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Joan of Arc fought for which country?",
+          "answers": [
+            "France",
+            "England",
+            "Spain",
+            "Portugal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Terracotta Army was made for which ruler?",
+          "answers": [
+            "Qin Shi Huang",
+            "Kublai Khan",
+            "Confucius",
+            "Sun Yat-sen"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hammurabi's law code comes from which ancient city?",
+          "answers": [
+            "Babylon",
+            "Athens",
+            "Rome",
+            "Memphis"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Who is counted as the first Roman emperor?",
+          "answers": [
+            "Augustus",
+            "Julius Caesar",
+            "Nero",
+            "Constantine"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Wedge-shaped writing from ancient Mesopotamia is called what?",
+          "answers": [
+            "Cuneiform",
+            "Hieroglyphs",
+            "Runes",
+            "Hangul"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The battlefield of Waterloo is in which present-day country?",
+          "answers": [
+            "Belgium",
+            "France",
+            "Germany",
+            "Austria"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Boston Tea Party took place in which year?",
+          "answers": [
+            "1773",
+            "1776",
+            "1789",
+            "1812"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Cuban Missile Crisis was in which year?",
+          "answers": [
+            "1962",
+            "1956",
+            "1968",
+            "1948"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Edward Jenner is credited with the first vaccine, against which disease?",
+          "answers": [
+            "Smallpox",
+            "Polio",
+            "Rabies",
+            "Tuberculosis"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Magna Carta was sealed at which meadow?",
+          "answers": [
+            "Runnymede",
+            "Hastings",
+            "Bosworth",
+            "Naseby"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hernán Cortés led the Spanish conquest of which empire?",
+          "answers": [
+            "The Aztec Empire",
+            "The Inca Empire",
+            "The Mali Empire",
+            "The Ottoman Empire"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -8131,6 +9111,326 @@
             "Nassau"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "What is the capital of the United Kingdom?",
+          "answers": [
+            "London",
+            "Edinburgh",
+            "Cardiff",
+            "Manchester"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Russia?",
+          "answers": [
+            "Moscow",
+            "St Petersburg",
+            "Kyiv",
+            "Minsk"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Ukraine?",
+          "answers": [
+            "Kyiv",
+            "Moscow",
+            "Warsaw",
+            "Odesa"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Iraq?",
+          "answers": [
+            "Baghdad",
+            "Tehran",
+            "Damascus",
+            "Amman"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Northern Ireland?",
+          "answers": [
+            "Belfast",
+            "Dublin",
+            "Derry",
+            "Cardiff"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Iran?",
+          "answers": [
+            "Tehran",
+            "Baghdad",
+            "Istanbul",
+            "Kabul"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Lebanon?",
+          "answers": [
+            "Beirut",
+            "Damascus",
+            "Amman",
+            "Sidon"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Jamaica?",
+          "answers": [
+            "Kingston",
+            "Havana",
+            "Nassau",
+            "Bridgetown"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Venezuela?",
+          "answers": [
+            "Caracas",
+            "Bogotá",
+            "Quito",
+            "Lima"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of the Philippines?",
+          "answers": [
+            "Manila",
+            "Jakarta",
+            "Bangkok",
+            "Hanoi"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Panama?",
+          "answers": [
+            "Panama City",
+            "San José",
+            "Havana",
+            "Bogotá"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Saudi Arabia?",
+          "answers": [
+            "Riyadh",
+            "Jeddah",
+            "Mecca",
+            "Dubai"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "What is the capital of Bangladesh?",
+          "answers": [
+            "Dhaka",
+            "Kathmandu",
+            "Colombo",
+            "Yangon"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "What is the capital of Nepal?",
+          "answers": [
+            "Kathmandu",
+            "Dhaka",
+            "Thimphu",
+            "Colombo"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "What is the capital of Ghana?",
+          "answers": [
+            "Accra",
+            "Lagos",
+            "Dakar",
+            "Abuja"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "What is the capital of Algeria?",
+          "answers": [
+            "Algiers",
+            "Tunis",
+            "Rabat",
+            "Tripoli"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "What is the capital of Pakistan?",
+          "answers": [
+            "Islamabad",
+            "Karachi",
+            "Lahore",
+            "Peshawar"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which city is the administrative capital of South Africa?",
+          "answers": [
+            "Pretoria",
+            "Cape Town",
+            "Johannesburg",
+            "Durban"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which city is the official capital of Tanzania?",
+          "answers": [
+            "Dodoma",
+            "Dar es Salaam",
+            "Zanzibar City",
+            "Arusha"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Myanmar?",
+          "answers": [
+            "Naypyidaw",
+            "Yangon",
+            "Mandalay",
+            "Bagan"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of the United Arab Emirates?",
+          "answers": [
+            "Abu Dhabi",
+            "Dubai",
+            "Sharjah",
+            "Doha"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Estonia?",
+          "answers": [
+            "Tallinn",
+            "Riga",
+            "Vilnius",
+            "Helsinki"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Latvia?",
+          "answers": [
+            "Riga",
+            "Tallinn",
+            "Vilnius",
+            "Minsk"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Lithuania?",
+          "answers": [
+            "Vilnius",
+            "Riga",
+            "Tallinn",
+            "Warsaw"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Slovenia?",
+          "answers": [
+            "Ljubljana",
+            "Zagreb",
+            "Bratislava",
+            "Sarajevo"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Malta?",
+          "answers": [
+            "Valletta",
+            "Rome",
+            "Athens",
+            "Nicosia"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Cyprus?",
+          "answers": [
+            "Nicosia",
+            "Athens",
+            "Valletta",
+            "Ankara"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Albania?",
+          "answers": [
+            "Tirana",
+            "Skopje",
+            "Podgorica",
+            "Sarajevo"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Montenegro?",
+          "answers": [
+            "Podgorica",
+            "Tirana",
+            "Sarajevo",
+            "Belgrade"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Mongolia?",
+          "answers": [
+            "Ulaanbaatar",
+            "Beijing",
+            "Astana",
+            "Tashkent"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Madagascar?",
+          "answers": [
+            "Antananarivo",
+            "Nairobi",
+            "Maputo",
+            "Port Louis"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "What is the capital of Papua New Guinea?",
+          "answers": [
+            "Port Moresby",
+            "Canberra",
+            "Suva",
+            "Jakarta"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -11721,6 +13021,486 @@
             "1936",
             "1967"
           ]
+        },
+        {
+          "q": "Players score by putting the ball through a what?",
+          "answers": [
+            "Hoop",
+            "Goal frame",
+            "Wicket",
+            "Net without a rim"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A basketball is usually which colour?",
+          "answers": [
+            "Orange",
+            "White",
+            "Black",
+            "Yellow"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A game is divided into how many quarters?",
+          "answers": [
+            "4",
+            "2",
+            "3",
+            "5"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The long break after two quarters is called what?",
+          "answers": [
+            "Half-time",
+            "Overtime",
+            "A timeout",
+            "A tip-off"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "If the score is tied when regulation ends, the teams play what?",
+          "answers": [
+            "Overtime",
+            "A penalty shoot-out",
+            "A draw with no more play",
+            "Extra innings"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Catching the ball after a missed shot is a what?",
+          "answers": [
+            "Rebound",
+            "Assist",
+            "Charge",
+            "Travel"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pass that bounces on the way to a teammate is a what?",
+          "answers": [
+            "Bounce pass",
+            "Chest pass",
+            "Alley-oop",
+            "Tip-off"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A short pass thrown from chest height is a what?",
+          "answers": [
+            "Chest pass",
+            "Bounce pass",
+            "Kick",
+            "Header"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pushing an opponent is a what?",
+          "answers": [
+            "Foul",
+            "Basket",
+            "Timeout",
+            "Rebound"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "When the ball leaves the court lines it is what?",
+          "answers": [
+            "Out of bounds",
+            "A three-pointer",
+            "In the key",
+            "A free throw"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A short shot close to the basket is a what?",
+          "answers": [
+            "Lay-up",
+            "Free throw",
+            "Tip-off",
+            "Travel"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A timeout stops the clock so a team can do what?",
+          "answers": [
+            "Talk",
+            "Change the rim",
+            "Move the basket",
+            "Skip a quarter"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Substitutes wait on the what?",
+          "answers": [
+            "Bench",
+            "Rim",
+            "Backboard",
+            "Scoreboard"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A shot that goes in off the backboard is a what?",
+          "answers": [
+            "Bank shot",
+            "Air ball",
+            "Travel",
+            "Charge"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The team with more points at the end does what?",
+          "answers": [
+            "Wins",
+            "Tips off",
+            "Inbounds",
+            "Fouls out"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The opening jump ball is also called a what?",
+          "answers": [
+            "Tip-off",
+            "Lay-up",
+            "Press",
+            "Screen"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pass that leads straight to a basket is an what?",
+          "answers": [
+            "Assist",
+            "Rebound",
+            "Charge",
+            "Travel"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The referee carries a what?",
+          "answers": [
+            "Whistle",
+            "Racket",
+            "Bat",
+            "Club"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "James Naismith was born in which country?",
+          "answers": [
+            "Canada",
+            "The United States",
+            "France",
+            "England"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Naismith invented basketball while working in which city?",
+          "answers": [
+            "Springfield",
+            "Boston",
+            "Chicago",
+            "New York"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A regulation NBA game has how many minutes of playing time?",
+          "answers": [
+            "48",
+            "40",
+            "60",
+            "32"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The NBA Finals are a best of how many games?",
+          "answers": [
+            "7",
+            "5",
+            "3",
+            "9"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The NBA's two conferences are the Eastern and the what?",
+          "answers": [
+            "Western",
+            "Northern",
+            "Southern",
+            "Pacific only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Turning on one foot while holding the ball is a what?",
+          "answers": [
+            "Pivot",
+            "Dunk",
+            "Press",
+            "Screen"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Defence that guards areas of the floor, not one player, is a what?",
+          "answers": [
+            "Zone",
+            "Man-to-man",
+            "Fast break",
+            "Give-and-go"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A high pass caught and scored in the air is an what?",
+          "answers": [
+            "Alley-oop",
+            "Bounce pass",
+            "Inbound",
+            "Charge"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Double figures in three categories, such as points, rebounds and assists, is a what?",
+          "answers": [
+            "Triple-double",
+            "Hat-trick",
+            "Double dribble",
+            "Technical"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A basket scored while being fouled, plus a free throw, is often called an what?",
+          "answers": [
+            "And-one",
+            "Air ball",
+            "Travel",
+            "Charge"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Taking the ball back over the half-court line is a what?",
+          "answers": [
+            "Backcourt violation",
+            "Three-second call",
+            "Goaltend",
+            "Bonus"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Putting the ball into play from the sideline is a what?",
+          "answers": [
+            "Throw-in",
+            "Tip-off",
+            "Dunk",
+            "Charge"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Women's basketball joined the Olympic Games in which year?",
+          "answers": [
+            "1976",
+            "1936",
+            "1992",
+            "1984"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A legal block that frees a teammate is a what?",
+          "answers": [
+            "Screen",
+            "Foul",
+            "Travel",
+            "Goaltend"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In FIBA, how many personal fouls put a player out of the game?",
+          "answers": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A regulation FIBA game has how many minutes of playing time?",
+          "answers": [
+            "40",
+            "48",
+            "32",
+            "60"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "At the top of the arc, the NBA three-point line is how far from the basket?",
+          "answers": [
+            "23 feet 9 inches",
+            "22 feet",
+            "19 feet 9 inches",
+            "26 feet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "An NBA backboard is 6 feet wide and how tall?",
+          "answers": [
+            "3.5 feet",
+            "4 feet",
+            "3 feet",
+            "5 feet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the NBA, the ball must cross half-court within how many seconds?",
+          "answers": [
+            "8",
+            "10",
+            "5",
+            "14"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many rules did Naismith write for the first game?",
+          "answers": [
+            "13",
+            "10",
+            "18",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A WNBA quarter lasts how many minutes?",
+          "answers": [
+            "10",
+            "12",
+            "8",
+            "15"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Touching a shot on its way down toward the rim is called what?",
+          "answers": [
+            "Goaltending",
+            "A charge",
+            "A screen",
+            "A travel"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The NBA painted lane is how many feet wide?",
+          "answers": [
+            "16",
+            "12",
+            "19",
+            "9"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the NBA, a throw-in must leave the passer's hands within how many seconds?",
+          "answers": [
+            "5",
+            "3",
+            "8",
+            "10"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The FIBA three-point line is how many metres from the basket?",
+          "answers": [
+            "6.75",
+            "6.25",
+            "7.25",
+            "5.80"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Staying in the paint for longer than how many seconds is a violation?",
+          "answers": [
+            "3",
+            "5",
+            "2",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The BAA merged with the NBL to form the NBA in which year?",
+          "answers": [
+            "1949",
+            "1946",
+            "1954",
+            "1967"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the corners, the NBA three-point line is how many feet from the basket?",
+          "answers": [
+            "22",
+            "23 feet 9 inches",
+            "20",
+            "24"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The NBA restricted area under the basket has a radius of how many feet?",
+          "answers": [
+            "4",
+            "3",
+            "6",
+            "2"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In US men's college basketball, each half lasts how many minutes?",
+          "answers": [
+            "20",
+            "12",
+            "10",
+            "15"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
