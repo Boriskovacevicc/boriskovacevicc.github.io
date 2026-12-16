@@ -14173,6 +14173,486 @@
             "Number",
             "Space"
           ]
+        },
+        {
+          "q": "The main language of Japan is what?",
+          "answers": [
+            "Japanese",
+            "Chinese",
+            "Korean",
+            "Thai"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The main official language of China is what?",
+          "answers": [
+            "Mandarin Chinese",
+            "Japanese",
+            "Korean",
+            "Hindi"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The main language of Russia is what?",
+          "answers": [
+            "Russian",
+            "Polish",
+            "German",
+            "Greek"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The main language of Egypt is what?",
+          "answers": [
+            "Arabic",
+            "French",
+            "Turkish",
+            "Persian"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The main language of Mexico is what?",
+          "answers": [
+            "Spanish",
+            "Portuguese",
+            "English",
+            "French"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The main language of Greece is what?",
+          "answers": [
+            "Greek",
+            "Latin",
+            "Italian",
+            "Turkish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A dictionary is a book of what?",
+          "answers": [
+            "Words",
+            "Maps",
+            "Songs",
+            "Laws"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A question in English usually ends with which mark?",
+          "answers": [
+            "A question mark",
+            "A full stop",
+            "A comma",
+            "A hyphen"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Putting words into another language is called what?",
+          "answers": [
+            "Translation",
+            "Spelling",
+            "Printing",
+            "Rhyming"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A noun is a word for a person, a place or a what?",
+          "answers": [
+            "Thing",
+            "Action only",
+            "Colour only",
+            "Number only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A verb is usually a word for an what?",
+          "answers": [
+            "Action",
+            "Object only",
+            "Place only",
+            "Name only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Large letters, such as A rather than a, are called what?",
+          "answers": [
+            "Upper case",
+            "Lower case",
+            "Italics",
+            "Bold only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Small letters are called what?",
+          "answers": [
+            "Lower case",
+            "Upper case",
+            "Capitals",
+            "Headings"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Full stops, commas and question marks are kinds of what?",
+          "answers": [
+            "Punctuation",
+            "Vowels",
+            "Nouns",
+            "Rhymes"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Someone who speaks two languages is called what?",
+          "answers": [
+            "Bilingual",
+            "Silent",
+            "Monolingual",
+            "Illiterate"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An alphabet is a set of what?",
+          "answers": [
+            "Letters",
+            "Numbers only",
+            "Pictures only",
+            "Musical notes"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Korean is written in which script?",
+          "answers": [
+            "Hangul",
+            "Hiragana",
+            "Cyrillic",
+            "Devanagari"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Romance languages grew out of which ancient language?",
+          "answers": [
+            "Latin",
+            "Greek",
+            "Sanskrit",
+            "Arabic"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Dutch is an official language of the Netherlands and also of which country?",
+          "answers": [
+            "Belgium",
+            "Denmark",
+            "Poland",
+            "Portugal"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "How many letters are in the modern Russian alphabet?",
+          "answers": [
+            "33",
+            "26",
+            "24",
+            "30"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hindi is commonly written in which script?",
+          "answers": [
+            "Devanagari",
+            "Latin",
+            "Cyrillic",
+            "Hangul"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A prefix is a part added to which end of a word?",
+          "answers": [
+            "The start",
+            "The end",
+            "The middle only",
+            "Neither end"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Words with nearly the same meaning are called what?",
+          "answers": [
+            "Synonyms",
+            "Antonyms",
+            "Homonyms only",
+            "Verbs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Words with opposite meanings are called what?",
+          "answers": [
+            "Antonyms",
+            "Synonyms",
+            "Nouns",
+            "Rhymes"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The main language of Poland is what?",
+          "answers": [
+            "Polish",
+            "Russian",
+            "German",
+            "Czech"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Swedish, Norwegian and Danish belong to which group?",
+          "answers": [
+            "North Germanic",
+            "Romance",
+            "Slavic",
+            "Celtic"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Welsh is a language of which country?",
+          "answers": [
+            "Wales",
+            "Ireland",
+            "Scotland",
+            "Cornwall only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Irish is a language of which country?",
+          "answers": [
+            "Ireland",
+            "Wales",
+            "Iceland",
+            "Finland"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sign languages are used especially by people who are what?",
+          "answers": [
+            "Deaf",
+            "Blind only",
+            "Unable to read",
+            "Learning to count"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Finnish belongs to which language family?",
+          "answers": [
+            "Uralic",
+            "Indo-European",
+            "Afro-Asiatic",
+            "Sino-Tibetan"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Basque is spoken in Spain and which other country?",
+          "answers": [
+            "France",
+            "Portugal",
+            "Italy",
+            "Morocco"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Standard northern Vietnamese has how many tones?",
+          "answers": [
+            "6",
+            "4",
+            "5",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The International Phonetic Alphabet is used to write what?",
+          "answers": [
+            "Speech sounds",
+            "Only musical notes",
+            "Only numbers",
+            "Only place names"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Sanskrit is an ancient language of which country?",
+          "answers": [
+            "India",
+            "Egypt",
+            "Greece",
+            "China"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Beowulf is a poem in which language?",
+          "answers": [
+            "Old English",
+            "Latin",
+            "Old Norse only",
+            "French"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The letter ß is used in which language?",
+          "answers": [
+            "German",
+            "Spanish",
+            "Swedish",
+            "Polish"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many basic hiragana characters are in modern Japanese, including n?",
+          "answers": [
+            "46",
+            "26",
+            "50",
+            "24"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hangul was promulgated in which year?",
+          "answers": [
+            "1446",
+            "1392",
+            "1592",
+            "1894"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Esperanto book was published in which year?",
+          "answers": [
+            "1887",
+            "1859",
+            "1905",
+            "1789"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many grammatical cases does standard German have?",
+          "answers": [
+            "4",
+            "2",
+            "3",
+            "6"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many grammatical genders does standard German have?",
+          "answers": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many grammatical genders does Spanish have?",
+          "answers": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Zulu is a major language of which country?",
+          "answers": [
+            "South Africa",
+            "Kenya",
+            "Nigeria",
+            "Morocco"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Quechua is a language family of which mountains?",
+          "answers": [
+            "The Andes",
+            "The Alps",
+            "The Himalayas",
+            "The Rockies"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Linear B was used to write which language?",
+          "answers": [
+            "Mycenaean Greek",
+            "Latin",
+            "Egyptian",
+            "Sumerian"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Cherokee syllabary was created by whom?",
+          "answers": [
+            "Sequoyah",
+            "Sejong",
+            "Zamenhof",
+            "Cyril"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Afrikaans developed mainly from which language?",
+          "answers": [
+            "Dutch",
+            "English",
+            "French",
+            "German"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Greek alphabet was adapted from which earlier alphabet?",
+          "answers": [
+            "Phoenician",
+            "Latin",
+            "Cyrillic",
+            "Runic"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -14500,6 +14980,486 @@
             "Switzerland",
             "France"
           ]
+        },
+        {
+          "q": "The White House is in which city?",
+          "answers": [
+            "Washington, D.C.",
+            "New York",
+            "Boston",
+            "Chicago"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Buckingham Palace is in which city?",
+          "answers": [
+            "London",
+            "Paris",
+            "Madrid",
+            "Edinburgh"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Notre-Dame cathedral is in which city?",
+          "answers": [
+            "Paris",
+            "Rome",
+            "Lyon",
+            "Brussels"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Arc de Triomphe is in which city?",
+          "answers": [
+            "Paris",
+            "Rome",
+            "Berlin",
+            "Madrid"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Hollywood sign overlooks which city?",
+          "answers": [
+            "Los Angeles",
+            "New York",
+            "San Francisco",
+            "Las Vegas"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Times Square is in which city?",
+          "answers": [
+            "New York",
+            "London",
+            "Los Angeles",
+            "Chicago"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mount Fuji is in which country?",
+          "answers": [
+            "Japan",
+            "China",
+            "Korea",
+            "Nepal"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The famous canals of Venice are in which country?",
+          "answers": [
+            "Italy",
+            "The Netherlands",
+            "France",
+            "Belgium"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Stonehenge is a circle of what?",
+          "answers": [
+            "Stones",
+            "Trees",
+            "Pillars of iron",
+            "Brick towers"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The United States Capitol is in which city?",
+          "answers": [
+            "Washington, D.C.",
+            "New York",
+            "Philadelphia",
+            "Boston"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "St Basil's Cathedral is in which city?",
+          "answers": [
+            "Moscow",
+            "Kyiv",
+            "St Petersburg",
+            "Warsaw"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Sydney Harbour Bridge is in which city?",
+          "answers": [
+            "Sydney",
+            "Melbourne",
+            "Auckland",
+            "Wellington"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Edinburgh Castle is in which city?",
+          "answers": [
+            "Edinburgh",
+            "Glasgow",
+            "London",
+            "Dublin"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Tower of London is in which city?",
+          "answers": [
+            "London",
+            "Windsor",
+            "York",
+            "Canterbury"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Pantheon is in which city?",
+          "answers": [
+            "Rome",
+            "Athens",
+            "Paris",
+            "Istanbul"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Trevi Fountain is in which city?",
+          "answers": [
+            "Rome",
+            "Florence",
+            "Venice",
+            "Milan"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Red Square is in which city?",
+          "answers": [
+            "Moscow",
+            "Beijing",
+            "St Petersburg",
+            "Warsaw"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Sagrada Família is in which city?",
+          "answers": [
+            "Barcelona",
+            "Madrid",
+            "Seville",
+            "Valencia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Machu Picchu was built by which people?",
+          "answers": [
+            "The Inca",
+            "The Aztecs",
+            "The Maya",
+            "The Olmecs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Palace of Versailles is near which city?",
+          "answers": [
+            "Paris",
+            "Lyon",
+            "Brussels",
+            "Geneva"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Great Barrier Reef lies off which country?",
+          "answers": [
+            "Australia",
+            "Brazil",
+            "Mexico",
+            "Indonesia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Mount Everest stands on the border of Nepal and which country?",
+          "answers": [
+            "China",
+            "India",
+            "Bhutan",
+            "Pakistan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Lincoln Memorial is in which city?",
+          "answers": [
+            "Washington, D.C.",
+            "Springfield",
+            "Boston",
+            "Philadelphia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Washington Monument is in which city?",
+          "answers": [
+            "Washington, D.C.",
+            "New York",
+            "Richmond",
+            "Baltimore"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Mount Rushmore shows the faces of four what?",
+          "answers": [
+            "Presidents",
+            "Generals only",
+            "Writers",
+            "Explorers"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Golden Pavilion, Kinkaku-ji, is in which city?",
+          "answers": [
+            "Kyoto",
+            "Tokyo",
+            "Osaka",
+            "Nara"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Panama Canal links the Atlantic with which ocean?",
+          "answers": [
+            "The Pacific",
+            "The Indian",
+            "The Arctic",
+            "The Southern"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Westminster Abbey is in which city?",
+          "answers": [
+            "London",
+            "Canterbury",
+            "York",
+            "Oxford"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Rialto Bridge is in which city?",
+          "answers": [
+            "Venice",
+            "Florence",
+            "Rome",
+            "Pisa"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "St Mark's Basilica is in which city?",
+          "answers": [
+            "Venice",
+            "Rome",
+            "Ravenna",
+            "Milan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Alhambra is in which Spanish city?",
+          "answers": [
+            "Granada",
+            "Madrid",
+            "Seville",
+            "Toledo"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Michelangelo's David stands in which city?",
+          "answers": [
+            "Florence",
+            "Rome",
+            "Venice",
+            "Milan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Big Ben is the name of the great what?",
+          "answers": [
+            "Bell",
+            "Clock tower only",
+            "Bridge",
+            "Palace"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Eiffel Tower was completed for an exhibition in which year?",
+          "answers": [
+            "1889",
+            "1886",
+            "1900",
+            "1851"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Statue of Liberty was dedicated in which year?",
+          "answers": [
+            "1886",
+            "1876",
+            "1889",
+            "1776"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Easter Island, home of the moai, belongs to which country?",
+          "answers": [
+            "Chile",
+            "Peru",
+            "Ecuador",
+            "Spain"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Taj Mahal was commissioned by which emperor?",
+          "answers": [
+            "Shah Jahan",
+            "Akbar",
+            "Aurangzeb",
+            "Babur"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Terracotta Army was buried near which city?",
+          "answers": [
+            "Xi'an",
+            "Beijing",
+            "Nanjing",
+            "Shanghai"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The dome of Florence Cathedral was designed by whom?",
+          "answers": [
+            "Filippo Brunelleschi",
+            "Giotto",
+            "Donatello",
+            "Michelangelo"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Bridge of Sighs beside the Doge's Palace is in which city?",
+          "answers": [
+            "Venice",
+            "Florence",
+            "Rome",
+            "Cambridge"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The temples of Abu Simbel are in which country?",
+          "answers": [
+            "Egypt",
+            "Sudan",
+            "Jordan",
+            "Iraq"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Temple of Heaven is in which city?",
+          "answers": [
+            "Beijing",
+            "Xi'an",
+            "Shanghai",
+            "Kyoto"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Nazca Lines are in which country?",
+          "answers": [
+            "Peru",
+            "Chile",
+            "Mexico",
+            "Bolivia"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The ancient city of Teotihuacan is in which country?",
+          "answers": [
+            "Mexico",
+            "Guatemala",
+            "Peru",
+            "Bolivia"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The palace at Knossos is on which island?",
+          "answers": [
+            "Crete",
+            "Sicily",
+            "Cyprus",
+            "Rhodes"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Pont du Gard, a Roman aqueduct, is in which country?",
+          "answers": [
+            "France",
+            "Italy",
+            "Spain",
+            "Portugal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Victoria Falls is shared by Zambia and which country?",
+          "answers": [
+            "Zimbabwe",
+            "South Africa",
+            "Botswana",
+            "Mozambique"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The medieval astronomical clock on the old town square is in which city?",
+          "answers": [
+            "Prague",
+            "Vienna",
+            "Budapest",
+            "Krakow"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -19669,6 +20629,486 @@
             "Disc"
           ],
           "difficulty": "easy"
+        },
+        {
+          "q": "Before the serve is hit, the server makes the ball do what?",
+          "answers": [
+            "Bounce",
+            "Spin in the hand only",
+            "Hit the back wall",
+            "Cross the net on its own"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A shot struck down from above the head is a what?",
+          "answers": [
+            "Smash",
+            "Lob",
+            "Drop shot",
+            "Serve only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A high shot aimed over the opponents is a what?",
+          "answers": [
+            "Lob",
+            "Smash",
+            "Volley",
+            "Drive along the ground"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Padel balls are usually which colour?",
+          "answers": [
+            "Yellow",
+            "White",
+            "Orange",
+            "Red"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A score of 40–40 is called what?",
+          "answers": [
+            "Deuce",
+            "Advantage",
+            "Love",
+            "Set point only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The ball used in padel is which shape?",
+          "answers": [
+            "Round",
+            "Oval",
+            "Flat",
+            "Square"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Players on one side of the net are opponents of the players on the what?",
+          "answers": [
+            "Other side",
+            "Same side",
+            "Bench",
+            "Gallery"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A game is one part of a what?",
+          "answers": [
+            "Set",
+            "Season",
+            "Lap",
+            "Quarter"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Grip shoes are worn so players do not slip on the what?",
+          "answers": [
+            "Court",
+            "Ball",
+            "Net",
+            "Glass"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The two players on one side form a what?",
+          "answers": [
+            "Pair",
+            "Solo",
+            "Team of three",
+            "Queue"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "If you hit the ball into the net and it does not go over, the point is what?",
+          "answers": [
+            "Lost",
+            "Replayed",
+            "Worth two points",
+            "A let always"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "After the serve has been returned, hitting the ball in the air is a what?",
+          "answers": [
+            "Volley",
+            "Serve",
+            "Bounce",
+            "Let"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The line the server must stay behind is the service what?",
+          "answers": [
+            "Line",
+            "Net",
+            "Wall",
+            "Baseline of a tennis court only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A padel court is surrounded by walls and what else above them?",
+          "answers": [
+            "Mesh",
+            "A roof that the ball may hit",
+            "Water",
+            "A running track"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Calling 15, 30 and 40 is calling the what?",
+          "answers": [
+            "Score",
+            "Time",
+            "Set number only",
+            "Court number"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The team that is ahead on points is what?",
+          "answers": [
+            "Winning the game",
+            "Serving twice",
+            "Out of the court",
+            "In the lead only after a set"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The return of serve cannot be a volley. The ball must first do what?",
+          "answers": [
+            "Bounce",
+            "Hit the ceiling",
+            "Stop",
+            "Hit the server"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A padel racket face is solid and full of what?",
+          "answers": [
+            "Holes",
+            "Strings",
+            "Grooves like a tyre",
+            "Lights"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a rally, a ball that clips the net and still lands in is what?",
+          "answers": [
+            "In play",
+            "A let always",
+            "A fault",
+            "Worth two points"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A set is usually first to how many games?",
+          "answers": [
+            "6",
+            "4",
+            "8",
+            "11"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "When the games are 6–6, many matches play a what?",
+          "answers": [
+            "Tie-break",
+            "Golden goal",
+            "Penalty shoot-out",
+            "Extra quarter"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "During a match, the sides do what so each end is shared?",
+          "answers": [
+            "Change ends",
+            "Change rackets",
+            "Change the ball every point",
+            "Swap the net"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Many padel courts are surfaced with artificial what?",
+          "answers": [
+            "Grass",
+            "Ice",
+            "Sand",
+            "Clay like a tennis clay court only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "If the ball hits a player's body, the point is what?",
+          "answers": [
+            "Lost",
+            "Replayed",
+            "A let",
+            "Given to the player who was hit"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Touching the net with a racket or the body during a point is what?",
+          "answers": [
+            "Not allowed",
+            "Required on the serve",
+            "Worth an extra point",
+            "Only a warning that never loses the point"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "After a bounce, the ball may come off your back wall and still be what?",
+          "answers": [
+            "Played",
+            "Automatically out",
+            "A let",
+            "A second serve"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A ball that hits the ceiling is what?",
+          "answers": [
+            "Out",
+            "Still in play",
+            "A let",
+            "A replay"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The padel serve must be hit at or below the height of the what?",
+          "answers": [
+            "Waist",
+            "Shoulder",
+            "Head",
+            "Knee only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hitting the ball into your own back wall so that it rebounds over the net is what?",
+          "answers": [
+            "Allowed",
+            "Always a fault",
+            "A let",
+            "Only legal on the serve"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "To win a best-of-three match, a side must win how many sets?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "After Mexico, padel first became widely popular in which European country?",
+          "answers": [
+            "Spain",
+            "Sweden",
+            "Britain",
+            "Germany"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A controlled, sliced overhead used to keep the ball low is called a what?",
+          "answers": [
+            "Bandeja",
+            "Víbora",
+            "Chiquita",
+            "Smash at full power"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A faster overhead that kicks off the glass is called a what?",
+          "answers": [
+            "Víbora",
+            "Bandeja",
+            "Lob",
+            "Drop"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The international federation of padel is known by which initials?",
+          "answers": [
+            "FIP",
+            "ATP",
+            "ITF",
+            "FIFA"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Compared with a tennis ball, a padel ball has a little less what?",
+          "answers": [
+            "Pressure",
+            "Size",
+            "Colour",
+            "Felt"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first written rules are linked with Enrique Corcuera's wife. She was named what?",
+          "answers": [
+            "Viviana",
+            "Serena",
+            "Martina",
+            "Elena"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A padel net is 88 centimetres high at the centre and how high at the posts?",
+          "answers": [
+            "92 centimetres",
+            "1 metre",
+            "80 centimetres",
+            "1.07 metres"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The glass at the back of a standard court is about how many metres high?",
+          "answers": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The side of the court by the server's right hand, on even points, is the what?",
+          "answers": [
+            "Deuce side",
+            "Advantage side",
+            "Tramline",
+            "Backhand alley"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "One point after deuce is called what?",
+          "answers": [
+            "Advantage",
+            "Game always",
+            "Love",
+            "Set"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "If the serve lands in the wrong service box, it is a what?",
+          "answers": [
+            "Fault",
+            "Ace",
+            "Let always",
+            "Point won"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Two faults on the serve in a row lose the what?",
+          "answers": [
+            "Point",
+            "Set",
+            "Match always",
+            "Racket"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The partner of the server usually waits near the what?",
+          "answers": [
+            "Net",
+            "Back glass directly behind the server",
+            "Outside the court",
+            "Umpire's chair"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A ball that bounces in court and then leaves through an open door is what?",
+          "answers": [
+            "Out",
+            "Still playable outside",
+            "A let",
+            "A replay from the door"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Padel scoring to 6 games comes from which sport?",
+          "answers": [
+            "Tennis",
+            "Badminton",
+            "Squash",
+            "Table tennis"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The court is enclosed so that play can continue off the what?",
+          "answers": [
+            "Walls",
+            "Ceiling",
+            "Floor only",
+            "Net post"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A drop shot is meant to land just over the what?",
+          "answers": [
+            "Net",
+            "Back wall",
+            "Side fence first",
+            "Server's feet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In official rules, the serve must travel diagonally into the opponent's what?",
+          "answers": [
+            "Service box",
+            "Back glass",
+            "Side mesh first",
+            "Ceiling"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -19996,6 +21436,486 @@
             "Wax only"
           ],
           "difficulty": "easy"
+        },
+        {
+          "q": "Mixing blue and yellow paint makes what?",
+          "answers": [
+            "Green",
+            "Orange",
+            "Purple",
+            "Brown"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mixing red and yellow paint makes what?",
+          "answers": [
+            "Orange",
+            "Green",
+            "Purple",
+            "Pink"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mixing red and blue paint makes what?",
+          "answers": [
+            "Purple",
+            "Green",
+            "Orange",
+            "Grey"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A quick rough drawing is a what?",
+          "answers": [
+            "Sketch",
+            "Fresco",
+            "Mosaic",
+            "Cast"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Paint is often held on a what?",
+          "answers": [
+            "Palette",
+            "Easel",
+            "Frame",
+            "Canvas stretcher"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A sculptor makes works that you can walk around. They are what?",
+          "answers": [
+            "Three-dimensional",
+            "Always flat",
+            "Always on paper",
+            "Always photographs"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A picture the artist makes of their own face is a what?",
+          "answers": [
+            "Self-portrait",
+            "Landscape",
+            "Still life",
+            "Mural"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A painting made directly on a wall is a what?",
+          "answers": [
+            "Mural",
+            "Miniature",
+            "Sketch",
+            "Print"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A museum is a place that keeps and shows what?",
+          "answers": [
+            "Art and objects",
+            "Only live plays",
+            "Only books of law",
+            "Only food"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Clay is shaped to make what?",
+          "answers": [
+            "Pottery",
+            "Stained glass",
+            "Photographs",
+            "Tapestry only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pencil is used to do what?",
+          "answers": [
+            "Draw",
+            "Fire clay",
+            "Cast bronze",
+            "Weave"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Green, orange and purple are often called what?",
+          "answers": [
+            "Secondary colours",
+            "Primary colours",
+            "Neutral colours",
+            "Metallic colours"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Bronze is a metal often used for what?",
+          "answers": [
+            "Sculpture",
+            "Watercolour",
+            "Paper",
+            "Fresco plaster"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In a picture, things far away are often drawn what?",
+          "answers": [
+            "Smaller",
+            "Larger",
+            "Upside down",
+            "In a circle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pieces of paper stuck down to make a picture form a what?",
+          "answers": [
+            "Collage",
+            "Fresco",
+            "Cast",
+            "Etching"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The stand that holds a canvas while you paint is an what?",
+          "answers": [
+            "Easel",
+            "Palette",
+            "Kiln",
+            "Loom"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Edvard Munch was from which country?",
+          "answers": [
+            "Norway",
+            "Sweden",
+            "Denmark",
+            "Finland"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Salvador Dalí was from which country?",
+          "answers": [
+            "Spain",
+            "Italy",
+            "France",
+            "Mexico"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Rembrandt was from which country?",
+          "answers": [
+            "The Netherlands",
+            "Belgium",
+            "Germany",
+            "France"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Johannes Vermeer was from which country?",
+          "answers": [
+            "The Netherlands",
+            "Belgium",
+            "Spain",
+            "Italy"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sandro Botticelli worked mainly in which city?",
+          "answers": [
+            "Florence",
+            "Venice",
+            "Rome",
+            "Milan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Sistine Chapel is in which state?",
+          "answers": [
+            "Vatican City",
+            "Florence",
+            "Milan",
+            "Naples"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Creation of Adam is part of which ceiling?",
+          "answers": [
+            "The Sistine Chapel",
+            "The Louvre",
+            "The Prado",
+            "St Paul's"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Guernica recalls the bombing of a town in which country?",
+          "answers": [
+            "Spain",
+            "France",
+            "Mexico",
+            "Italy"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Thinker is a sculpture by whom?",
+          "answers": [
+            "Auguste Rodin",
+            "Michelangelo",
+            "Donatello",
+            "Bernini"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Frida Kahlo was from which country?",
+          "answers": [
+            "Mexico",
+            "Spain",
+            "Brazil",
+            "Argentina"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Andy Warhol is linked with which movement?",
+          "answers": [
+            "Pop art",
+            "Impressionism",
+            "Cubism",
+            "The Baroque"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Jackson Pollock is famous for dripping what?",
+          "answers": [
+            "Paint",
+            "Wax",
+            "Ink only on walls of caves",
+            "Bronze"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Surrealism is known for images that feel like what?",
+          "answers": [
+            "Dreams",
+            "Maps",
+            "Blueprints",
+            "News photographs only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Raphael was a painter of which period?",
+          "answers": [
+            "The Renaissance",
+            "The Middle Ages only",
+            "The 20th century",
+            "Ancient Greece"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hokusai was from which country?",
+          "answers": [
+            "Japan",
+            "China",
+            "Korea",
+            "India"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Starry Night hangs in which New York museum?",
+          "answers": [
+            "The Museum of Modern Art",
+            "The Met",
+            "The Guggenheim",
+            "The Whitney"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Night Watch hangs in which museum?",
+          "answers": [
+            "The Rijksmuseum",
+            "The Louvre",
+            "The Prado",
+            "The Uffizi"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Girl with a Pearl Earring hangs in which city?",
+          "answers": [
+            "The Hague",
+            "Amsterdam",
+            "Delft",
+            "Rotterdam"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Water Lilies is a series by whom?",
+          "answers": [
+            "Claude Monet",
+            "Renoir",
+            "Degas",
+            "Manet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Impression, Sunrise, which gave Impressionism its name, is by whom?",
+          "answers": [
+            "Claude Monet",
+            "Monet's friend Renoir",
+            "Pissarro",
+            "Sisley"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The School of Athens was painted by whom?",
+          "answers": [
+            "Raphael",
+            "Michelangelo",
+            "Leonardo",
+            "Titian"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Las Meninas was painted by whom?",
+          "answers": [
+            "Diego Velázquez",
+            "El Greco",
+            "Goya",
+            "Murillo"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Garden of Earthly Delights was painted by whom?",
+          "answers": [
+            "Hieronymus Bosch",
+            "Bruegel",
+            "Dürer",
+            "van Eyck"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "American Gothic was painted by whom?",
+          "answers": [
+            "Grant Wood",
+            "Edward Hopper",
+            "Norman Rockwell",
+            "Andrew Wyeth"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Great Wave off Kanagawa is a print by whom?",
+          "answers": [
+            "Hokusai",
+            "Hiroshige",
+            "Utamaro",
+            "Sesshū"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Arnolfini Portrait was painted by whom?",
+          "answers": [
+            "Jan van Eyck",
+            "Rogier van der Weyden",
+            "Hans Memling",
+            "Petrus Christus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Whistler's best-known portrait is of his what?",
+          "answers": [
+            "Mother",
+            "Father",
+            "Wife",
+            "Daughter"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Chiaroscuro is a strong contrast of light and what?",
+          "answers": [
+            "Dark",
+            "Colour only",
+            "Line only",
+            "Texture only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Old tempera paint used pigment mixed with what?",
+          "answers": [
+            "Egg",
+            "Oil only",
+            "Wax only",
+            "Milk only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Georges Braque developed Cubism alongside whom?",
+          "answers": [
+            "Pablo Picasso",
+            "Henri Matisse",
+            "Claude Monet",
+            "Salvador Dalí"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Paul Cézanne is often placed in which movement?",
+          "answers": [
+            "Post-Impressionism",
+            "Baroque",
+            "Rococo",
+            "Neoclassicism"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Gustav Klimt's The Kiss is a painting from which city?",
+          "answers": [
+            "Vienna",
+            "Paris",
+            "Berlin",
+            "Prague"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -20321,6 +22241,496 @@
             "Olympus",
             "Labyrinth",
             "Golden fleece"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Aphrodite's Roman name is what?",
+          "answers": [
+            "Venus",
+            "Diana",
+            "Juno",
+            "Minerva"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Hera's Roman name is what?",
+          "answers": [
+            "Juno",
+            "Venus",
+            "Ceres",
+            "Vesta"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Hermes's Roman name is what?",
+          "answers": [
+            "Mercury",
+            "Mars",
+            "Apollo",
+            "Vulcan"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Poseidon's weapon is a what?",
+          "answers": [
+            "Trident",
+            "Thunderbolt",
+            "Bow",
+            "Hammer"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Zeus is armed with a what?",
+          "answers": [
+            "Thunderbolt",
+            "Trident",
+            "Sword of fire",
+            "Net"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The chief god of the Norse myths is who?",
+          "answers": [
+            "Odin",
+            "Thor",
+            "Loki",
+            "Frey"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A unicorn is known for one what?",
+          "answers": [
+            "Horn",
+            "Wing",
+            "Tail of a fish",
+            "Eye"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In many European tales, a dragon breathes what?",
+          "answers": [
+            "Fire",
+            "Water",
+            "Sand",
+            "Leaves"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A mermaid has the tail of a what?",
+          "answers": [
+            "Fish",
+            "Horse",
+            "Snake",
+            "Bird"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Norse trickster god is who?",
+          "answers": [
+            "Loki",
+            "Thor",
+            "Baldur",
+            "Heimdall"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Greek god of wine is who?",
+          "answers": [
+            "Dionysus",
+            "Ares",
+            "Hades",
+            "Hephaestus"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A phoenix, in the legend, is reborn from what?",
+          "answers": [
+            "Ashes",
+            "The sea",
+            "A stone",
+            "Ice"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Excalibur is the sword of which king?",
+          "answers": [
+            "Arthur",
+            "Charlemagne",
+            "Richard",
+            "Alfred"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Minotaur had the head of a what?",
+          "answers": [
+            "Bull",
+            "Lion",
+            "Horse",
+            "Goat"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Egyptian myth's falcon-headed god is who?",
+          "answers": [
+            "Horus",
+            "Anubis",
+            "Thoth",
+            "Sobek"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A creature that is half human and half horse is a what?",
+          "answers": [
+            "Centaur",
+            "Minotaur",
+            "Satyr",
+            "Griffin"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The goddess of the hearth in Rome is who?",
+          "answers": [
+            "Vesta",
+            "Juno",
+            "Diana",
+            "Venus"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Who cut off Medusa's head?",
+          "answers": [
+            "Perseus",
+            "Theseus",
+            "Hercules",
+            "Jason"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hercules fought a many-headed snake called the what?",
+          "answers": [
+            "Hydra",
+            "Python",
+            "Cerberus",
+            "Chimera"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Jason and the Argonauts searched for the Golden what?",
+          "answers": [
+            "Fleece",
+            "Apple",
+            "Cup",
+            "Harp"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Iliad tells the story of which war?",
+          "answers": [
+            "The Trojan War",
+            "The war of the gods",
+            "The Persian War",
+            "The Punic War"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the myth, the Trojan War follows the taking of whom?",
+          "answers": [
+            "Helen",
+            "Penelope",
+            "Medea",
+            "Ariadne"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The one-eyed giant in the Odyssey is a what?",
+          "answers": [
+            "Cyclops",
+            "Titan",
+            "Centaur",
+            "Satyr"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The sailors in the Odyssey are lured by the song of the what?",
+          "answers": [
+            "Sirens",
+            "Muses",
+            "Fates",
+            "Nymphs of the woods"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Odysseus's wife, who waits for him, is whom?",
+          "answers": [
+            "Penelope",
+            "Helen",
+            "Circe",
+            "Calypso"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "King Midas wished that his touch would turn things to what?",
+          "answers": [
+            "Gold",
+            "Stone",
+            "Water",
+            "Bread"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The father who built wings for himself and Icarus was whom?",
+          "answers": [
+            "Daedalus",
+            "Minos",
+            "Icarus's uncle",
+            "Hephaestus"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Atlas was made to hold up the what?",
+          "answers": [
+            "Sky",
+            "Sea",
+            "Labyrinth",
+            "Sun's chariot"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Prometheus stole what for humankind?",
+          "answers": [
+            "Fire",
+            "The golden fleece",
+            "A thunderbolt",
+            "The apples of the Hesperides only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Persephone's months in the underworld are linked with which season?",
+          "answers": [
+            "Winter",
+            "Summer",
+            "Autumn",
+            "Spring"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Demeter is the Greek goddess of what?",
+          "answers": [
+            "The harvest",
+            "The sea",
+            "War",
+            "The forge"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Dionysus's Roman name is what?",
+          "answers": [
+            "Bacchus",
+            "Faunus",
+            "Mercury",
+            "Pluto"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Who gave Theseus the thread in the labyrinth?",
+          "answers": [
+            "Ariadne",
+            "Medea",
+            "Ariadne's sister Phaedra only",
+            "Arachne"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The boatman who ferries the dead is who?",
+          "answers": [
+            "Charon",
+            "Chiron",
+            "Cerberus",
+            "Cronus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The river of the Greek underworld that souls must cross is the what?",
+          "answers": [
+            "Styx",
+            "Lethe",
+            "Nile",
+            "Tiber"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three Fates control the thread of a person's what?",
+          "answers": [
+            "Life",
+            "Fame",
+            "Voyage",
+            "Kingdom"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The great tree that holds the Norse worlds is called what?",
+          "answers": [
+            "Yggdrasil",
+            "Bifrost",
+            "Mimir",
+            "Valhalla"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Norse story of the end of the gods is called what?",
+          "answers": [
+            "Ragnarok",
+            "Ragnarok's feast only",
+            "The Wild Hunt",
+            "Fimbulwinter only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The rainbow bridge to Asgard is called what?",
+          "answers": [
+            "Bifrost",
+            "Yggdrasil",
+            "Gjallarhorn",
+            "Naglfar"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Valkyries carry slain warriors to where?",
+          "answers": [
+            "Valhalla",
+            "Hel",
+            "Olympus",
+            "Midgard"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Odin is famously missing what?",
+          "answers": [
+            "One eye",
+            "One hand",
+            "His hammer",
+            "His horse only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In Egyptian myth, who killed Osiris?",
+          "answers": [
+            "Set",
+            "Horus",
+            "Anubis",
+            "Ra"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Anubis weighs the heart against the feather of whom?",
+          "answers": [
+            "Ma'at",
+            "Isis",
+            "Bastet",
+            "Nut"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Thoth is often shown with the head of which bird?",
+          "answers": [
+            "An ibis",
+            "A falcon",
+            "A vulture",
+            "An owl"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Athena turned the weaver Arachne into a what?",
+          "answers": [
+            "Spider",
+            "Owl",
+            "Tree",
+            "Stone"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Sisyphus was condemned to push a what forever?",
+          "answers": [
+            "Boulder",
+            "Wheel of fire",
+            "Ship",
+            "Plough"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Orpheus went to the underworld to bring back whom?",
+          "answers": [
+            "Eurydice",
+            "Persephone",
+            "Helen",
+            "Penelope"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A griffin combines a lion with which bird?",
+          "answers": [
+            "An eagle",
+            "An owl",
+            "A swan",
+            "A raven"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hephaestus's Roman name is what?",
+          "answers": [
+            "Vulcan",
+            "Mars",
+            "Mercury",
+            "Saturn"
           ],
           "difficulty": "hard"
         }
