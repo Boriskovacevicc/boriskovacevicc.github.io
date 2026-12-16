@@ -6200,7 +6200,7 @@
             "Carbon and oxygen",
             "Hydrogen and oxygen",
             "Sodium and chlorine",
-            "Nitrogen and oxygen only as N2"
+            "Nitrogen and oxygen"
           ],
           "difficulty": "medium"
         },
@@ -10035,7 +10035,7 @@
             "1969",
             "1961",
             "1957",
-            "1972 only as a fly-by"
+            "1972"
           ],
           "difficulty": "medium"
         },
@@ -12179,7 +12179,7 @@
             "Melanin",
             "Haemoglobin",
             "Bile",
-            "Keratin only as the colour"
+            "Keratin"
           ],
           "difficulty": "hard"
         },
@@ -12594,9 +12594,9 @@
           "q": "An umbrella is used in the what?",
           "answers": [
             "Rain",
-            "Snow only as its first purpose",
-            "Dark",
-            "Wind only with no rain"
+            "Snow",
+            "Fog",
+            "Wind"
           ],
           "difficulty": "easy"
         },
@@ -13672,8 +13672,8 @@
           "answers": [
             "Gills",
             "Lungs",
-            "Spiracles only as insects do",
-            "Skin only"
+            "Spiracles",
+            "Skin"
           ],
           "difficulty": "medium"
         },
@@ -23465,9 +23465,9 @@
           "q": "Antifreeze is added so the coolant is less likely to what?",
           "answers": [
             "Freeze",
-            "Boil only as its sole job",
-            "Evaporate in the sun",
-            "Turn to oil"
+            "Boil",
+            "Evaporate",
+            "Thicken"
           ],
           "difficulty": "hard"
         },
@@ -26463,7 +26463,7 @@
           "q": "Rhyming words end with the same what?",
           "answers": [
             "Sound",
-            "Letter only as a capital",
+            "Letter",
             "Number",
             "Chapter"
           ],
@@ -27135,6 +27135,496 @@
             "Amphibians"
           ],
           "difficulty": "hard"
+        },
+        {
+          "q": "The Jurassic comes between the Triassic and which period?",
+          "answers": [
+            "The Cretaceous",
+            "The Permian",
+            "The Cambrian",
+            "The Devonian"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Most dinosaurs lived where?",
+          "answers": [
+            "On land",
+            "Only in the sea",
+            "Only in the air",
+            "Only in caves"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Fossil hunters often clear the rock with a small what?",
+          "answers": [
+            "Brush",
+            "Hose",
+            "Saw of a lumberjack",
+            "Magnet"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A long tail helped many dinosaurs to do what?",
+          "answers": [
+            "Balance",
+            "Fly",
+            "Breathe underwater",
+            "Write"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Dinosaur bones in a museum are fitted together as a what?",
+          "answers": [
+            "Skeleton",
+            "Nest",
+            "Egg",
+            "Footprint"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A plant-eating dinosaur is called a what?",
+          "answers": [
+            "Herbivore",
+            "Carnivore",
+            "Scavenger only",
+            "Parasite"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A meat-eating dinosaur is called a what?",
+          "answers": [
+            "Carnivore",
+            "Herbivore",
+            "Producer",
+            "Filter feeder"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Some dinosaurs protected their eggs in a what?",
+          "answers": [
+            "Nest",
+            "Cave of ice",
+            "Shell of a turtle",
+            "Hive"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A dinosaur that walked on two legs was a what?",
+          "answers": [
+            "Biped",
+            "Quadruped only",
+            "Fish",
+            "Bird with no legs"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Sharp teeth are a clue that a dinosaur ate what?",
+          "answers": [
+            "Meat",
+            "Only leaves",
+            "Only eggs of birds",
+            "Only fruit"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Flat grinding teeth are a clue that a dinosaur ate what?",
+          "answers": [
+            "Plants",
+            "Only meat",
+            "Only fish from the deep sea",
+            "Only insects"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The time of the dinosaurs is called the Mesozoic what?",
+          "answers": [
+            "Era",
+            "Day",
+            "Hour",
+            "Month"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Fossils are the remains or traces of what?",
+          "answers": [
+            "Ancient life",
+            "Modern pets",
+            "Only metal tools",
+            "Only coins"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A dinosaur egg had a what around the baby?",
+          "answers": [
+            "Shell",
+            "Fur",
+            "Feather quilt",
+            "Wool"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Palaeontologists work out of doors at a dig and also in a what?",
+          "answers": [
+            "Museum or lab",
+            "Kitchen",
+            "Cockpit",
+            "Court"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A dinosaur's skin is sometimes known from a fossil what?",
+          "answers": [
+            "Impression",
+            "Photograph",
+            "Film",
+            "Painting"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Long-necked plant-eaters such as Diplodocus are called what?",
+          "answers": [
+            "Sauropods",
+            "Theropods",
+            "Ceratopsians",
+            "Pterosaurs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Two-legged meat-eaters such as Tyrannosaurus are called what?",
+          "answers": [
+            "Theropods",
+            "Sauropods",
+            "Hadrosaurs",
+            "Ankylosaurs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Horned dinosaurs such as Triceratops are called what?",
+          "answers": [
+            "Ceratopsians",
+            "Sauropods",
+            "Theropods",
+            "Stegosaurs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Duck-billed dinosaurs are called what?",
+          "answers": [
+            "Hadrosaurs",
+            "Ceratopsians",
+            "Sauropods",
+            "Pterosaurs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Most scientists now think the only living dinosaurs are what?",
+          "answers": [
+            "Birds",
+            "Crocodiles",
+            "Lizards",
+            "Turtles"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Plesiosaurs lived in the sea and were not what?",
+          "answers": [
+            "Dinosaurs",
+            "Reptiles",
+            "Extinct",
+            "Egg-layers"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Ichthyosaurs looked a little like dolphins and were not what?",
+          "answers": [
+            "Dinosaurs",
+            "Reptiles",
+            "Extinct",
+            "Swimmers"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Early in the dinosaur age the continents were joined in a landmass called what?",
+          "answers": [
+            "Pangaea",
+            "Gondwana",
+            "Laurasia",
+            "Atlantis"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The southern supercontinent of that age is called what?",
+          "answers": [
+            "Gondwana",
+            "Pangaea",
+            "Laurasia",
+            "Zealandia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Many scientists think Velociraptor was covered in what?",
+          "answers": [
+            "Feathers",
+            "Scales only like a fish",
+            "Fur",
+            "A shell"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Spinosaurus is thought to have eaten a lot of what?",
+          "answers": [
+            "Fish",
+            "Grass",
+            "Fruit",
+            "Eggs only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Insects from the dinosaur age are sometimes preserved in what?",
+          "answers": [
+            "Amber",
+            "Ice from a modern freezer",
+            "Plastic",
+            "Glass made by people"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Some plant-eaters swallowed stones, called gastroliths, to help them do what?",
+          "answers": [
+            "Digest",
+            "Fly",
+            "See",
+            "Hear"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A plaster jacket is wrapped around a fossil so it can be what?",
+          "answers": [
+            "Moved safely",
+            "Dated by carbon in a day",
+            "Turned to metal",
+            "Left in the rain"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Crocodiles are close relatives of dinosaurs but are not classed as what?",
+          "answers": [
+            "Dinosaurs",
+            "Reptiles",
+            "Archosaurs",
+            "Egg-layers"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Triceratops lived at the end of which period?",
+          "answers": [
+            "The Cretaceous",
+            "The Jurassic",
+            "The Triassic",
+            "The Permian"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Brachiosaurus is known for front legs that were what?",
+          "answers": [
+            "Longer than the back legs",
+            "Absent",
+            "Wings",
+            "Fins"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The name Tyrannosaurus means tyrant what?",
+          "answers": [
+            "Lizard",
+            "King",
+            "Bird",
+            "Fish"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In Tyrannosaurus rex, the word rex means what?",
+          "answers": [
+            "King",
+            "Lizard",
+            "Fast",
+            "Tooth"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Richard Owen coined the word dinosaur in which year?",
+          "answers": [
+            "1842",
+            "1824",
+            "1861",
+            "1905"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first dinosaur given a scientific name was what?",
+          "answers": [
+            "Megalosaurus",
+            "Iguanodon",
+            "Tyrannosaurus",
+            "Diplodocus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Mary Anning collected fossils at Lyme Regis in which country?",
+          "answers": [
+            "England",
+            "France",
+            "Germany",
+            "The United States"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Non-bird dinosaurs died out about how many million years ago?",
+          "answers": [
+            "66",
+            "10",
+            "250",
+            "540"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Jurassic is named after mountains between France and which country?",
+          "answers": [
+            "Switzerland",
+            "Spain",
+            "Italy",
+            "Belgium"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The name Cretaceous comes from the Latin word for what?",
+          "answers": [
+            "Chalk",
+            "Giant",
+            "Tooth",
+            "King"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Allosaurus lived mainly in which period?",
+          "answers": [
+            "The Jurassic",
+            "The Cretaceous",
+            "The Triassic",
+            "The Permian"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Stegosaurus lived mainly in which period?",
+          "answers": [
+            "The Jurassic",
+            "The Cretaceous",
+            "The Triassic",
+            "The Cambrian"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Dimetrodon had a sail, but it was not a what?",
+          "answers": [
+            "Dinosaur",
+            "Extinct animal",
+            "Meat-eater",
+            "Land animal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Parasaurolophus is known for a long crest on its what?",
+          "answers": [
+            "Head",
+            "Tail",
+            "Hips",
+            "Feet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The tail spikes of Stegosaurus are nicknamed a what?",
+          "answers": [
+            "Thagomizer",
+            "Club",
+            "Frill",
+            "Sail"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Radiocarbon dating fails on dinosaur bones because they are too what?",
+          "answers": [
+            "Old",
+            "Small",
+            "Heavy",
+            "Soft"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The famous Tyrannosaurus skeleton called Sue is displayed in which city?",
+          "answers": [
+            "Chicago",
+            "New York",
+            "London",
+            "Berlin"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Iguanodon is known for a spike on its what?",
+          "answers": [
+            "Thumb",
+            "Tail",
+            "Nose",
+            "Heel"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -27462,6 +27952,486 @@
             "Flows only in pipes"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "Light rain falling in tiny drops is called what?",
+          "answers": [
+            "Drizzle",
+            "Hail",
+            "Sleet of ice lumps",
+            "Snow"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A long spell of very hot weather is a what?",
+          "answers": [
+            "Heatwave",
+            "Blizzard",
+            "Monsoon only",
+            "Drought of cold"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A severe snowstorm with strong wind is a what?",
+          "answers": [
+            "Blizzard",
+            "Hurricane",
+            "Drought",
+            "Heatwave"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The four seasons include spring, summer, autumn and what?",
+          "answers": [
+            "Winter",
+            "Monsoon",
+            "Eclipse",
+            "Equinox only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A light wind is often called a what?",
+          "answers": [
+            "Breeze",
+            "Gale",
+            "Hurricane",
+            "Tornado"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A very strong wind can be called a what?",
+          "answers": [
+            "Gale",
+            "Breeze",
+            "Drizzle",
+            "Dew"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "On a clear day the sky often looks which colour?",
+          "answers": [
+            "Blue",
+            "Green",
+            "Red",
+            "Black"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A puddle on the pavement is left by what?",
+          "answers": [
+            "Rain",
+            "Wind",
+            "Sunshine alone",
+            "Frost alone"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mist is a thin kind of what?",
+          "answers": [
+            "Fog",
+            "Snow",
+            "Hail",
+            "Lightning"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You wear a coat when the weather is what?",
+          "answers": [
+            "Cold",
+            "Hot and still",
+            "Dry and warm",
+            "Bright only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Shade is cooler because it blocks the what?",
+          "answers": [
+            "Sun",
+            "Wind only",
+            "Rain only",
+            "Thunder"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A weathercock, or wind vane, shows the wind's what?",
+          "answers": [
+            "Direction",
+            "Speed only",
+            "Temperature",
+            "Humidity"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Ice is water that has done what?",
+          "answers": [
+            "Frozen",
+            "Boiled",
+            "Evaporated",
+            "Condensed from rock"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Steam from a kettle is hot water that has become what?",
+          "answers": [
+            "Vapour",
+            "Ice",
+            "Hail",
+            "Dew"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Summer days are often warmer than days in which season?",
+          "answers": [
+            "Winter",
+            "The same season",
+            "A season with no sun",
+            "An eclipse"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A forecast is a prediction of the what?",
+          "answers": [
+            "Weather",
+            "Tide only",
+            "Moon's phase only",
+            "Soil"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "High air pressure often brings weather that is what?",
+          "answers": [
+            "Settled",
+            "Stormy always",
+            "Snowy always",
+            "Foggy always"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Low air pressure often brings cloud, wind and what?",
+          "answers": [
+            "Rain",
+            "Drought",
+            "A clear heatwave",
+            "Frost only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A rain gauge measures how much what has fallen?",
+          "answers": [
+            "Rain",
+            "Wind",
+            "Sunshine",
+            "Pressure"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Condensation is water vapour turning into what?",
+          "answers": [
+            "Liquid",
+            "Ice only",
+            "Rock",
+            "Steam that stays gas"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Evaporation is liquid water turning into what?",
+          "answers": [
+            "Vapour",
+            "Ice",
+            "Hail",
+            "Dew on the grass"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Higher up a mountain, the air usually gets what?",
+          "answers": [
+            "Colder",
+            "Warmer",
+            "Drier always and hotter",
+            "Thicker"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "You see lightning before thunder because light is what?",
+          "answers": [
+            "Faster than sound",
+            "Louder",
+            "Colder",
+            "Heavier"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Hailstones grow inside tall clouds that also make what?",
+          "answers": [
+            "Thunder",
+            "Only dew",
+            "Only fog",
+            "Only frost"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A typical snowflake has how many sides?",
+          "answers": [
+            "6",
+            "4",
+            "5",
+            "8"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The longest or shortest day of the year is a what?",
+          "answers": [
+            "Solstice",
+            "Equinox",
+            "Eclipse",
+            "Monsoon"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The white line behind a high aircraft is a what?",
+          "answers": [
+            "Contrail",
+            "Rainbow",
+            "Jet stream you can see as a rope",
+            "Tornado"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Atlantic hurricane season is mainly summer and what?",
+          "answers": [
+            "Autumn",
+            "Deep winter only",
+            "Early spring only",
+            "A single week in January"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A line on a weather map joining places of equal pressure is an what?",
+          "answers": [
+            "Isobar",
+            "Isotherm",
+            "Contour",
+            "Latitude"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Summer is warmer partly because the midday sun is higher in the what?",
+          "answers": [
+            "Sky",
+            "Sea",
+            "Soil",
+            "Wind"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Almost all weather happens in which layer of the atmosphere?",
+          "answers": [
+            "The troposphere",
+            "The stratosphere",
+            "The mesosphere",
+            "The thermosphere"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A fast river of air high in the atmosphere is a what?",
+          "answers": [
+            "Jet stream",
+            "Trade wind only at the surface",
+            "Sea breeze",
+            "Katabatic wind only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "El Niño is a periodic warming of the surface of which ocean?",
+          "answers": [
+            "The Pacific",
+            "The Atlantic",
+            "The Indian",
+            "The Arctic"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The dry side of a mountain range is said to be in a rain what?",
+          "answers": [
+            "Shadow",
+            "Gauge",
+            "Front",
+            "Eye"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Tall clouds that bring thunder are called what?",
+          "answers": [
+            "Cumulonimbus",
+            "Cirrus",
+            "Stratus",
+            "Altostratus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Beaufort scale describes the strength of the what?",
+          "answers": [
+            "Wind",
+            "Rain",
+            "Snow",
+            "Hail"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A hygrometer measures what?",
+          "answers": [
+            "Humidity",
+            "Pressure",
+            "Wind speed",
+            "Sunshine"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The temperature at which dew begins to form is the dew what?",
+          "answers": [
+            "Point",
+            "Front",
+            "Line",
+            "Shadow"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "On a primary rainbow the outer colour is what?",
+          "answers": [
+            "Red",
+            "Violet",
+            "Green",
+            "Yellow"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "At an equinox, day and night are about equal in what?",
+          "answers": [
+            "Length",
+            "Temperature",
+            "Rainfall",
+            "Wind"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A rough rule says three seconds between flash and thunder is about one what?",
+          "answers": [
+            "Kilometre",
+            "Mile",
+            "Metre",
+            "League"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The rise of the sea under a hurricane is a storm what?",
+          "answers": [
+            "Surge",
+            "Eye",
+            "Wall of wind only",
+            "Tide of the moon only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Large storms spin because of Earth's rotation, an effect named after whom?",
+          "answers": [
+            "Coriolis",
+            "Beaufort",
+            "Fahrenheit",
+            "Celsius"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Steady grey rain often falls from which cloud?",
+          "answers": [
+            "Nimbostratus",
+            "Cirrus",
+            "Cumulus of fair weather",
+            "Noctilucent"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A secondary rainbow shows the colours in which order?",
+          "answers": [
+            "Reversed",
+            "The same as the primary",
+            "Only red",
+            "Only blue"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Air pressure is shown on a map by lines called what?",
+          "answers": [
+            "Isobars",
+            "Contours of height only",
+            "Isotherms only",
+            "Latitudes"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The layer above the troposphere is the what?",
+          "answers": [
+            "Stratosphere",
+            "Mesosphere",
+            "Exosphere",
+            "Troposphere again"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Frost that forms as ice crystals on a clear cold night is what?",
+          "answers": [
+            "Hoar frost",
+            "Hail",
+            "Sleet",
+            "Glaze from a warm rain only"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -27789,6 +28759,486 @@
             "Tongue only"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "A male chicken is a what?",
+          "answers": [
+            "Rooster",
+            "Hen",
+            "Duck",
+            "Goose"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A female chicken is a what?",
+          "answers": [
+            "Hen",
+            "Rooster",
+            "Cygnet",
+            "Drake"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A chicken is a kind of what?",
+          "answers": [
+            "Bird",
+            "Mammal",
+            "Reptile",
+            "Fish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Birds stand and walk on how many legs?",
+          "answers": [
+            "2",
+            "4",
+            "6",
+            "0"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Ducks have webbed what?",
+          "answers": [
+            "Feet",
+            "Beaks",
+            "Wings",
+            "Tails"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pelican has a pouch under its what?",
+          "answers": [
+            "Beak",
+            "Wing",
+            "Foot",
+            "Tail"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A gull is most often seen near the what?",
+          "answers": [
+            "Sea",
+            "Desert",
+            "Glacier only",
+            "Cave"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An ostrich escapes mainly by doing what?",
+          "answers": [
+            "Running",
+            "Flying",
+            "Swimming",
+            "Burrowing"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The yellow centre of an egg is the what?",
+          "answers": [
+            "Yolk",
+            "Shell",
+            "White only",
+            "Nest"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A young duck is a what?",
+          "answers": [
+            "Duckling",
+            "Gosling",
+            "Cygnet",
+            "Chick of an eagle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A young goose is a what?",
+          "answers": [
+            "Gosling",
+            "Duckling",
+            "Owlet",
+            "Squab only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Birds keep their feathers tidy by doing what?",
+          "answers": [
+            "Preening",
+            "Hibernating",
+            "Moulting them all in one day always",
+            "Shedding their beak"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Soft feathers that keep a chick warm are called what?",
+          "answers": [
+            "Down",
+            "Quills of a porcupine",
+            "Scales",
+            "Fur"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A set of eggs in a nest is a what?",
+          "answers": [
+            "Clutch",
+            "Flock",
+            "Brood of adults",
+            "Colony"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A bird's home, built of sticks or grass, is a what?",
+          "answers": [
+            "Nest",
+            "Burrow",
+            "Hive",
+            "Dam"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Birds are warm-blooded, as are which other animals?",
+          "answers": [
+            "Mammals",
+            "Most reptiles",
+            "Most fish",
+            "Insects"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The female peafowl is called a what?",
+          "answers": [
+            "Peahen",
+            "Peacock",
+            "Cygnet",
+            "Poult"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sitting on eggs to warm them is called what?",
+          "answers": [
+            "Incubation",
+            "Migration",
+            "Moulting",
+            "Preening"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Penguins flap their wings in order to do what?",
+          "answers": [
+            "Swim",
+            "Fly long distances",
+            "Dig",
+            "Sing"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The largest egg of any living bird is laid by the what?",
+          "answers": [
+            "Ostrich",
+            "Emu",
+            "Albatross",
+            "Eagle"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Which of these birds can fly backwards?",
+          "answers": [
+            "A hummingbird",
+            "An ostrich",
+            "A penguin",
+            "A swan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The bald eagle is a national symbol of which country?",
+          "answers": [
+            "The United States",
+            "Canada",
+            "Mexico",
+            "Russia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A cuckoo often lays its egg in another bird's what?",
+          "answers": [
+            "Nest",
+            "Mouth",
+            "Wing",
+            "Beak"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The emu is a large flightless bird of which country?",
+          "answers": [
+            "Australia",
+            "New Zealand",
+            "South Africa",
+            "Argentina"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Bird eggs are protected by a hard what?",
+          "answers": [
+            "Shell",
+            "Fur",
+            "Scale",
+            "Jelly only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A kingfisher catches food by diving for what?",
+          "answers": [
+            "Fish",
+            "Seeds only",
+            "Nectar only",
+            "Carrion only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Most penguin species live in which hemisphere?",
+          "answers": [
+            "The southern",
+            "The northern",
+            "Only the Arctic",
+            "Only the equator"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A puffin is known for a colourful what?",
+          "answers": [
+            "Beak",
+            "Tail like a peacock",
+            "Crest of a cockatoo",
+            "Long legs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Feathers are shed and replaced in a process called what?",
+          "answers": [
+            "Moulting",
+            "Hibernation",
+            "Migration",
+            "Incubation"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A heron often stands in shallow water to catch what?",
+          "answers": [
+            "Fish",
+            "Seeds",
+            "Mice in a barn only",
+            "Insects in a hive"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The long feathers at the end of a wing are used for what?",
+          "answers": [
+            "Flight",
+            "Swimming only",
+            "Digging",
+            "Singing"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Birds produce their songs with an organ called the what?",
+          "answers": [
+            "Syrinx",
+            "Larynx of a mammal",
+            "Gizzard",
+            "Crop"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The wishbone is formed from fused what?",
+          "answers": [
+            "Collarbones",
+            "Ribs",
+            "Thigh bones",
+            "Beak bones"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Feathers are made of which protein?",
+          "answers": [
+            "Keratin",
+            "Cellulose",
+            "Chitin",
+            "Collagen only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The white of an egg is also called the what?",
+          "answers": [
+            "Albumen",
+            "Yolk",
+            "Shell",
+            "Chalaza only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "An owl can turn its head about how many degrees?",
+          "answers": [
+            "270",
+            "360",
+            "90",
+            "180"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Flightless birds such as ostriches and emus are called what?",
+          "answers": [
+            "Ratites",
+            "Raptors",
+            "Passerines",
+            "Waterfowl"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The rhea is a flightless bird of which continent?",
+          "answers": [
+            "South America",
+            "Africa",
+            "Australia",
+            "Europe"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The cassowary is a flightless bird of Australia and which island?",
+          "answers": [
+            "New Guinea",
+            "Madagascar",
+            "Tasmania only",
+            "Japan"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Arctic tern is famous for a very long what?",
+          "answers": [
+            "Migration",
+            "Beak",
+            "Nest",
+            "Dive"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The smallest kind of living bird is a what?",
+          "answers": [
+            "Hummingbird",
+            "Wren",
+            "Sparrow",
+            "Finch"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The wandering albatross has the greatest what of any living bird?",
+          "answers": [
+            "Wingspan",
+            "Weight",
+            "Egg",
+            "Beak"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A bird that copies many sounds, living in Australia, is the what?",
+          "answers": [
+            "Lyrebird",
+            "Nightingale",
+            "Mockingbird",
+            "Myna"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Birds of paradise are best known from which island?",
+          "answers": [
+            "New Guinea",
+            "Madagascar",
+            "Iceland",
+            "Greenland"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Food is ground up in a muscular stomach called the what?",
+          "answers": [
+            "Gizzard",
+            "Crop",
+            "Syrinx",
+            "Cloaca"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Chicks that hatch blind and helpless are called what?",
+          "answers": [
+            "Altricial",
+            "Precocial",
+            "Flightless",
+            "Migratory"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Chicks that can walk soon after hatching are called what?",
+          "answers": [
+            "Precocial",
+            "Altricial",
+            "Altricial only of ducks",
+            "Ratites"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A dove is a smaller kind of which bird?",
+          "answers": [
+            "Pigeon",
+            "Crow",
+            "Owl",
+            "Hawk"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -28116,6 +29566,486 @@
             "The middle of the board"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "How many knights does each side start with?",
+          "answers": [
+            "2",
+            "1",
+            "4",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many bishops does each side start with?",
+          "answers": [
+            "2",
+            "1",
+            "4",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many rooks does each side start with?",
+          "answers": [
+            "2",
+            "1",
+            "4",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The king moves at most how many squares at a time?",
+          "answers": [
+            "1",
+            "2",
+            "Any number",
+            "3"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many light squares are on a chessboard?",
+          "answers": [
+            "32",
+            "16",
+            "64",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A player who gives up the game is said to do what?",
+          "answers": [
+            "Resign",
+            "Castle",
+            "Promote",
+            "Capture"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The first phase, when the pieces come out, is the what?",
+          "answers": [
+            "Opening",
+            "Endgame",
+            "Middlegame only",
+            "Time scramble"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Stalemate is a draw. Checkmate is a what?",
+          "answers": [
+            "Win",
+            "Draw as well",
+            "Loss for the attacker",
+            "Replay"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "If your king is in check, you must get it to what?",
+          "answers": [
+            "Safety",
+            "The corner only",
+            "The other side",
+            "A new queen"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pieces at the start stand on the two ranks nearest each what?",
+          "answers": [
+            "Player",
+            "Corner only",
+            "Centre only",
+            "File of the queen only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A chess clock is used so that neither player thinks for ever. It measures what?",
+          "answers": [
+            "Time",
+            "Captures",
+            "Checks",
+            "Moves"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The squares alternate in which two colours?",
+          "answers": [
+            "Light and dark",
+            "Red and blue",
+            "Green and gold",
+            "Black and red only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You may not move your king onto a square where it would be in what?",
+          "answers": [
+            "Check",
+            "The centre",
+            "The corner",
+            "Its own colour"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Taking an opponent's piece is called a what?",
+          "answers": [
+            "Capture",
+            "Castle",
+            "Promote",
+            "Pin"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Both armies together start with how many pieces?",
+          "answers": [
+            "32",
+            "16",
+            "64",
+            "24"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A rank is a horizontal what?",
+          "answers": [
+            "Row",
+            "Column",
+            "Diagonal",
+            "Corner"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A file is a vertical what?",
+          "answers": [
+            "Column",
+            "Row",
+            "Diagonal",
+            "Rank of pawns only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The files are lettered from a to what?",
+          "answers": [
+            "h",
+            "i",
+            "g",
+            "z"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A pawn captures one square in which direction?",
+          "answers": [
+            "Diagonally",
+            "Straight ahead",
+            "Backwards",
+            "In an L shape"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "On its first move, a pawn may go forward one square or how many?",
+          "answers": [
+            "Two",
+            "Three",
+            "Four",
+            "Any number"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A pawn that promotes is most often made into a what?",
+          "answers": [
+            "Queen",
+            "King",
+            "Second king",
+            "Pawn again"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A knight is allowed to jump over other what?",
+          "answers": [
+            "Pieces",
+            "The edge of the board",
+            "Only pawns, never pieces",
+            "Nothing, it is blocked"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the usual count, a knight equals about how many pawns?",
+          "answers": [
+            "3",
+            "1",
+            "5",
+            "9"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the usual count, a rook equals about how many pawns?",
+          "answers": [
+            "5",
+            "3",
+            "9",
+            "1"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "When one piece attacks two enemies at once, that is a what?",
+          "answers": [
+            "Fork",
+            "Pin",
+            "Skewer",
+            "Castle"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In formal chess, if you touch your own piece you must usually do what?",
+          "answers": [
+            "Move it",
+            "Capture it",
+            "Take it off",
+            "Promote it"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A chess clock limits each player's what?",
+          "answers": [
+            "Thinking time",
+            "Number of queens",
+            "Number of checks",
+            "Captures"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "White's queen starts on a square of which colour?",
+          "answers": [
+            "Light",
+            "Dark",
+            "Either",
+            "Off the board"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Bringing the pieces into play at the start is called what?",
+          "answers": [
+            "Development",
+            "Promotion",
+            "Castling only",
+            "Resignation"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A fast game with very little time is called what?",
+          "answers": [
+            "Blitz",
+            "Classical only",
+            "Correspondence",
+            "A study"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the usual count, a queen equals about how many pawns?",
+          "answers": [
+            "9",
+            "5",
+            "3",
+            "15"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Besides a queen, a pawn may also promote to a knight, a bishop or a what?",
+          "answers": [
+            "Rook",
+            "King",
+            "Second pawn",
+            "Enemy queen"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "You cannot castle if the king is currently in what?",
+          "answers": [
+            "Check",
+            "The centre",
+            "Its own half",
+            "Front of a pawn"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "You also cannot castle if the king or the rook has already done what?",
+          "answers": [
+            "Moved",
+            "Captured",
+            "Been promoted",
+            "Given check"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "White's pawns begin on which rank?",
+          "answers": [
+            "The second",
+            "The first",
+            "The seventh",
+            "The fourth"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Scholar's mate is a checkmate in how many moves?",
+          "answers": [
+            "4",
+            "2",
+            "3",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "If 50 moves pass with no capture and no pawn move, a player may claim a what?",
+          "answers": [
+            "Draw",
+            "Win",
+            "New queen",
+            "Extra minute only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A pawn with no enemy pawn able to stop it on its route is a what?",
+          "answers": [
+            "Passed pawn",
+            "Isolated pawn only",
+            "Doubled pawn",
+            "Backward pawn only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "An attack on a valuable piece that uncovers a lesser piece behind it is a what?",
+          "answers": [
+            "Skewer",
+            "Fork",
+            "Pin of the king only",
+            "Discovery that is not a check"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The international chess federation is known as what?",
+          "answers": [
+            "FIDE",
+            "IOC",
+            "FIFA",
+            "FIP"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first official world chess champion was whom?",
+          "answers": [
+            "Wilhelm Steinitz",
+            "Emanuel Lasker",
+            "José Capablanca",
+            "Bobby Fischer"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Bobby Fischer won the world title in which year?",
+          "answers": [
+            "1972",
+            "1960",
+            "1985",
+            "1997"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The computer Deep Blue beat Garry Kasparov in which year?",
+          "answers": [
+            "1997",
+            "1985",
+            "2000",
+            "1972"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A gambit gives up material in return for an attack or for what?",
+          "answers": [
+            "Faster development",
+            "A draw",
+            "An extra king",
+            "A new clock"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The phrase used when you only adjust a piece, without moving it, is what?",
+          "answers": [
+            "J'adoube",
+            "En passant",
+            "Touch-move",
+            "Check"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Each player has a light square at the right-hand what?",
+          "answers": [
+            "Corner",
+            "Centre",
+            "Left corner",
+            "Queen's file only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Black's queen starts on a square of which colour?",
+          "answers": [
+            "Dark",
+            "Light",
+            "Either",
+            "The same as White's queen"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A position repeated three times can be claimed as a what?",
+          "answers": [
+            "Draw",
+            "Win for White",
+            "Win for Black",
+            "Loss for the player to move"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -28441,6 +30371,486 @@
             "Tee",
             "Rough",
             "Bunker"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A shot rolled along the green is a what?",
+          "answers": [
+            "Putt",
+            "Drive",
+            "Chip from a bunker",
+            "Lay-up of a long hole"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Another name for the flagstick is the what?",
+          "answers": [
+            "Pin",
+            "Tee",
+            "Divot",
+            "Club"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The warning shout when a ball may hit someone is what?",
+          "answers": [
+            "Fore",
+            "Birdie",
+            "Mulligan",
+            "Par"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Clubs are carried in a what?",
+          "answers": [
+            "Bag",
+            "Bunker",
+            "Hole",
+            "Caddie car only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The score is written on a what?",
+          "answers": [
+            "Scorecard",
+            "Flag",
+            "Tee",
+            "Ball"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A short hole that is meant to be reached in one shot is often a par what?",
+          "answers": [
+            "3",
+            "5",
+            "6",
+            "2"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The middle of the clubface, where the ball is struck best, is the what?",
+          "answers": [
+            "Sweet spot",
+            "Hosel",
+            "Grip",
+            "Shaft"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How you hold the club is called the what?",
+          "answers": [
+            "Grip",
+            "Stance only",
+            "Loft",
+            "Lie"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Some shorter courses have how many holes?",
+          "answers": [
+            "9",
+            "6",
+            "12",
+            "7"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A right-handed golfer's club is held with both what?",
+          "answers": [
+            "Hands",
+            "Feet",
+            "Elbows",
+            "Knees"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The grass of the green is cut very what?",
+          "answers": [
+            "Short",
+            "Long",
+            "Not at all",
+            "Only in winter"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "After the round, the scores are added up. The lower total does what?",
+          "answers": [
+            "Wins",
+            "Loses",
+            "Is disqualified always",
+            "Starts again"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A practice swing is taken before the real what?",
+          "answers": [
+            "Stroke",
+            "Walk",
+            "Handshake",
+            "Meal"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Golf shoes often have small what for grip?",
+          "answers": [
+            "Spikes",
+            "Wheels",
+            "Studs of a football boot only",
+            "Blades"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The area where you begin each hole is the what?",
+          "answers": [
+            "Tee",
+            "Green",
+            "Rough",
+            "Clubhouse"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Two strokes over par on a hole is a what?",
+          "answers": [
+            "Double bogey",
+            "Eagle",
+            "Birdie",
+            "Albatross"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "For a right-handed player, a ball that curves right is a what?",
+          "answers": [
+            "Slice",
+            "Hook",
+            "Draw",
+            "Shank"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "For a right-handed player, a ball that curves left is a what?",
+          "answers": [
+            "Hook",
+            "Slice",
+            "Fade",
+            "Top"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In stroke play, the winner has taken the fewest what?",
+          "answers": [
+            "Strokes",
+            "Holes won only",
+            "Putts only",
+            "Penalties"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In match play, players compete hole by what?",
+          "answers": [
+            "Hole",
+            "Stroke total only",
+            "Club",
+            "Caddie"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A friendly extra shot that the rules do not allow is a what?",
+          "answers": [
+            "Mulligan",
+            "Provisional ball",
+            "Gimme that is always legal",
+            "Drop"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "St Andrews, often called the home of golf, is in which country?",
+          "answers": [
+            "Scotland",
+            "England",
+            "Ireland",
+            "Wales"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "How many men's major championships are played each year?",
+          "answers": [
+            "4",
+            "3",
+            "2",
+            "5"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The slightly longer grass at the edge of the green is the what?",
+          "answers": [
+            "Fringe",
+            "Rough of the trees",
+            "Tee",
+            "Out of bounds"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A hole that bends to the left or right is a what?",
+          "answers": [
+            "Dogleg",
+            "Straight hole",
+            "Par 3 only",
+            "Island"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A wedge is used mainly for which shots?",
+          "answers": [
+            "Short shots",
+            "Tee shots on a par 5",
+            "Putts of 30 metres",
+            "Drives"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A right-hander's glove is usually worn on which hand?",
+          "answers": [
+            "The left",
+            "The right",
+            "Both",
+            "Neither"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The curve of a putt caused by a slope is called the what?",
+          "answers": [
+            "Break",
+            "Loft",
+            "Lie",
+            "Bounce"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Open Championship is played in which country?",
+          "answers": [
+            "The United Kingdom",
+            "The United States",
+            "Australia",
+            "Japan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A competition player may carry at most how many clubs?",
+          "answers": [
+            "14",
+            "12",
+            "16",
+            "18"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The hole is how many inches across?",
+          "answers": [
+            "4.25",
+            "4",
+            "5",
+            "3"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The little dents on a golf ball are called what?",
+          "answers": [
+            "Dimples",
+            "Grooves",
+            "Studs",
+            "Pimples"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The angle of the clubface that helps the ball rise is the what?",
+          "answers": [
+            "Loft",
+            "Lie",
+            "Bounce only",
+            "Offset"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A links course is traditionally found beside the what?",
+          "answers": [
+            "Sea",
+            "Mountain",
+            "Desert",
+            "City"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The rules of golf are set by the USGA and which other body?",
+          "answers": [
+            "The R&A",
+            "The IOC",
+            "FIFA",
+            "The PGA Tour"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The player who tees off first, after winning the previous hole, has the what?",
+          "answers": [
+            "Honour",
+            "Handicap",
+            "Caddie",
+            "Medal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A net score is the number of strokes minus the what?",
+          "answers": [
+            "Handicap",
+            "Par",
+            "Yardage",
+            "Putts"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In Stableford, you score points instead of adding every what?",
+          "answers": [
+            "Stroke",
+            "Hole",
+            "Club",
+            "Penalty area"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Another name for an albatross is a double what?",
+          "answers": [
+            "Eagle",
+            "Bogey",
+            "Birdie",
+            "Par"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "If a ball is lost, the usual penalty is how many strokes?",
+          "answers": [
+            "1",
+            "2",
+            "0",
+            "3"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A shot played in case the first ball is lost is a what?",
+          "answers": [
+            "Provisional ball",
+            "Mulligan",
+            "Gimme",
+            "Drop from the green"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A ball struck off the hosel, shooting sideways, is a what?",
+          "answers": [
+            "Shank",
+            "Slice",
+            "Hook",
+            "Top"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A gentle right-to-left curve, for a right-hander, is a what?",
+          "answers": [
+            "Draw",
+            "Slice",
+            "Shank",
+            "Sky"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A gentle left-to-right curve, for a right-hander, is a what?",
+          "answers": [
+            "Fade",
+            "Hook",
+            "Duck hook",
+            "Pull"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Holes 11, 12 and 13 at Augusta are known as Amen what?",
+          "answers": [
+            "Corner",
+            "Alley",
+            "Row",
+            "Loop"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Old Course, often called the home of golf, is at where?",
+          "answers": [
+            "St Andrews",
+            "Muirfield",
+            "Carnoustie",
+            "Troon"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A ball in a penalty area, often water, usually costs an extra what?",
+          "answers": [
+            "Stroke",
+            "Hole",
+            "Club",
+            "Two strokes always and the hole"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The grooves on a clubface are there to help the ball do what?",
+          "answers": [
+            "Grip and spin",
+            "Fly with no spin",
+            "Bounce backwards only",
+            "Split"
           ],
           "difficulty": "hard"
         }
@@ -28770,6 +31180,486 @@
             "A new ball"
           ],
           "difficulty": "easy"
+        },
+        {
+          "q": "A rugby match is split into how many halves?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The line across the middle of the field is the what?",
+          "answers": [
+            "Halfway line",
+            "Goal line",
+            "Touchline",
+            "Dead-ball line"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Players on the edges of the backline are called what?",
+          "answers": [
+            "Wings",
+            "Props",
+            "Hookers",
+            "Locks"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Unlike a pass, a kick is allowed to send the ball which way?",
+          "answers": [
+            "Forwards",
+            "Only backwards",
+            "Only sideways",
+            "Not at all"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In union, which scores more, a try or a penalty goal?",
+          "answers": [
+            "A try",
+            "A penalty goal",
+            "They are equal",
+            "Neither scores"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A red card means a player is sent off for the rest of the what?",
+          "answers": [
+            "Match",
+            "Next play only",
+            "Ten minutes",
+            "Half"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Players wear boots so they can grip the what?",
+          "answers": [
+            "Ground",
+            "Ball",
+            "Posts",
+            "Flag"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The two teams wear different what?",
+          "answers": [
+            "Colours",
+            "Balls",
+            "Laws",
+            "Whistles"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The break between the halves is called what?",
+          "answers": [
+            "Half-time",
+            "Full-time",
+            "Extra time",
+            "A scrum"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A player's shirt in rugby is a what?",
+          "answers": [
+            "Jersey",
+            "Toga",
+            "Gi",
+            "Kimono"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The crowd watches from the what?",
+          "answers": [
+            "Stands",
+            "Pitch",
+            "Scrum",
+            "Tunnel"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "To score a try the ball must be touched down in the what?",
+          "answers": [
+            "In-goal",
+            "Centre circle",
+            "Scrum",
+            "Stand"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The referee can stop the game with a what?",
+          "answers": [
+            "Whistle",
+            "Flag only",
+            "Gun",
+            "Bell"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Forwards take part in the scrum. Backs play more in the what?",
+          "answers": [
+            "Open field",
+            "Scrum only",
+            "Stand",
+            "Dressing room"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A match is won by the team with more what?",
+          "answers": [
+            "Points",
+            "Tries only if points are equal always",
+            "Players",
+            "Scrums"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many players from each team form a union scrum?",
+          "answers": [
+            "8",
+            "6",
+            "9",
+            "3"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The player who throws the ball into a lineout is the what?",
+          "answers": [
+            "Hooker",
+            "Scrum-half",
+            "Full-back",
+            "Wing"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The number 10 is usually the what?",
+          "answers": [
+            "Fly-half",
+            "Hooker",
+            "Prop",
+            "Lock"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Knocking the ball forward with the hand or arm is a what?",
+          "answers": [
+            "Knock-on",
+            "Forward pass that is legal",
+            "Mark",
+            "Try"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A player in front of a teammate who last played the ball can be what?",
+          "answers": [
+            "Offside",
+            "Onside always",
+            "In touch",
+            "Behind the ball"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "After a tackle in union, players contest the ball on the ground in a what?",
+          "answers": [
+            "Ruck",
+            "Maul",
+            "Lineout",
+            "Mark"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "When the ball-carrier is held up and teammates bind on, that is a what?",
+          "answers": [
+            "Maul",
+            "Ruck",
+            "Scrum",
+            "Drop-out"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Assistant referees signal with a what?",
+          "answers": [
+            "Flag",
+            "Whistle",
+            "Card only",
+            "Gun"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A yellow card in union sends a player off for how many minutes?",
+          "answers": [
+            "10",
+            "5",
+            "20",
+            "2"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Wallabies are the national team of which country?",
+          "answers": [
+            "Australia",
+            "Argentina",
+            "Wales",
+            "Fiji"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Before a Test, the All Blacks often perform a what?",
+          "answers": [
+            "Haka",
+            "Anthem only",
+            "Scrum",
+            "Lap of honour"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Rugby sevens teams have how many players on the field?",
+          "answers": [
+            "7",
+            "5",
+            "10",
+            "15"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In rugby league, a try is worth how many points?",
+          "answers": [
+            "4",
+            "5",
+            "3",
+            "6"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The ball may be kicked forwards, but a pass by hand must go where?",
+          "answers": [
+            "Backwards or sideways",
+            "Forwards",
+            "Into touch on purpose always",
+            "Over the posts"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A high kick that players chase is often called an up-and-what?",
+          "answers": [
+            "Under",
+            "Over",
+            "Out",
+            "In"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The player who puts the ball into the scrum is the what?",
+          "answers": [
+            "Scrum-half",
+            "Fly-half",
+            "Hooker",
+            "Number 8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The front row is two props and a what?",
+          "answers": [
+            "Hooker",
+            "Lock",
+            "Flanker",
+            "Wing"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In rugby league, a team is allowed how many tackles before the ball is turned over?",
+          "answers": [
+            "6",
+            "5",
+            "4",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In rugby league, a penalty goal is worth how many points?",
+          "answers": [
+            "2",
+            "3",
+            "1",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In rugby league, a drop goal is worth how many points?",
+          "answers": [
+            "1",
+            "3",
+            "2",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A try plus the conversion is worth how many points in union?",
+          "answers": [
+            "7",
+            "5",
+            "8",
+            "6"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Rugby World Cup was held in which year?",
+          "answers": [
+            "1987",
+            "1991",
+            "1983",
+            "1995"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Rugby World Cup trophy is named after whom?",
+          "answers": [
+            "William Webb Ellis",
+            "Jonah Lomu",
+            "Martin Johnson",
+            "John Eales"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Rugby Championship includes New Zealand, South Africa, Australia and whom?",
+          "answers": [
+            "Argentina",
+            "France",
+            "England",
+            "Fiji"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Los Pumas are the national team of which country?",
+          "answers": [
+            "Argentina",
+            "Uruguay",
+            "Chile",
+            "Spain"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "If the referee plays advantage, play goes on when the other team may do what?",
+          "answers": [
+            "Gain",
+            "Stop",
+            "Form a scrum at once always",
+            "Leave the field"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The line behind the in-goal area is the dead-ball what?",
+          "answers": [
+            "Line",
+            "Post",
+            "Flag",
+            "Mark"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A fair catch in your own 22, followed by a call, is a what?",
+          "answers": [
+            "Mark",
+            "Knock-on",
+            "Maul",
+            "Drop goal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The two locks in the scrum are the what?",
+          "answers": [
+            "Second row",
+            "Front row",
+            "Back three",
+            "Wings"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A conversion is taken along a line through the place of the what?",
+          "answers": [
+            "Try",
+            "Scrum",
+            "Kick-off",
+            "Halfway"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Binding in a scrum means holding a teammate's what?",
+          "answers": [
+            "Body or shirt",
+            "Ball",
+            "Boot",
+            "Flag"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The 1987 Rugby World Cup was won by which country?",
+          "answers": [
+            "New Zealand",
+            "Australia",
+            "South Africa",
+            "France"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A player sent to the sin bin has received which card?",
+          "answers": [
+            "Yellow",
+            "Red",
+            "White",
+            "Blue"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -29097,6 +31987,486 @@
             "Count the crowd"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "Beginners often stand in which end of the pool?",
+          "answers": [
+            "The shallow end",
+            "The deep end",
+            "The diving well only",
+            "Outside the pool"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Goggles keep water out of the what?",
+          "answers": [
+            "Eyes",
+            "Ears only",
+            "Mouth only",
+            "Nose only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The fastest of the four strokes is usually which?",
+          "answers": [
+            "Front crawl",
+            "Breaststroke",
+            "Butterfly",
+            "Backstroke"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In backstroke the swimmer looks toward the what?",
+          "answers": [
+            "Ceiling",
+            "Floor",
+            "Side wall only",
+            "Starting block"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Your fastest time in a race is a personal what?",
+          "answers": [
+            "Best",
+            "Worst",
+            "Average only",
+            "Disqualification"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Do not dive into water unless you know it is what?",
+          "answers": [
+            "Deep enough",
+            "Warm",
+            "Salty",
+            "Chlorinated"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A race in a pool is started from a block or, for backstroke, in the what?",
+          "answers": [
+            "Water",
+            "Stand",
+            "Changing room",
+            "Shallow play area"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Arms pull and legs do what?",
+          "answers": [
+            "Kick",
+            "Float with no movement",
+            "Steer the lane rope",
+            "Hold the block"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Swimming is an Olympic what?",
+          "answers": [
+            "Sport",
+            "Dance only",
+            "Board game",
+            "Winter event on ice"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A cap and goggles are worn in the what?",
+          "answers": [
+            "Water",
+            "Gym only",
+            "Snow",
+            "Ring"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Butterfly uses a kick like which animal?",
+          "answers": [
+            "A dolphin",
+            "A frog",
+            "A horse",
+            "A bird"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "After a race, swimmers often check the clock for their what?",
+          "answers": [
+            "Time",
+            "Lane number only",
+            "Cap size",
+            "Depth"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Lane ropes stop swimmers drifting into the next what?",
+          "answers": [
+            "Lane",
+            "Pool office",
+            "Diving board",
+            "Shower"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Holding the side and kicking is a way to practise the what?",
+          "answers": [
+            "Kick",
+            "Dive only",
+            "Turn only",
+            "Start only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A final is the race that decides the what?",
+          "answers": [
+            "Winner",
+            "Heat only",
+            "Warm-up",
+            "Relay order only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Many pools are kept clean with which chemical?",
+          "answers": [
+            "Chlorine",
+            "Sugar",
+            "Alcohol",
+            "Vinegar"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The ropes that divide the pool are called what?",
+          "answers": [
+            "Lane ropes",
+            "Lane lines painted only",
+            "Starting blocks",
+            "Backstroke flags"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A tight, straight shape that slips through the water is a what?",
+          "answers": [
+            "Streamline",
+            "Tumble",
+            "Pike of a dive",
+            "Stroke count"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A standard relay team has how many swimmers?",
+          "answers": [
+            "4",
+            "2",
+            "6",
+            "8"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A race in the sea or a lake is called what?",
+          "answers": [
+            "Open-water swimming",
+            "A dive",
+            "Water polo",
+            "A length"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Water polo is played with a what?",
+          "answers": [
+            "Ball",
+            "Puck",
+            "Shuttle",
+            "Stick"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Artistic swimming used to be called what?",
+          "answers": [
+            "Synchronised swimming",
+            "Diving",
+            "Water polo",
+            "Aqua aerobics"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Breaststroke is often the slowest of the four what?",
+          "answers": [
+            "Strokes",
+            "Turns",
+            "Dives",
+            "Relays"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Electronic pads on the wall record a swimmer's what?",
+          "answers": [
+            "Time",
+            "Heart rate",
+            "Weight",
+            "Lane"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Breaking a rule in a race can lead to a what?",
+          "answers": [
+            "Disqualification",
+            "Extra length that is added to the win",
+            "Bonus second",
+            "New heat automatically"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The clock on the pool wall used in training is a pace what?",
+          "answers": [
+            "Clock",
+            "Board",
+            "Flag",
+            "Block"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In front crawl, many swimmers breathe to the what?",
+          "answers": [
+            "Side",
+            "Ceiling",
+            "Floor always",
+            "Block"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A heat is a race held before the what?",
+          "answers": [
+            "Final",
+            "Medal ceremony only",
+            "Dive",
+            "Warm-up"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Kicking on a float is done with a what?",
+          "answers": [
+            "Kickboard",
+            "Pull buoy only",
+            "Paddle",
+            "Fin of one foot"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a medley relay, the first swimmer swims which stroke?",
+          "answers": [
+            "Backstroke",
+            "Butterfly",
+            "Breaststroke",
+            "Freestyle"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The finish in butterfly must be touched with how many hands?",
+          "answers": [
+            "2",
+            "1",
+            "Either hand",
+            "No hands, only the head"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Olympic high-diving platform is how many metres high?",
+          "answers": [
+            "10",
+            "5",
+            "7.5",
+            "3"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The higher Olympic springboard is how many metres high?",
+          "answers": [
+            "3",
+            "1",
+            "5",
+            "10"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "After the start in butterfly, a swimmer may stay under for at most how many metres?",
+          "answers": [
+            "15",
+            "10",
+            "20",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Backstroke flags hang how many metres from each end wall?",
+          "answers": [
+            "5",
+            "15",
+            "10",
+            "2"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Competition pools are kept at about how many degrees Celsius?",
+          "answers": [
+            "25 to 28",
+            "15 to 18",
+            "30 to 35",
+            "10 to 12"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The fastest swimmers are usually seeded into which lanes?",
+          "answers": [
+            "The middle lanes",
+            "Lane 1 only",
+            "The outside lanes",
+            "A lane of their choice"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the individual medley the third stroke is what?",
+          "answers": [
+            "Breaststroke",
+            "Butterfly",
+            "Backstroke",
+            "Freestyle"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the medley relay the third stroke is what?",
+          "answers": [
+            "Butterfly",
+            "Breaststroke",
+            "Backstroke",
+            "Freestyle"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A one-handed touch at the end of breaststroke causes a what?",
+          "answers": [
+            "Disqualification",
+            "Warning that keeps the time",
+            "Re-swim",
+            "One-second penalty only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Freestyle in a medley means any stroke except the other three, and racers use what?",
+          "answers": [
+            "Front crawl",
+            "Breaststroke",
+            "Butterfly",
+            "Sidestroke"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The black marks on the bottom help a swimmer stay in a straight what?",
+          "answers": [
+            "Line",
+            "Time",
+            "Heat",
+            "Team"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A track start uses one foot at the front of the what?",
+          "answers": [
+            "Block",
+            "Wall",
+            "Lane rope",
+            "Flag"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Underwater kicking on the front, with both legs together, is a what?",
+          "answers": [
+            "Dolphin kick",
+            "Frog kick",
+            "Flutter only",
+            "Scissor kick"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The letters DQ on a result sheet mean the swimmer was what?",
+          "answers": [
+            "Disqualified",
+            "The winner",
+            "A relay reserve",
+            "A record holder"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Open-water races at the Olympics include a swim of 10 what?",
+          "answers": [
+            "Kilometres",
+            "Miles",
+            "Lengths",
+            "Laps of a lake only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In backstroke the swimmer may turn onto the front only for the what?",
+          "answers": [
+            "Finish turn",
+            "Whole race",
+            "Start",
+            "Breath every stroke"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A relay changeover is illegal if the next swimmer leaves too what?",
+          "answers": [
+            "Early",
+            "Late",
+            "Slowly",
+            "Quietly"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -29424,6 +32794,486 @@
             "Sky bridges"
           ],
           "difficulty": "easy"
+        },
+        {
+          "q": "A soldier serving in a legion was a what?",
+          "answers": [
+            "Legionary",
+            "Senator",
+            "Consul",
+            "Gladiator"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In legend, a she-wolf nursed which twins?",
+          "answers": [
+            "Romulus and Remus",
+            "Castor and Pollux",
+            "Caesar and Pompey",
+            "Antony and Octavian"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Roman numeral I stands for what?",
+          "answers": [
+            "1",
+            "5",
+            "10",
+            "50"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Roman numeral V stands for what?",
+          "answers": [
+            "5",
+            "1",
+            "10",
+            "4"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "On a clock face, XII means which number?",
+          "answers": [
+            "12",
+            "11",
+            "10",
+            "6"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A famous saying says that all roads lead to where?",
+          "answers": [
+            "Rome",
+            "Athens",
+            "Carthage",
+            "Alexandria"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Romans built curved doorways and bridges using an what?",
+          "answers": [
+            "Arch",
+            "Dome only",
+            "Lintel of wood only",
+            "Pyramid"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A person owned by a Roman master was a what?",
+          "answers": [
+            "Slave",
+            "Citizen",
+            "Senator",
+            "Consul"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Everyday Roman clothes were often a simple what?",
+          "answers": [
+            "Tunic",
+            "Toga only",
+            "Armour",
+            "Toga of silk"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Colosseum is which kind of building?",
+          "answers": [
+            "Amphitheatre",
+            "Temple",
+            "Bath",
+            "Aqueduct"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Chariots raced around a long track called a what?",
+          "answers": [
+            "Circus",
+            "Forum",
+            "Basilica",
+            "Villa"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Rome stands on which river?",
+          "answers": [
+            "The Tiber",
+            "The Po",
+            "The Arno",
+            "The Rubicon"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Roman shops and temples lined the public what?",
+          "answers": [
+            "Forum",
+            "Circus only",
+            "Camp",
+            "Aqueduct"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A country house of a wealthy Roman was a what?",
+          "answers": [
+            "Villa",
+            "Insula",
+            "Forum",
+            "Castra"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The god of war in Rome was who?",
+          "answers": [
+            "Mars",
+            "Jupiter",
+            "Mercury",
+            "Neptune"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The chief Roman god was who?",
+          "answers": [
+            "Jupiter",
+            "Mars",
+            "Apollo",
+            "Saturn"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Rome is said to stand on how many hills?",
+          "answers": [
+            "7",
+            "5",
+            "3",
+            "12"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Roman numeral L stands for what?",
+          "answers": [
+            "50",
+            "100",
+            "500",
+            "5"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Roman numeral C stands for what?",
+          "answers": [
+            "100",
+            "50",
+            "500",
+            "1,000"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Roman numeral M stands for what?",
+          "answers": [
+            "1,000",
+            "500",
+            "100",
+            "50"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Roman numeral IV stands for what?",
+          "answers": [
+            "4",
+            "6",
+            "9",
+            "14"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In the Republic the two highest regular officials were the what?",
+          "answers": [
+            "Consuls",
+            "Emperors",
+            "Tribunes only",
+            "Censors only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Ordinary citizens, below the old families, were the what?",
+          "answers": [
+            "Plebeians",
+            "Patricians",
+            "Equites only",
+            "Slaves"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Rome's long wars with Carthage were the what?",
+          "answers": [
+            "Punic Wars",
+            "Gallic Wars",
+            "Social Wars",
+            "Macedonian Wars"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "One of the men who killed Caesar was Marcus who?",
+          "answers": [
+            "Brutus",
+            "Antony",
+            "Cicero",
+            "Lepidus"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Before he was Augustus, Octavian was known as what?",
+          "answers": [
+            "Octavian",
+            "Tiberius",
+            "Nero",
+            "Caligula"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The long peace of the early empire is the Pax what?",
+          "answers": [
+            "Romana",
+            "Britannica",
+            "Americana",
+            "Deorum"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Constantine founded a new eastern capital at where?",
+          "answers": [
+            "Constantinople",
+            "Antioch",
+            "Alexandria",
+            "Carthage"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "That city is now called what?",
+          "answers": [
+            "Istanbul",
+            "Ankara",
+            "Athens",
+            "Izmir"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The eastern empire, after the west fell, is later called what?",
+          "answers": [
+            "Byzantine",
+            "Persian",
+            "Ottoman from the start",
+            "Holy Roman"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The month of July is named after whom?",
+          "answers": [
+            "Julius Caesar",
+            "Augustus",
+            "Janus",
+            "Mars"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The month of August is named after whom?",
+          "answers": [
+            "Augustus",
+            "Julius Caesar",
+            "Marcus Aurelius",
+            "Hadrian"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Roman numeral D stands for what?",
+          "answers": [
+            "500",
+            "50",
+            "1,000",
+            "100"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hannibal crossed the Alps with what?",
+          "answers": [
+            "Elephants",
+            "Camels",
+            "Chariots of the sea",
+            "Ships carried over the ice"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hannibal was defeated at the battle of what?",
+          "answers": [
+            "Zama",
+            "Cannae",
+            "Actium",
+            "Pharsalus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Caesar began the civil war by crossing which river?",
+          "answers": [
+            "The Rubicon",
+            "The Tiber",
+            "The Po",
+            "The Rhine"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Octavian beat Antony and Cleopatra at which battle?",
+          "answers": [
+            "Actium",
+            "Pharsalus",
+            "Philippi",
+            "Zama"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Colosseum was begun under which emperor?",
+          "answers": [
+            "Vespasian",
+            "Nero",
+            "Augustus",
+            "Hadrian"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The round opening in the Pantheon's dome is the what?",
+          "answers": [
+            "Oculus",
+            "Atrium",
+            "Impluvium",
+            "Compluvium"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Under-floor heating in a Roman bath is a what?",
+          "answers": [
+            "Hypocaust",
+            "Aqueduct",
+            "Cloaca",
+            "Forum"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Rome's great sewer was the Cloaca what?",
+          "answers": [
+            "Maxima",
+            "Magna",
+            "Appia",
+            "Sacra"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A centurion commanded a unit called a what?",
+          "answers": [
+            "Century",
+            "Legion",
+            "Cohort",
+            "Maniple"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Soldiers locking shields above their heads formed a what?",
+          "answers": [
+            "Testudo",
+            "Triplex acies",
+            "Cuneus",
+            "Orbis"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A legion's eagle standard was the what?",
+          "answers": [
+            "Aquila",
+            "Signum",
+            "Vexillum",
+            "Imago"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A common silver coin was the what?",
+          "answers": [
+            "Denarius",
+            "Aureus",
+            "Sestertius",
+            "As"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The bundle of rods and an axe, a sign of power, was the what?",
+          "answers": [
+            "Fasces",
+            "Standard",
+            "Lituus",
+            "Sella"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The last western emperor, removed in 476, was Romulus who?",
+          "answers": [
+            "Augustulus",
+            "Augustus",
+            "Antoninus",
+            "Severus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Edict of Milan, which tolerated Christianity, was issued in which year?",
+          "answers": [
+            "313",
+            "380",
+            "325",
+            "64"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -29749,6 +33599,496 @@
             "Saqqara",
             "Dashur",
             "Abydos"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The pyramids at Giza are built mainly of what?",
+          "answers": [
+            "Stone",
+            "Mud brick only",
+            "Wood",
+            "Marble from Italy"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mummies were wrapped in strips of what?",
+          "answers": [
+            "Linen",
+            "Wool",
+            "Silk",
+            "Cotton from the New World"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Along the Nile, farmers grew wheat and what?",
+          "answers": [
+            "Barley",
+            "Maize",
+            "Potatoes",
+            "Rice"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Boats on the Nile carried people and what?",
+          "answers": [
+            "Goods",
+            "Pyramids",
+            "Obelisks as the only cargo",
+            "Sand only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Tutankhamun's famous funeral mask is mostly what?",
+          "answers": [
+            "Gold",
+            "Bronze",
+            "Silver",
+            "Wood"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In the heat, clothes were often made of what?",
+          "answers": [
+            "Linen",
+            "Wool",
+            "Fur",
+            "Leather only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "With their bread, Egyptians drank a grain drink called what?",
+          "answers": [
+            "Beer",
+            "Wine only",
+            "Milk only",
+            "Water of the sea"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A tall stone pillar with a pyramid top is an what?",
+          "answers": [
+            "Obelisk",
+            "Pylon",
+            "Mastaba",
+            "Sphinx"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The looped cross that stands for life is an what?",
+          "answers": [
+            "Ankh",
+            "Scarab",
+            "Cartouche",
+            "Was sceptre"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A protective eye symbol is the Eye of whom?",
+          "answers": [
+            "Horus",
+            "Anubis",
+            "Sobek",
+            "Bes"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The fertile strip beside the Nile is a thin what?",
+          "answers": [
+            "Valley",
+            "Delta only",
+            "Oasis only",
+            "Plateau"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Sand and rock away from the river are the what?",
+          "answers": [
+            "Desert",
+            "Marsh",
+            "Forest",
+            "Sea"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A picture of a bird or an eye in the writing is a what?",
+          "answers": [
+            "Hieroglyph",
+            "Letter of the Latin alphabet",
+            "Number only",
+            "Seal"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Kings and queens were buried with objects for the what?",
+          "answers": [
+            "Afterlife",
+            "Market",
+            "Army only",
+            "School"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Not counting the base, a pyramid has how many faces?",
+          "answers": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Pyramids point upward, toward the what?",
+          "answers": [
+            "Sky",
+            "River",
+            "Desert west only",
+            "Sea"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The double crown meant the king ruled Upper and Lower what?",
+          "answers": [
+            "Egypt",
+            "Nubia only",
+            "The Mediterranean",
+            "The oases only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A beetle that stood for rebirth is the what?",
+          "answers": [
+            "Scarab",
+            "Locust",
+            "Bee",
+            "Ant"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Spells for the dead were gathered in the Book of the what?",
+          "answers": [
+            "Dead",
+            "Life",
+            "Gates only",
+            "Caverns only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The pharaoh was treated as a living what?",
+          "answers": [
+            "God",
+            "Scribe",
+            "Farmer",
+            "Nomad"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Tutankhamun was buried in the Valley of the what?",
+          "answers": [
+            "Kings",
+            "Queens",
+            "Nobles",
+            "Artisans"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Rosetta Stone is kept in which museum?",
+          "answers": [
+            "The British Museum",
+            "The Louvre",
+            "The Met",
+            "The Hermitage"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Ramesses II is often called Ramesses the what?",
+          "answers": [
+            "Great",
+            "Young",
+            "Builder only of one obelisk",
+            "Heretic"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Cleopatra ruled from which city?",
+          "answers": [
+            "Alexandria",
+            "Memphis",
+            "Thebes",
+            "Amarna"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The ancient library stood in which city?",
+          "answers": [
+            "Alexandria",
+            "Memphis",
+            "Luxor",
+            "Aswan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Alexandria was founded by whom?",
+          "answers": [
+            "Alexander the Great",
+            "Julius Caesar",
+            "Ramesses II",
+            "Ptolemy I"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A pole and bucket for lifting river water is a what?",
+          "answers": [
+            "Shaduf",
+            "Sakia only",
+            "Nilometer",
+            "Plough"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The ancient city of Thebes stood near which modern city?",
+          "answers": [
+            "Luxor",
+            "Cairo",
+            "Alexandria",
+            "Aswan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The temple complex of Karnak is at which modern city?",
+          "answers": [
+            "Luxor",
+            "Giza",
+            "Memphis",
+            "Saqqara"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Historians speak of the Old, Middle and New what?",
+          "answers": [
+            "Kingdoms",
+            "Dynasties",
+            "Ages",
+            "Empires"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The cat goddess is named what?",
+          "answers": [
+            "Bastet",
+            "Sekhmet",
+            "Hathor",
+            "Isis"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A great god of Thebes, later linked with Ra, was whom?",
+          "answers": [
+            "Amun",
+            "Ptah",
+            "Osiris",
+            "Set"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Lower Egypt, downstream on the Nile, is which part of the country?",
+          "answers": [
+            "The north",
+            "The south",
+            "The western desert only",
+            "Nubia"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Bodies were dried with a natural salt called what?",
+          "answers": [
+            "Natron",
+            "Alum",
+            "Gypsum",
+            "Saltpetre"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The brain was often removed through the what?",
+          "answers": [
+            "Nose",
+            "Mouth",
+            "Ear",
+            "A cut in the chest"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many canopic jars usually held the organs?",
+          "answers": [
+            "4",
+            "2",
+            "6",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A royal name was often enclosed in an oval called a what?",
+          "answers": [
+            "Cartouche",
+            "Scarab",
+            "Ankh",
+            "Obelisk"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Champollion, who read hieroglyphs, was from which country?",
+          "answers": [
+            "France",
+            "Britain",
+            "Italy",
+            "Germany"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Rosetta Stone was found in which year?",
+          "answers": [
+            "1799",
+            "1822",
+            "1922",
+            "1798"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The search for Tutankhamun was paid for by Lord whom?",
+          "answers": [
+            "Carnarvon",
+            "Carter",
+            "Elgin",
+            "Curzon"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The pharaoh who worshipped the Aten above the other gods was whom?",
+          "answers": [
+            "Akhenaten",
+            "Tutankhamun",
+            "Ramesses II",
+            "Khufu"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Akhenaten's famous queen was whom?",
+          "answers": [
+            "Nefertiti",
+            "Nefertari",
+            "Hatshepsut",
+            "Cleopatra"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The temples at Abu Simbel were built for whom?",
+          "answers": [
+            "Ramesses II",
+            "Khufu",
+            "Tutankhamun",
+            "Akhenaten"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In the 1960s Abu Simbel was moved to escape the lake of which dam?",
+          "answers": [
+            "The Aswan High Dam",
+            "The Aswan Low Dam only",
+            "The Suez",
+            "A dam at Cairo"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Great Sphinx is often linked with which pharaoh?",
+          "answers": [
+            "Khafre",
+            "Khufu",
+            "Menkaure",
+            "Djoser"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three main pyramids at Giza belong to Khufu, Khafre and whom?",
+          "answers": [
+            "Menkaure",
+            "Djoser",
+            "Sneferu",
+            "Unas"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Djoser's Step Pyramid stands at which site?",
+          "answers": [
+            "Saqqara",
+            "Giza",
+            "Dahshur",
+            "Meidum"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The architect of that Step Pyramid was whom?",
+          "answers": [
+            "Imhotep",
+            "Hemiunu",
+            "Senenmut",
+            "Imhotep's pupil only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Royal women were often buried in the Valley of the what?",
+          "answers": [
+            "Queens",
+            "Kings only",
+            "Nobles",
+            "Workers"
           ],
           "difficulty": "hard"
         }
