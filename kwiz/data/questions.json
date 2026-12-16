@@ -11392,6 +11392,466 @@
             "Skin",
             "Hair"
           ]
+        },
+        {
+          "q": "A typical hand has how many digits, including the thumb?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "10"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The body's covering is the what?",
+          "answers": [
+            "Skin",
+            "Skull",
+            "Liver",
+            "Blood"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You bend your arm at the what?",
+          "answers": [
+            "Elbow",
+            "Knee",
+            "Ankle",
+            "Hip only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You bend your leg at the what?",
+          "answers": [
+            "Knee",
+            "Elbow",
+            "Wrist",
+            "Neck"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The tongue is used for taste and for what else in speech?",
+          "answers": [
+            "Speaking",
+            "Hearing",
+            "Seeing",
+            "Smelling"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Liquid in the mouth that starts digestion is what?",
+          "answers": [
+            "Saliva",
+            "Bile",
+            "Urine",
+            "Sweat"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "When you are hot, skin produces what?",
+          "answers": [
+            "Sweat",
+            "Bile",
+            "Saliva only",
+            "Tears only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Bones together make up the what?",
+          "answers": [
+            "Skeleton",
+            "Muscle",
+            "Blood",
+            "Skin"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You use muscles to do what?",
+          "answers": [
+            "Move",
+            "See colour only",
+            "Hear pitch only",
+            "Smell"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Blood looks which colour when it is oxygen-rich in the body?",
+          "answers": [
+            "Red",
+            "Blue",
+            "Green",
+            "Clear"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You close your eyes with the what?",
+          "answers": [
+            "Eyelids",
+            "Ears",
+            "Nostrils",
+            "Lips only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Food goes from the mouth down the gullet to the what?",
+          "answers": [
+            "Stomach",
+            "Heart",
+            "Lung",
+            "Brain"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Fingernails sit at the ends of the what?",
+          "answers": [
+            "Fingers",
+            "Toes only",
+            "Ribs",
+            "Teeth"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "You stand and walk on your what?",
+          "answers": [
+            "Feet",
+            "Hands",
+            "Elbows",
+            "Ears"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Arteries carry blood away from the what?",
+          "answers": [
+            "Heart",
+            "Lungs only",
+            "Stomach",
+            "Skin"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Veins carry blood back toward the what?",
+          "answers": [
+            "Heart",
+            "Fingers only",
+            "Skin only",
+            "Stomach only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The largest internal organ is the what?",
+          "answers": [
+            "Liver",
+            "Heart",
+            "Kidney",
+            "Spleen"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The muscle under the lungs that helps you breathe is the what?",
+          "answers": [
+            "Diaphragm",
+            "Biceps",
+            "Patella",
+            "Iris"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Messages travel along what?",
+          "answers": [
+            "Nerves",
+            "Ligaments",
+            "Nails",
+            "Hair"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The opening in the centre of the iris is the what?",
+          "answers": [
+            "Pupil",
+            "Lens",
+            "Retina",
+            "Cornea"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The clear front window of the eye is the what?",
+          "answers": [
+            "Cornea",
+            "Retina",
+            "Iris",
+            "Optic nerve"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The tube from the mouth to the stomach is the what?",
+          "answers": [
+            "Oesophagus",
+            "Trachea",
+            "Aorta",
+            "Ureter"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Urine is stored in the what?",
+          "answers": [
+            "Bladder",
+            "Stomach",
+            "Gall bladder",
+            "Lung"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The largest organ, counting the outside of the body, is the what?",
+          "answers": [
+            "Skin",
+            "Liver",
+            "Brain",
+            "Femur"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The upper-arm bone is the what?",
+          "answers": [
+            "Humerus",
+            "Femur",
+            "Tibia",
+            "Radius"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The shin bone is the what?",
+          "answers": [
+            "Tibia",
+            "Fibula",
+            "Humerus",
+            "Sternum"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The breastbone is the what?",
+          "answers": [
+            "Sternum",
+            "Clavicle",
+            "Scapula",
+            "Patella"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The collarbone is the what?",
+          "answers": [
+            "Clavicle",
+            "Sternum",
+            "Scapula",
+            "Ulna"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Which intestine is longer?",
+          "answers": [
+            "The small intestine",
+            "The large intestine",
+            "They are the same length",
+            "Neither is a tube"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Bile is made by which organ?",
+          "answers": [
+            "The liver",
+            "The stomach",
+            "The kidney",
+            "The lung"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The protein in red blood cells that carries oxygen is what?",
+          "answers": [
+            "Haemoglobin",
+            "Insulin",
+            "Keratin",
+            "Melanin"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The liquid part of blood is called what?",
+          "answers": [
+            "Plasma",
+            "Serum of the lymph only",
+            "Marrow",
+            "Bile"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Cells that help blood to clot are what?",
+          "answers": [
+            "Platelets",
+            "Red cells only",
+            "White cells only",
+            "Nerve cells"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The right side of the heart pumps blood to the what?",
+          "answers": [
+            "Lungs",
+            "Whole body except the lungs",
+            "Stomach",
+            "Brain only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The main artery leaving the left side of the heart is the what?",
+          "answers": [
+            "Aorta",
+            "Vena cava",
+            "Pulmonary vein",
+            "Jugular"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A full set of baby teeth numbers how many?",
+          "answers": [
+            "20",
+            "32",
+            "16",
+            "24"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three middle-ear bones include the hammer, the anvil and the what?",
+          "answers": [
+            "Stirrup",
+            "Anvil again",
+            "Drum",
+            "Cochlea"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The smallest bones in the body are in the what?",
+          "answers": [
+            "Ear",
+            "Hand",
+            "Foot",
+            "Nose"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The voice of the funny-bone tingle comes from a nerve at the what?",
+          "answers": [
+            "Elbow",
+            "Knee",
+            "Ankle",
+            "Wrist only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Cartilage is the tough flexible tissue in the ear and also in what?",
+          "answers": [
+            "Joints",
+            "The enamel of teeth",
+            "The nails",
+            "The hair"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The pigment that colours skin and hair is what?",
+          "answers": [
+            "Melanin",
+            "Haemoglobin",
+            "Bile",
+            "Keratin only as the colour"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Chemical messengers carried in the blood are called what?",
+          "answers": [
+            "Hormones",
+            "Enzymes only of the gut",
+            "Antibodies only",
+            "Neurotransmitters only inside a nerve"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The gland in the neck that uses iodine is the what?",
+          "answers": [
+            "Thyroid",
+            "Pituitary",
+            "Adrenal",
+            "Pancreas"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Light-sensitive cells in the retina are rods and what?",
+          "answers": [
+            "Cones",
+            "Lenses",
+            "Pupils",
+            "Tears"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Finger-like folds that absorb food in the small intestine are what?",
+          "answers": [
+            "Villi",
+            "Alveoli",
+            "Nephrons",
+            "Axons"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "People with group O negative blood are often called universal what, for red-cell transfusion?",
+          "answers": [
+            "Donors",
+            "Recipients",
+            "Carriers of every antigen",
+            "Clotters"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -11719,6 +12179,486 @@
             "Oil only",
             "Sound"
           ]
+        },
+        {
+          "q": "A clock is used to measure what?",
+          "answers": [
+            "Time",
+            "Weight",
+            "Temperature",
+            "Distance"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Scissors are used to do what?",
+          "answers": [
+            "Cut",
+            "Dig",
+            "Saw wood only",
+            "Pump water"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A camera records a what?",
+          "answers": [
+            "Picture",
+            "Smell",
+            "Temperature",
+            "Weight"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An umbrella is used in the what?",
+          "answers": [
+            "Rain",
+            "Snow only as its first purpose",
+            "Dark",
+            "Wind only with no rain"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A key opens a what?",
+          "answers": [
+            "Lock",
+            "Window of glass only",
+            "Book",
+            "Bottle of wine only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A needle and thread are used to do what?",
+          "answers": [
+            "Sew",
+            "Dig",
+            "Print",
+            "Broadcast"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A plough turns the what?",
+          "answers": [
+            "Soil",
+            "Sea",
+            "Sky",
+            "Ore in a mine"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A sail catches the what?",
+          "answers": [
+            "Wind",
+            "Tide only",
+            "Current of a river only",
+            "Sun"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A bicycle has how many wheels?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A fridge keeps food what?",
+          "answers": [
+            "Cold",
+            "Hot",
+            "Dry by boiling it",
+            "Frozen in every shelf always"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Matches are struck to start a what?",
+          "answers": [
+            "Fire",
+            "Clock",
+            "Radio",
+            "Pump"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pencil mark is made with what?",
+          "answers": [
+            "Graphite",
+            "Ink from a well",
+            "Chalk of the blackboard only",
+            "Wax only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A boat is built to float on what?",
+          "answers": [
+            "Water",
+            "Sand",
+            "Clouds",
+            "Lava"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A zip fastener closes an opening in what?",
+          "answers": [
+            "Clothing",
+            "A pipe",
+            "A book",
+            "A bottle"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A wheel lets a cart do what more easily?",
+          "answers": [
+            "Roll",
+            "Fly",
+            "Float",
+            "Dig"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "GPS helps a traveller find a what?",
+          "answers": [
+            "Position",
+            "Recipe",
+            "Song",
+            "Password"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Gunpowder was first made in which country?",
+          "answers": [
+            "China",
+            "Greece",
+            "Egypt",
+            "Britain"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The magnetic compass was first developed in which country?",
+          "answers": [
+            "China",
+            "Italy",
+            "Portugal",
+            "Norway"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Benjamin Franklin is linked with which safety device?",
+          "answers": [
+            "The lightning rod",
+            "The telephone",
+            "The radio",
+            "The steam engine"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Celsius temperature scale is named after a scientist from where?",
+          "answers": [
+            "Sweden",
+            "France",
+            "Britain",
+            "Italy"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Montgolfier brothers' hot-air balloon flew in which country?",
+          "answers": [
+            "France",
+            "Britain",
+            "The United States",
+            "China"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Edison showed a sound-recording phonograph in which year?",
+          "answers": [
+            "1877",
+            "1876",
+            "1879",
+            "1895"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Lumière brothers gave a public film show in which year?",
+          "answers": [
+            "1895",
+            "1888",
+            "1903",
+            "1927"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "QWERTY was laid out for which machine?",
+          "answers": [
+            "The typewriter",
+            "The telephone",
+            "The radio",
+            "The loom"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Isaac Singer is linked with a practical what?",
+          "answers": [
+            "Sewing machine",
+            "Reaper",
+            "Telegraph",
+            "Camera"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Igor Sikorsky is linked with a practical what?",
+          "answers": [
+            "Helicopter",
+            "Jet engine",
+            "Submarine",
+            "Glider only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Frank Whittle's jet-engine work was done in which country?",
+          "answers": [
+            "Britain",
+            "Germany",
+            "The United States",
+            "France"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The microwave oven grew out of research into what?",
+          "answers": [
+            "Radar",
+            "Television",
+            "X-rays",
+            "Telephones"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Velcro was invented in which country?",
+          "answers": [
+            "Switzerland",
+            "Sweden",
+            "Japan",
+            "Canada"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A parachute slows a fall by catching the what?",
+          "answers": [
+            "Air",
+            "Ground",
+            "Rain",
+            "Light"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pasteur showed that many diseases come from what?",
+          "answers": [
+            "Germs",
+            "Bad smells alone",
+            "Cold air alone",
+            "Magnets"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The spinning jenny, an early spinning machine, is linked with whom?",
+          "answers": [
+            "James Hargreaves",
+            "James Watt",
+            "Edmund Cartwright",
+            "Richard Arkwright"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Stephenson's Rocket locomotive ran trials in which year?",
+          "answers": [
+            "1829",
+            "1804",
+            "1769",
+            "1851"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Peter Durand patented a tin can in which year?",
+          "answers": [
+            "1810",
+            "1795",
+            "1855",
+            "1900"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first working transistor was shown in which year?",
+          "answers": [
+            "1947",
+            "1936",
+            "1958",
+            "1969"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Jack Kilby showed an integrated circuit in which year?",
+          "answers": [
+            "1958",
+            "1947",
+            "1968",
+            "1971"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Douglas Engelbart publicly showed the computer mouse in which year?",
+          "answers": [
+            "1968",
+            "1958",
+            "1976",
+            "1984"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Eli Whitney invented the cotton gin in which year?",
+          "answers": [
+            "1793",
+            "1764",
+            "1831",
+            "1865"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Portland cement was patented in which year?",
+          "answers": [
+            "1824",
+            "1756",
+            "1867",
+            "1903"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Michael Faraday made an early electric motor in which decade?",
+          "answers": [
+            "The 1820s",
+            "The 1790s",
+            "The 1860s",
+            "The 1880s"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three-point seatbelt was patented in which year?",
+          "answers": [
+            "1959",
+            "1949",
+            "1969",
+            "1939"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Montgolfier balloon demonstration at Versailles was in which year?",
+          "answers": [
+            "1783",
+            "1803",
+            "1769",
+            "1852"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Who built his own telescope and saw the moons of Jupiter in 1610?",
+          "answers": [
+            "Galileo Galilei",
+            "Isaac Newton",
+            "Johannes Kepler",
+            "Tycho Brahe"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first public railway to use steam locomotives for passengers opened in Britain in which year?",
+          "answers": [
+            "1825",
+            "1804",
+            "1840",
+            "1863"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "That first passenger steam railway ran between Stockton and where?",
+          "answers": [
+            "Darlington",
+            "Manchester",
+            "Liverpool",
+            "Birmingham"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Louis Daguerre announced a practical photograph process in which year?",
+          "answers": [
+            "1839",
+            "1826",
+            "1851",
+            "1888"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Braille system uses raised dots. A full cell has up to how many dots?",
+          "answers": [
+            "6",
+            "4",
+            "8",
+            "9"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Alfred Nobel's will founded prizes first awarded in which year?",
+          "answers": [
+            "1901",
+            "1895",
+            "1896",
+            "1911"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -12066,6 +13006,466 @@
             "Only the Arctic",
             "Only Europe"
           ]
+        },
+        {
+          "q": "A snake is a what?",
+          "answers": [
+            "Reptile",
+            "Mammal",
+            "Bird",
+            "Fish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A frog is an what?",
+          "answers": [
+            "Amphibian",
+            "Reptile",
+            "Bird",
+            "Fish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A whale is a what?",
+          "answers": [
+            "Mammal",
+            "Fish",
+            "Reptile",
+            "Amphibian"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A carnivore eats what?",
+          "answers": [
+            "Meat",
+            "Only plants",
+            "Only nectar",
+            "Only soil"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An omnivore eats plants and what?",
+          "answers": [
+            "Meat",
+            "Only sunlight",
+            "Only salt",
+            "Only rocks"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A young horse is a what?",
+          "answers": [
+            "Foal",
+            "Calf",
+            "Lamb",
+            "Joey"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A young sheep is a what?",
+          "answers": [
+            "Lamb",
+            "Foal",
+            "Calf",
+            "Cub"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A group of wolves is a what?",
+          "answers": [
+            "Pack",
+            "Pride",
+            "School",
+            "Herd"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A group of fish is a what?",
+          "answers": [
+            "School",
+            "Pack",
+            "Pride",
+            "Flock"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Honeybees live in a what?",
+          "answers": [
+            "Hive",
+            "Nest of sticks only",
+            "Dam",
+            "Burrow of one bee"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A snail carries a what on its back?",
+          "answers": [
+            "Shell",
+            "Sting",
+            "Pouch",
+            "Hump"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A tortoise lives mainly where?",
+          "answers": [
+            "On land",
+            "In the open ocean",
+            "In the air",
+            "Under the ice cap"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Most wild lions live on which continent?",
+          "answers": [
+            "Africa",
+            "Australia",
+            "Antarctica",
+            "Europe"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Wild tigers live in which continent?",
+          "answers": [
+            "Asia",
+            "Africa",
+            "South America",
+            "Antarctica"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A marsupial carries its young in a what?",
+          "answers": [
+            "Pouch",
+            "Shell",
+            "Nest of paper",
+            "Hive"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A young kangaroo is a what?",
+          "answers": [
+            "Joey",
+            "Cub",
+            "Calf",
+            "Foal"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The largest living land animal is the what?",
+          "answers": [
+            "African elephant",
+            "Giraffe",
+            "Hippopotamus",
+            "Polar bear"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Wild polar bears live in which region?",
+          "answers": [
+            "The Arctic",
+            "The Antarctic",
+            "The Sahara",
+            "The Amazon"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Wild koalas live in which country?",
+          "answers": [
+            "Australia",
+            "China",
+            "Kenya",
+            "Canada"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Wild giant pandas live in which country?",
+          "answers": [
+            "China",
+            "India",
+            "Japan",
+            "Australia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A deep winter sleep in some animals is called what?",
+          "answers": [
+            "Hibernation",
+            "Migration",
+            "Photosynthesis",
+            "Pollination"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Honeybees can direct hive-mates to food with a what?",
+          "answers": [
+            "Dance",
+            "Song",
+            "Flash of light",
+            "Written map"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Spiders belong to which group?",
+          "answers": [
+            "Arachnids",
+            "Insects",
+            "Crustaceans",
+            "Molluscs"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A typical starfish has how many arms?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "8"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "An octopus has how many arms?",
+          "answers": [
+            "8",
+            "6",
+            "10",
+            "12"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A dromedary camel has how many humps?",
+          "answers": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Most male deer grow and shed what?",
+          "answers": [
+            "Antlers",
+            "Horns that stay for life",
+            "Shells",
+            "Scales"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A crocodile is a what?",
+          "answers": [
+            "Reptile",
+            "Amphibian",
+            "Mammal",
+            "Fish"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Fish take oxygen from water with what?",
+          "answers": [
+            "Gills",
+            "Lungs",
+            "Spiracles only as insects do",
+            "Skin only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Mammals feed their young on what?",
+          "answers": [
+            "Milk",
+            "Nectar",
+            "Honey only",
+            "Seeds only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A Bactrian camel has how many humps?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "0"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Besides the platypus, which mammal lays eggs?",
+          "answers": [
+            "The echidna",
+            "The kangaroo",
+            "The bat",
+            "The dolphin"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A giraffe's neck has how many bones?",
+          "answers": [
+            "7",
+            "12",
+            "20",
+            "33"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "An elephant's tusks are enlarged what?",
+          "answers": [
+            "Teeth",
+            "Horns of bone",
+            "Claws",
+            "Ribs"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A horse's hoof is a modified what?",
+          "answers": [
+            "Toe",
+            "Heel only",
+            "Knee",
+            "Tail bone"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The dodo lived on which island?",
+          "answers": [
+            "Mauritius",
+            "Madagascar",
+            "Iceland",
+            "Tasmania"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Darwin's famous finches live in which islands?",
+          "answers": [
+            "The Galápagos",
+            "The Canaries",
+            "Hawaii",
+            "The Azores"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Worker honeybees are which sex?",
+          "answers": [
+            "Female",
+            "Male",
+            "Neither",
+            "They change with the season"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Male honeybees are called what?",
+          "answers": [
+            "Drones",
+            "Workers",
+            "Queens",
+            "Soldiers"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Horns, unlike a deer's antlers, are usually what?",
+          "answers": [
+            "Kept for life",
+            "Shed every year",
+            "Made of hair only",
+            "Found only on birds"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A squid has eight arms and how many longer tentacles?",
+          "answers": [
+            "2",
+            "0",
+            "4",
+            "6"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Axolotls are amphibians. A newt is also an what?",
+          "answers": [
+            "Amphibian",
+            "Reptile",
+            "Fish",
+            "Mammal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The cheetah is a cat. A tiger is also a what?",
+          "answers": [
+            "Cat",
+            "Dog",
+            "Bear",
+            "Hyena"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A jellyfish stings using what?",
+          "answers": [
+            "Tentacles",
+            "A beak",
+            "Claws",
+            "A shell"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Crabs wear their skeleton on the outside. It is an what?",
+          "answers": [
+            "Exoskeleton",
+            "Endoskeleton",
+            "Spine of cartilage",
+            "Shell of a snail"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Salmon are born in fresh water and many later live in the what?",
+          "answers": [
+            "Sea",
+            "Desert",
+            "Air",
+            "Ice sheet"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -13047,6 +14447,486 @@
             "Milk",
             "Leaves only"
           ]
+        },
+        {
+          "q": "Hens are kept for which food?",
+          "answers": [
+            "Eggs",
+            "Milk",
+            "Honey",
+            "Maple syrup"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In many countries, drinking milk comes from which animal?",
+          "answers": [
+            "Cows",
+            "Hens",
+            "Bees",
+            "Fish"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Rice is a type of what?",
+          "answers": [
+            "Grain",
+            "Meat",
+            "Dairy food",
+            "Spice leaf"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An apple is a what?",
+          "answers": [
+            "Fruit",
+            "Root vegetable",
+            "Grain",
+            "Dairy food"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A carrot is which part of the plant?",
+          "answers": [
+            "The root",
+            "The flower",
+            "The seed only",
+            "The bark"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Soup is mostly a what?",
+          "answers": [
+            "Liquid",
+            "Powder you never mix",
+            "Frozen block only",
+            "Crisp bread"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Baking is done in an what?",
+          "answers": [
+            "Oven",
+            "Fridge",
+            "Freezer",
+            "Sink"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Boiling cooks food in hot what?",
+          "answers": [
+            "Water",
+            "Oil only",
+            "Air only",
+            "Salt alone"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The first meal of the day is often called what?",
+          "answers": [
+            "Breakfast",
+            "Supper only",
+            "Dessert",
+            "A snack at midnight only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Jam is made from fruit and what?",
+          "answers": [
+            "Sugar",
+            "Salt only",
+            "Yeast only",
+            "Vinegar only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Yoghurt is made from what?",
+          "answers": [
+            "Milk",
+            "Grapes",
+            "Wheat only",
+            "Cocoa"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Tacos are most closely associated with which country?",
+          "answers": [
+            "Mexico",
+            "Japan",
+            "Norway",
+            "Poland"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Fish and chips are most closely associated with which country?",
+          "answers": [
+            "Britain",
+            "Brazil",
+            "Egypt",
+            "Thailand"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A pretzel is most closely associated with which country?",
+          "answers": [
+            "Germany",
+            "Mexico",
+            "India",
+            "Morocco"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Moussaka is most closely associated with which country?",
+          "answers": [
+            "Greece",
+            "Sweden",
+            "Canada",
+            "Japan"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A person who bakes bread for a living is a what?",
+          "answers": [
+            "Baker",
+            "Butcher",
+            "Farmer only",
+            "Fishmonger"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Umami is the taste of what?",
+          "answers": [
+            "Savouriness",
+            "Sweetness",
+            "Salt alone",
+            "Sourness"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In cooking, a herb is usually which part of a plant?",
+          "answers": [
+            "The leaves",
+            "The bark",
+            "The root only",
+            "The seed only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Chilli peppers were first grown in which part of the world?",
+          "answers": [
+            "The Americas",
+            "Europe",
+            "Africa",
+            "Australia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Maize was first farmed in which region?",
+          "answers": [
+            "Mexico and Central America",
+            "Northern Europe",
+            "The Middle East only",
+            "Japan"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The sandwich takes its name from an earl in which country?",
+          "answers": [
+            "Britain",
+            "France",
+            "Italy",
+            "Spain"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Soy sauce is brewed mainly from which beans?",
+          "answers": [
+            "Soybeans",
+            "Coffee beans",
+            "Cocoa beans",
+            "Kidney beans"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Tofu is made from which beans?",
+          "answers": [
+            "Soybeans",
+            "Chickpeas",
+            "Lentils",
+            "Broad beans"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Botanically, a peanut is a what?",
+          "answers": [
+            "Legume",
+            "Tree nut",
+            "Grain",
+            "Root"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Gluten is a protein found in which grain?",
+          "answers": [
+            "Wheat",
+            "Rice",
+            "Maize",
+            "Buckwheat"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Citrus fruit is a well-known source of which vitamin?",
+          "answers": [
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin B12",
+            "Vitamin K only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sauerkraut is fermented what?",
+          "answers": [
+            "Cabbage",
+            "Grapes",
+            "Milk",
+            "Fish"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Gazpacho is a cold soup from which country?",
+          "answers": [
+            "Spain",
+            "Russia",
+            "Japan",
+            "Morocco"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Risotto is a rice dish from which country?",
+          "answers": [
+            "Italy",
+            "India",
+            "China",
+            "Greece"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Borscht is a beet soup from which region?",
+          "answers": [
+            "Eastern Europe",
+            "South America",
+            "West Africa",
+            "Southeast Asia"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Cinnamon is which part of the tree?",
+          "answers": [
+            "The bark",
+            "The root",
+            "The leaf",
+            "The flower"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Vanilla flavour comes from the pod of which plant?",
+          "answers": [
+            "An orchid",
+            "A grass",
+            "A pine",
+            "A cactus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Botanically, a banana is classed as a what?",
+          "answers": [
+            "Berry",
+            "Nut",
+            "Root",
+            "Grain"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The heat of a chilli is scored on which scale?",
+          "answers": [
+            "The Scoville scale",
+            "The Richter scale",
+            "The Beaufort scale",
+            "The pH scale"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Browning of meat and toast is mainly which reaction?",
+          "answers": [
+            "The Maillard reaction",
+            "Photosynthesis",
+            "Fermentation only",
+            "Distillation"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Caramel is made by heating what?",
+          "answers": [
+            "Sugar",
+            "Salt",
+            "Protein alone",
+            "Water"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Black pepper is the dried fruit of a tropical what?",
+          "answers": [
+            "Vine",
+            "Grass",
+            "Seaweed",
+            "Mushroom"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Scurvy is caused by a lack of which vitamin?",
+          "answers": [
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin A",
+            "Vitamin K"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Table sugar from cane or beet is mostly which sugar?",
+          "answers": [
+            "Sucrose",
+            "Lactose",
+            "Fructose alone",
+            "Glucose alone"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Tempera is paint. Tempura, the fried dish, is from which country?",
+          "answers": [
+            "Japan",
+            "Italy",
+            "Mexico",
+            "France"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Natto, fermented soybeans, is a food of which country?",
+          "answers": [
+            "Japan",
+            "Mexico",
+            "Greece",
+            "Norway"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A bagel's early home, among Jewish bakers, was in which region?",
+          "answers": [
+            "Eastern Europe",
+            "Mexico",
+            "Japan",
+            "West Africa"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Irish stew is a traditional dish of which island?",
+          "answers": [
+            "Ireland",
+            "Iceland",
+            "Sicily",
+            "Madagascar"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Haggis is most closely associated with which country?",
+          "answers": [
+            "Scotland",
+            "Wales",
+            "Spain",
+            "Portugal"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The cocoa tree's botanical treats are seeds. Chocolate is made from which seed?",
+          "answers": [
+            "The cacao bean",
+            "The coffee cherry",
+            "The vanilla pod",
+            "The nutmeg"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Pickling preserves food in salt water or in what acid liquid?",
+          "answers": [
+            "Vinegar",
+            "Oil only",
+            "Milk",
+            "Honey"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A chef's mixture of carrot, onion and celery is called a what, in French cooking?",
+          "answers": [
+            "Mirepoix",
+            "Roux",
+            "A stock cube",
+            "Beurre blanc"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A roux is flour cooked with what?",
+          "answers": [
+            "Fat",
+            "Water only",
+            "Vinegar",
+            "Yeast"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -13374,6 +15254,486 @@
             "Colour",
             "Direction of gravity"
           ]
+        },
+        {
+          "q": "A push or a pull is a what?",
+          "answers": [
+            "Force",
+            "Colour",
+            "Shadow",
+            "Echo"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Magnets attract objects that contain which metal?",
+          "answers": [
+            "Iron",
+            "Wood",
+            "Plastic",
+            "Glass"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The north pole of a magnet attracts which pole?",
+          "answers": [
+            "The south pole",
+            "Another north pole",
+            "Either pole equally",
+            "Neither pole"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "At normal air pressure, water freezes at how many degrees Celsius?",
+          "answers": [
+            "0",
+            "32",
+            "100",
+            "−10"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "At normal air pressure, water boils at how many degrees Celsius?",
+          "answers": [
+            "100",
+            "0",
+            "50",
+            "212"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A mirror sends back what?",
+          "answers": [
+            "Light",
+            "Sound only",
+            "Heat only",
+            "Gravity"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Lightning is a large spark of what?",
+          "answers": [
+            "Electricity",
+            "Sound",
+            "Wind",
+            "Rain"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A thermometer measures what?",
+          "answers": [
+            "Temperature",
+            "Mass",
+            "Speed",
+            "Volume"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Solid, liquid and what else are the three common states of matter?",
+          "answers": [
+            "Gas",
+            "Light",
+            "Metal",
+            "Vacuum"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Melting turns a solid into a what?",
+          "answers": [
+            "Liquid",
+            "Gas",
+            "Plasma only",
+            "Solid of another shape only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Freezing turns a liquid into a what?",
+          "answers": [
+            "Solid",
+            "Gas",
+            "Plasma",
+            "Vacuum"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A ramp is a simple machine called an what?",
+          "answers": [
+            "Inclined plane",
+            "Pulley",
+            "Screw",
+            "Wedge"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The pivot of a lever is the what?",
+          "answers": [
+            "Fulcrum",
+            "Load",
+            "Effort arm only",
+            "Gear"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Which of these is a good conductor of electricity?",
+          "answers": [
+            "Copper",
+            "Rubber",
+            "Glass",
+            "Dry wood"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Rubber around a wire is used as an what?",
+          "answers": [
+            "Insulator",
+            "Conductor",
+            "Magnet",
+            "Fuse"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Oil on a hinge is there to reduce what?",
+          "answers": [
+            "Friction",
+            "Gravity",
+            "Mass",
+            "Voltage"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An object's weight is the pull of what?",
+          "answers": [
+            "Gravity",
+            "Magnetism only",
+            "Friction only",
+            "Light"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A battery is a store of what?",
+          "answers": [
+            "Energy",
+            "Light",
+            "Sound",
+            "Shadow"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Light bending as it enters glass is called what?",
+          "answers": [
+            "Refraction",
+            "Reflection",
+            "Diffraction only",
+            "Absorption"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Energy an object has because it is moving is what?",
+          "answers": [
+            "Kinetic energy",
+            "Potential energy",
+            "Chemical energy only",
+            "Nuclear energy only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Energy stored in a raised weight is what?",
+          "answers": [
+            "Potential energy",
+            "Kinetic energy",
+            "Sound energy",
+            "Light energy"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pressure is force divided by what?",
+          "answers": [
+            "Area",
+            "Time",
+            "Speed",
+            "Temperature"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The unit of pressure is the what?",
+          "answers": [
+            "Pascal",
+            "Newton",
+            "Joule",
+            "Hertz"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The unit of electric current is the what?",
+          "answers": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Watt"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The unit of electric potential difference is the what?",
+          "answers": [
+            "Volt",
+            "Ampere",
+            "Ohm",
+            "Pascal"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Sound travels faster in water than in what?",
+          "answers": [
+            "Air",
+            "Steel",
+            "A vacuum",
+            "Glass"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Heat travelling along a metal spoon is called what?",
+          "answers": [
+            "Conduction",
+            "Convection",
+            "Radiation",
+            "Reflection"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Heat carried upward by rising air is called what?",
+          "answers": [
+            "Convection",
+            "Conduction",
+            "Insulation",
+            "Refraction"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Among visible colours, red light has a longer wavelength than what?",
+          "answers": [
+            "Violet",
+            "Infrared",
+            "A radio wave",
+            "A sound wave"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A concave lens makes light rays do what?",
+          "answers": [
+            "Spread out",
+            "Meet at a focus",
+            "Stop",
+            "Reverse their colour"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A series circuit gives the current how many paths?",
+          "answers": [
+            "One",
+            "Two or more",
+            "None",
+            "A path only through the air"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Ohm's law says voltage equals current times what?",
+          "answers": [
+            "Resistance",
+            "Power",
+            "Frequency",
+            "Area"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In physics, work is force multiplied by what?",
+          "answers": [
+            "Distance",
+            "Time",
+            "Mass",
+            "Area"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A typical young person can hear sounds up to about how many hertz?",
+          "answers": [
+            "20,000",
+            "200",
+            "2,000",
+            "200,000"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Loudness of sound is measured in what?",
+          "answers": [
+            "Decibels",
+            "Hertz",
+            "Lumens",
+            "Pascals only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The upthrust on an object equals the weight of the fluid it does what to?",
+          "answers": [
+            "Displaces",
+            "Heats",
+            "Freezes",
+            "Ionises"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "One horsepower is about how many watts?",
+          "answers": [
+            "746",
+            "100",
+            "1,000",
+            "9.8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "An electron has which electric charge?",
+          "answers": [
+            "Negative",
+            "Positive",
+            "None",
+            "Both at once"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A neutron has which electric charge?",
+          "answers": [
+            "None",
+            "Positive",
+            "Negative",
+            "Double the proton's"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Compared with visible light, radio waves have a wavelength that is what?",
+          "answers": [
+            "Longer",
+            "Shorter",
+            "The same",
+            "Zero"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Among common electromagnetic waves, gamma rays have the highest what?",
+          "answers": [
+            "Energy",
+            "Wavelength",
+            "Speed in a vacuum",
+            "Loudness"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Optical fibres hold light in by total internal what?",
+          "answers": [
+            "Reflection",
+            "Refraction out of the fibre",
+            "Absorption",
+            "Conduction"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The speed of a wave equals its frequency times its what?",
+          "answers": [
+            "Wavelength",
+            "Amplitude",
+            "Period only",
+            "Mass"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A barometer measures what?",
+          "answers": [
+            "Air pressure",
+            "Humidity only",
+            "Wind speed",
+            "Rainfall"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Sublimation turns a solid directly into a what?",
+          "answers": [
+            "Gas",
+            "Liquid",
+            "Plasma only",
+            "Solid of lower density"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "On a floating object, the upthrust equals the object's what?",
+          "answers": [
+            "Weight",
+            "Volume",
+            "Surface area",
+            "Temperature"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Hooke's law says a spring's stretch is proportional to the what?",
+          "answers": [
+            "Force",
+            "Mass of the spring",
+            "Colour",
+            "Temperature only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A proton has which electric charge?",
+          "answers": [
+            "Positive",
+            "Negative",
+            "None",
+            "It changes with the current"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
