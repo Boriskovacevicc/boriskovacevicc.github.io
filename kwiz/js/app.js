@@ -1,5 +1,6 @@
 import { pointsFor } from "./score.js";
 import { flagSvg } from "./flags.js";
+import { pickRound } from "./deal.js";
 
 const ROUND_MS_DEFAULT = 10000;
 const BOTS = ["Riley", "Jordan", "Casey", "Avery", "Quinn", "Skye", "Nico", "Remy"];
@@ -8,7 +9,9 @@ const LETTERS = ["A", "B", "C", "D"];
 const params = new URLSearchParams(location.search);
 const FAST = params.has("fast");
 const ROUND_MS = FAST ? 4000 : ROUND_MS_DEFAULT;
-const FEEDBACK_MS = FAST ? 50 : 1200;
+const HOLD_MS = FAST ? 40 : 2000;
+const MOVE_MS = FAST || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200;
+const COUNT_MS = FAST ? 0 : 1000;
 
 const view = document.getElementById("view");
 const brandSub = document.getElementById("brand-sub");
@@ -44,6 +47,7 @@ let index = 0;
 let you = 0;
 let opp = 0;
 let token = 0;
+let matchId = 0;
 let phase = "home";
 let raf = 0;
 let botTimer = 0;
@@ -104,6 +108,7 @@ function showHome() {
   clearClocks();
   phase = "home";
   token += 1;
+  matchId += 1;
   document.documentElement.classList.remove("playing");
   rails.hidden = true;
   setRailHeights();
@@ -133,8 +138,9 @@ function showHome() {
 }
 
 function deal(item) {
-  return shuffle(item.questions).slice(0, 7).map((question) => ({
+  return pickRound(item.questions).map((question) => ({
     q: question.q,
+    difficulty: question.difficulty,
     flag: question.flag || "",
     alt: question.alt || "A national flag",
     answers: shuffle(question.answers.map((text, answerIndex) => ({ text, correct: answerIndex === 0 }))),
@@ -154,7 +160,32 @@ function startMatch(item, sameBot) {
   setRailHeights();
   hub.hidden = true;
   brandSub.textContent = item.name;
-  showQuestion();
+  matchId += 1;
+  const mid = matchId;
+  const begin = () => {
+    if (mid !== matchId) return;
+    showQuestion();
+  };
+  if (COUNT_MS === 0) begin();
+  else showCountdown(mid, begin);
+}
+
+function showCountdown(mid, done) {
+  let n = 3;
+  const step = () => {
+    if (mid !== matchId) return;
+    const screen = el("section", "count-screen");
+    const num = el("p", "count-num", String(n));
+    num.setAttribute("aria-live", "assertive");
+    screen.append(num);
+    view.replaceChildren(screen);
+    advanceTimer = setTimeout(() => {
+      n -= 1;
+      if (n < 1) done();
+      else step();
+    }, COUNT_MS);
+  };
+  step();
 }
 
 function showQuestion() {
@@ -162,7 +193,8 @@ function showQuestion() {
   const mine = ++token;
   const question = round[index];
   const bonus = index === 6;
-  const started = performance.now();
+  let started = 0;
+  let clocksOn = false;
   let locked = false;
   let playerDone = false;
   let botDone = false;
@@ -227,8 +259,10 @@ function showQuestion() {
   });
 
   play.append(board, ask, timerRow, answers);
+  play.classList.add("is-enter");
   view.replaceChildren(play);
   view.scrollTop = 0;
+  buttons.forEach((button) => { button.disabled = true; });
 
   const plan = {
     correct: Math.random() < 0.62,
@@ -249,10 +283,18 @@ function showQuestion() {
     if (mine !== token || !playerDone || !botDone) return;
     advanceTimer = setTimeout(() => {
       if (mine !== token) return;
-      index += 1;
-      if (index >= 7) showResult();
-      else showQuestion();
-    }, FEEDBACK_MS);
+      const go = () => {
+        if (mine !== token) return;
+        index += 1;
+        if (index >= 7) showResult();
+        else showQuestion();
+      };
+      if (MOVE_MS === 0) go();
+      else {
+        play.classList.add("is-leave");
+        advanceTimer = setTimeout(go, MOVE_MS);
+      }
+    }, HOLD_MS);
   }
 
   function finishPlayer(correct, elapsedMs, pickedIndex) {
@@ -281,7 +323,7 @@ function showQuestion() {
   }
 
   function choose(answerIndex) {
-    if (locked || mine !== token) return;
+    if (!clocksOn || locked || mine !== token) return;
     const elapsed = performance.now() - started;
     if (elapsed >= ROUND_MS) return;
     locked = true;
@@ -311,17 +353,29 @@ function showQuestion() {
     raf = requestAnimationFrame(frame);
   }
 
-  botTimer = setTimeout(() => {
-    if (mine !== token || botDone) return;
-    botDone = true;
-    const gained = pointsFor(plan.elapsedMs, plan.correct, bonus);
-    opp += gained;
-    oppState.textContent = plan.correct ? `+${gained}` : "Miss";
-    paintScores("opp");
-    maybeAdvance();
-  }, plan.elapsedMs);
+  function beginClocks() {
+    if (mine !== token || clocksOn) return;
+    clocksOn = true;
+    buttons.forEach((button) => { button.disabled = false; });
+    started = performance.now();
+    raf = requestAnimationFrame(frame);
+    botTimer = setTimeout(() => {
+      if (mine !== token || botDone) return;
+      botDone = true;
+      const gained = pointsFor(plan.elapsedMs, plan.correct, bonus);
+      opp += gained;
+      oppState.textContent = plan.correct ? `+${gained}` : "Miss";
+      paintScores("opp");
+      maybeAdvance();
+    }, plan.elapsedMs);
+  }
 
-  raf = requestAnimationFrame(frame);
+  requestAnimationFrame(() => {
+    if (mine !== token) return;
+    play.classList.add("is-shown");
+    if (MOVE_MS === 0) beginClocks();
+    else advanceTimer = setTimeout(beginClocks, MOVE_MS);
+  });
 
   onKey = (event) => {
     if (mine !== token) return;
