@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { FLAG_IDS, flagSvg } from "../js/flags.js";
 
 const bank = JSON.parse(readFileSync(new URL("../data/questions.json", import.meta.url), "utf8"));
-const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry", "Football", "Tennis", "History", "Capitals", "Space", "Music"];
+const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry", "Football", "Tennis", "History", "Capitals", "Space", "Music", "Human Body", "Inventions", "Animals", "Languages", "World Landmarks", "Food & Drink", "Physics", "Basketball"];
 let failed = 0;
-const t = (name, cond) => {
-  console.log(`${cond ? "PASS" : "FAIL"}  ${name}`);
+const t = (name, cond, extra = "") => {
+  console.log(`${cond ? "PASS" : "FAIL"}  ${name}${!cond && extra ? "  " + extra : ""}`);
   if (!cond) failed += 1;
 };
 
@@ -32,6 +32,15 @@ const known = {
 
 for (const topic of bank.topics) {
   t(`${topic.name} has 30 or more questions`, topic.questions.length >= 30);
+  const levels = { easy: 0, medium: 0, hard: 0 };
+  for (const item of topic.questions) {
+    if (levels[item.difficulty] != null) levels[item.difficulty] += 1;
+  }
+  t(
+    `${topic.name} has enough of each difficulty`,
+    levels.easy >= 3 && levels.medium >= 2 && levels.hard >= 2,
+    JSON.stringify(levels),
+  );
   const seen = new Set();
   for (const item of topic.questions) {
     const answers = item.answers || [];

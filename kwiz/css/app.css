@@ -203,6 +203,31 @@ body::before {
   gap: 8px;
   overflow: hidden;
 }
+.is-enter { opacity: 0; transform: translateY(8px); }
+.is-enter.is-shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.is-leave {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.count-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.count-num {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  font-size: clamp(96px, 28vw, 168px);
+  color: var(--ink);
+}
 .result { display: grid; gap: 14px; align-content: start; overflow: hidden; }
 .board, .timer-row, .answers, .feedback { flex: none; }
 .board {
@@ -441,7 +466,7 @@ body::before {
   top: 0;
   bottom: 0;
   width: 6px;
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
 }
 .rail.you { left: 0; }
 .rail.opp { right: 0; }
@@ -451,10 +476,9 @@ body::before {
   right: 0;
   bottom: 0;
   height: 0%;
-  background: var(--ball);
+  background: var(--ink);
   transition: height 320ms ease;
 }
-.rail.opp i { opacity: 0.72; }
 
 .picker {
   width: min(440px, 100%);
@@ -599,7 +623,6 @@ html[data-theme="light"] .ad-slot {
   color: var(--faint);
 }
 html[data-theme="light"] .answer.wrong { color: #fff; }
-html[data-theme="light"] .rail { background: rgba(20, 40, 28, 0.06); }
 html[data-theme="light"] .topic-select {
   background-color: var(--card);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a6156' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
