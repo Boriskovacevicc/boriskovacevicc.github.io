@@ -2,14 +2,14 @@ import { readFileSync } from "node:fs";
 import { FLAG_IDS, flagSvg } from "../js/flags.js";
 
 const bank = JSON.parse(readFileSync(new URL("../data/questions.json", import.meta.url), "utf8"));
-const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry"];
+const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry", "Football", "Tennis", "History", "Capitals", "Space", "Music"];
 let failed = 0;
 const t = (name, cond) => {
   console.log(`${cond ? "PASS" : "FAIL"}  ${name}`);
   if (!cond) failed += 1;
 };
 
-t("six topics in order", bank.topics.map((topic) => topic.name).join("|") === names.join("|"));
+t("topics stay in order", bank.topics.map((topic) => topic.name).join("|") === names.join("|"));
 
 const known = {
   "What is 7 × 8?": "56",

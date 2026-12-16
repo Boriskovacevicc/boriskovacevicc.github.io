@@ -14,6 +14,27 @@ const view = document.getElementById("view");
 const brandSub = document.getElementById("brand-sub");
 const hub = document.getElementById("hub");
 const themeBtn = document.getElementById("theme");
+const rails = document.getElementById("rails");
+const railYou = document.getElementById("rail-you");
+const railOpp = document.getElementById("rail-opp");
+const MAX_SCORE = 160;
+
+function syncViewport() {
+  const vv = window.visualViewport;
+  const height = vv ? vv.height : window.innerHeight;
+  const top = vv ? vv.offsetTop : 0;
+  document.documentElement.style.setProperty("--app-h", `${Math.round(height)}px`);
+  document.documentElement.style.setProperty("--app-top", `${Math.round(top)}px`);
+}
+syncViewport();
+window.visualViewport?.addEventListener("resize", syncViewport);
+window.visualViewport?.addEventListener("scroll", syncViewport);
+window.addEventListener("resize", syncViewport);
+
+function setRailHeights() {
+  railYou.style.height = `${Math.min(100, (you / MAX_SCORE) * 100)}%`;
+  railOpp.style.height = `${Math.min(100, (opp / MAX_SCORE) * 100)}%`;
+}
 
 let bank = null;
 let topic = null;
@@ -83,21 +104,32 @@ function showHome() {
   clearClocks();
   phase = "home";
   token += 1;
+  document.documentElement.classList.remove("playing");
+  rails.hidden = true;
+  setRailHeights();
   brandSub.textContent = "Pick a topic";
   hub.hidden = false;
   view.replaceChildren();
   const hero = el("section", "hero");
   hero.innerHTML = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path fill="#15200c" d="M11.2 8.4h3.2v5.6l4.8-5.6h3.5l-5.8 6.5 6.2 8.3h-3.6l-4.9-6.8v6.8h-3.4z"/></svg>`;
   hero.append(el("h1", null, "Kwiz"), el("p", null, "Seven questions. Beat the clock."));
-  const grid = el("div", "topics");
-  bank.topics.forEach((item, i) => {
-    const button = el("button", "topic");
-    button.type = "button";
-    button.append(el("span", "topic-k", String(i + 1).padStart(2, "0")), el("b", null, item.name), el("span", null, item.blurb));
-    button.addEventListener("click", () => startMatch(item));
-    grid.append(button);
+  const picker = el("div", "picker");
+  const select = el("select", "topic-select");
+  select.id = "topic-select";
+  select.setAttribute("aria-label", "Topic");
+  bank.topics.forEach((item) => {
+    const option = el("option", null, item.name);
+    option.value = item.id;
+    select.append(option);
   });
-  view.append(hero, grid);
+  const start = el("button", "go", "Start");
+  start.type = "button";
+  start.addEventListener("click", () => {
+    const item = bank.topics.find((topicItem) => topicItem.id === select.value);
+    if (item) startMatch(item);
+  });
+  picker.append(select, start);
+  view.append(hero, picker);
 }
 
 function deal(item) {
@@ -117,6 +149,9 @@ function startMatch(item, sameBot) {
   you = 0;
   opp = 0;
   phase = "play";
+  document.documentElement.classList.add("playing");
+  rails.hidden = false;
+  setRailHeights();
   hub.hidden = true;
   brandSub.textContent = item.name;
   showQuestion();
@@ -203,6 +238,7 @@ function showQuestion() {
   function paintScores(which) {
     youScore.textContent = String(you);
     oppScore.textContent = String(opp);
+    setRailHeights();
     const node = which === "you" ? youScore : oppScore;
     node.classList.remove("pop");
     void node.offsetWidth;
@@ -298,6 +334,9 @@ function showQuestion() {
 function showResult() {
   clearClocks();
   phase = "result";
+  document.documentElement.classList.add("playing");
+  rails.hidden = false;
+  setRailHeights();
   hub.hidden = false;
   brandSub.textContent = topic.name;
   const outcome = you > opp ? "You win" : you < opp ? "You lose" : "Draw";

@@ -5597,6 +5597,2586 @@
           ]
         }
       ]
+    },
+    {
+      "id": "football",
+      "name": "Football",
+      "blurb": "The world game",
+      "questions": [
+        {
+          "q": "How many players does one team have on the pitch, including the goalkeeper?",
+          "answers": [
+            "11",
+            "10",
+            "9",
+            "7"
+          ]
+        },
+        {
+          "q": "How many minutes of normal time are in a football match, excluding stoppage time?",
+          "answers": [
+            "90",
+            "80",
+            "60",
+            "45"
+          ]
+        },
+        {
+          "q": "How many minutes is each half, before stoppage time?",
+          "answers": [
+            "45",
+            "40",
+            "30",
+            "35"
+          ]
+        },
+        {
+          "q": "In modern league football, how many points is a win worth?",
+          "answers": [
+            "3",
+            "2",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "q": "In modern league football, how many points is a draw worth?",
+          "answers": [
+            "1",
+            "0",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "q": "What colour card is shown for a caution?",
+          "answers": [
+            "Yellow",
+            "Red",
+            "Green",
+            "Blue"
+          ]
+        },
+        {
+          "q": "What colour card means a player is sent off?",
+          "answers": [
+            "Red",
+            "Yellow",
+            "Black",
+            "White"
+          ]
+        },
+        {
+          "q": "How many yellow cards in one match lead to a sending-off?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "q": "Which country won the 2014 men's FIFA World Cup?",
+          "answers": [
+            "Germany",
+            "Argentina",
+            "Brazil",
+            "Spain"
+          ]
+        },
+        {
+          "q": "Which country won the 2018 men's FIFA World Cup?",
+          "answers": [
+            "France",
+            "Croatia",
+            "Belgium",
+            "Brazil"
+          ]
+        },
+        {
+          "q": "Which country won the 2022 men's FIFA World Cup?",
+          "answers": [
+            "Argentina",
+            "France",
+            "Brazil",
+            "Italy"
+          ]
+        },
+        {
+          "q": "The men's FIFA World Cup is normally held every how many years?",
+          "answers": [
+            "4",
+            "2",
+            "3",
+            "5"
+          ]
+        },
+        {
+          "q": "A full-size goal is how many yards wide?",
+          "answers": [
+            "8",
+            "6",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "q": "A full-size goal is how many feet high?",
+          "answers": [
+            "8",
+            "6",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "q": "A penalty kick is taken from how many yards?",
+          "answers": [
+            "12",
+            "6",
+            "18",
+            "10"
+          ]
+        },
+        {
+          "q": "Who may handle the ball inside their own penalty area?",
+          "answers": [
+            "The goalkeeper",
+            "Any defender",
+            "The captain",
+            "The referee"
+          ]
+        },
+        {
+          "q": "A throw-in is awarded when the whole ball crosses which line?",
+          "answers": [
+            "The touchline",
+            "The goal line",
+            "The halfway line",
+            "The penalty arc"
+          ]
+        },
+        {
+          "q": "A goal is scored when the whole ball crosses which line?",
+          "answers": [
+            "The goal line",
+            "The touchline",
+            "The halfway line",
+            "The six-yard line"
+          ]
+        },
+        {
+          "q": "Three goals by one player in a match is called a what?",
+          "answers": [
+            "Hat-trick",
+            "Brace",
+            "Clean sheet",
+            "Nutmeg"
+          ]
+        },
+        {
+          "q": "Which club plays its home matches at Anfield?",
+          "answers": [
+            "Liverpool",
+            "Everton",
+            "Chelsea",
+            "Arsenal"
+          ]
+        },
+        {
+          "q": "The Santiago Bernabéu is the home of which club?",
+          "answers": [
+            "Real Madrid",
+            "Barcelona",
+            "Atlético Madrid",
+            "Sevilla"
+          ]
+        },
+        {
+          "q": "Camp Nou is the stadium of which club?",
+          "answers": [
+            "Barcelona",
+            "Real Madrid",
+            "Valencia",
+            "Porto"
+          ]
+        },
+        {
+          "q": "In the first round of a penalty shoot-out, how many kicks does each team take?",
+          "answers": [
+            "5",
+            "3",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "q": "Extra time, excluding stoppage time, adds how many minutes?",
+          "answers": [
+            "30",
+            "15",
+            "20",
+            "45"
+          ]
+        },
+        {
+          "q": "What is Lionel Messi's nationality?",
+          "answers": [
+            "Argentine",
+            "Spanish",
+            "Brazilian",
+            "Portuguese"
+          ]
+        },
+        {
+          "q": "What is Cristiano Ronaldo's nationality?",
+          "answers": [
+            "Portuguese",
+            "Spanish",
+            "Brazilian",
+            "Italian"
+          ]
+        },
+        {
+          "q": "Which country hosted the 2014 men's FIFA World Cup?",
+          "answers": [
+            "Brazil",
+            "Germany",
+            "South Africa",
+            "Russia"
+          ]
+        },
+        {
+          "q": "How many halves are in a standard football match?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ]
+        },
+        {
+          "q": "After winning it for the third time in 1970, which country kept the Jules Rimet Trophy?",
+          "answers": [
+            "Brazil",
+            "Italy",
+            "Germany",
+            "Uruguay"
+          ]
+        },
+        {
+          "q": "San Siro is in which city?",
+          "answers": [
+            "Milan",
+            "Rome",
+            "Turin",
+            "Naples"
+          ]
+        },
+        {
+          "q": "UEFA is the football body for which continent?",
+          "answers": [
+            "Europe",
+            "South America",
+            "Africa",
+            "Asia"
+          ]
+        },
+        {
+          "q": "Which body organises the men's FIFA World Cup?",
+          "answers": [
+            "FIFA",
+            "UEFA",
+            "IOC",
+            "CONMEBOL"
+          ]
+        },
+        {
+          "q": "A field player may legally play the ball with which of these?",
+          "answers": [
+            "Their head",
+            "Their hand",
+            "Their arm",
+            "A glove"
+          ]
+        },
+        {
+          "q": "Wembley Stadium is in which city?",
+          "answers": [
+            "London",
+            "Manchester",
+            "Liverpool",
+            "Birmingham"
+          ]
+        },
+        {
+          "q": "The Maracanã stadium is in which city?",
+          "answers": [
+            "Rio de Janeiro",
+            "São Paulo",
+            "Buenos Aires",
+            "Lisbon"
+          ]
+        },
+        {
+          "q": "Old Trafford is the home ground of which club?",
+          "answers": [
+            "Manchester United",
+            "Manchester City",
+            "Liverpool",
+            "Leeds"
+          ]
+        },
+        {
+          "q": "A team that concedes no goals is said to have kept a what?",
+          "answers": [
+            "Clean sheet",
+            "Hat-trick",
+            "Brace",
+            "Offside"
+          ]
+        },
+        {
+          "q": "In a 4-4-2 formation, how many forwards are there?",
+          "answers": [
+            "2",
+            "4",
+            "1",
+            "3"
+          ]
+        },
+        {
+          "q": "Which shirt number is traditionally worn by the goalkeeper?",
+          "answers": [
+            "1",
+            "9",
+            "10",
+            "7"
+          ]
+        },
+        {
+          "q": "Playing the ball through an opponent's legs is called a what?",
+          "answers": [
+            "Nutmeg",
+            "Volley",
+            "Header",
+            "Throw-in"
+          ]
+        },
+        {
+          "q": "The Copa América is a competition for national teams from which region?",
+          "answers": [
+            "South America",
+            "Europe",
+            "Africa",
+            "Asia"
+          ]
+        },
+        {
+          "q": "A throw-in must be taken with how many hands?",
+          "answers": [
+            "2",
+            "1",
+            "Either one",
+            "No hands"
+          ]
+        },
+        {
+          "q": "A player who is sent off can be replaced by a substitute. Is that allowed?",
+          "answers": [
+            "No",
+            "Yes, always",
+            "Only in extra time",
+            "Only the goalkeeper"
+          ]
+        },
+        {
+          "q": "If one player is sent off, how many of that team remain on the pitch?",
+          "answers": [
+            "10",
+            "11",
+            "9",
+            "8"
+          ]
+        },
+        {
+          "q": "The penalty area is often called the how-many-yard box?",
+          "answers": [
+            "18-yard box",
+            "6-yard box",
+            "12-yard box",
+            "10-yard box"
+          ]
+        },
+        {
+          "q": "A corner kick is taken from which part of the pitch?",
+          "answers": [
+            "The corner arc",
+            "The centre spot",
+            "The penalty spot",
+            "The halfway line"
+          ]
+        },
+        {
+          "q": "Stoppage time added by the referee is also called what?",
+          "answers": [
+            "Injury time",
+            "Extra time",
+            "Half-time",
+            "Golden goal"
+          ]
+        },
+        {
+          "q": "Since 1992, a goalkeeper may not pick up a deliberate back-pass from a teammate's what?",
+          "answers": [
+            "Foot",
+            "Head",
+            "Chest",
+            "Knee"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "blurb": "Slams, scores and surfaces",
+      "questions": [
+        {
+          "q": "How many Grand Slam tournaments are played each year?",
+          "answers": [
+            "4",
+            "3",
+            "5",
+            "2"
+          ]
+        },
+        {
+          "q": "In tennis, a score of zero is called what?",
+          "answers": [
+            "Love",
+            "Nil",
+            "Duck",
+            "Deuce"
+          ]
+        },
+        {
+          "q": "What comes after 30 in a tennis game?",
+          "answers": [
+            "40",
+            "45",
+            "50",
+            "Game"
+          ]
+        },
+        {
+          "q": "A score of 40–40 is called what?",
+          "answers": [
+            "Deuce",
+            "Advantage",
+            "Love-all",
+            "Set point"
+          ]
+        },
+        {
+          "q": "Which Grand Slam is played on clay?",
+          "answers": [
+            "The French Open",
+            "Wimbledon",
+            "The US Open",
+            "The Australian Open"
+          ]
+        },
+        {
+          "q": "Which Grand Slam is played on grass?",
+          "answers": [
+            "Wimbledon",
+            "The French Open",
+            "The US Open",
+            "The Australian Open"
+          ]
+        },
+        {
+          "q": "The US Open is played on which surface?",
+          "answers": [
+            "Hard",
+            "Clay",
+            "Grass",
+            "Carpet"
+          ]
+        },
+        {
+          "q": "The Australian Open is played on which surface?",
+          "answers": [
+            "Hard",
+            "Clay",
+            "Grass",
+            "Wood"
+          ]
+        },
+        {
+          "q": "The Australian Open is held in which city?",
+          "answers": [
+            "Melbourne",
+            "Sydney",
+            "Canberra",
+            "Perth"
+          ]
+        },
+        {
+          "q": "Wimbledon is held in which city?",
+          "answers": [
+            "London",
+            "Manchester",
+            "Birmingham",
+            "Oxford"
+          ]
+        },
+        {
+          "q": "The French Open is held in which city?",
+          "answers": [
+            "Paris",
+            "Lyon",
+            "Nice",
+            "Marseille"
+          ]
+        },
+        {
+          "q": "The US Open tennis tournament is held in which city?",
+          "answers": [
+            "New York",
+            "Los Angeles",
+            "Miami",
+            "Chicago"
+          ]
+        },
+        {
+          "q": "How many players are on court in a doubles match?",
+          "answers": [
+            "4",
+            "2",
+            "6",
+            "8"
+          ]
+        },
+        {
+          "q": "A set won 6–0 is often called a what?",
+          "answers": [
+            "Bagel",
+            "Duck",
+            "Shutout",
+            "Love set"
+          ]
+        },
+        {
+          "q": "A score of 6–0 6–0 is often called a what?",
+          "answers": [
+            "Double bagel",
+            "Single bagel",
+            "Golden set",
+            "Let"
+          ]
+        },
+        {
+          "q": "A standard set reaches a tie-break at what score?",
+          "answers": [
+            "6–6",
+            "5–5",
+            "7–7",
+            "4–4"
+          ]
+        },
+        {
+          "q": "A standard set tie-break is first to how many points?",
+          "answers": [
+            "7",
+            "10",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "q": "How many sets must be won to take a women's singles match at Wimbledon?",
+          "answers": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "q": "How many sets must be won to take a men's singles match at the Australian Open?",
+          "answers": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "q": "A legal serve the receiver does not touch is called a what?",
+          "answers": [
+            "Ace",
+            "Let",
+            "Fault",
+            "Lob"
+          ]
+        },
+        {
+          "q": "A serve that clips the net and still lands in is a what?",
+          "answers": [
+            "Let",
+            "Ace",
+            "Fault",
+            "Deuce"
+          ]
+        },
+        {
+          "q": "A ball that lands on the line is what?",
+          "answers": [
+            "In",
+            "Out",
+            "A let",
+            "A fault"
+          ]
+        },
+        {
+          "q": "How many service boxes are on a tennis court?",
+          "answers": [
+            "4",
+            "2",
+            "6",
+            "8"
+          ]
+        },
+        {
+          "q": "The tennis net is how many feet high at the centre?",
+          "answers": [
+            "3",
+            "4",
+            "2",
+            "6"
+          ]
+        },
+        {
+          "q": "A singles court is how many feet wide?",
+          "answers": [
+            "27",
+            "36",
+            "78",
+            "21"
+          ]
+        },
+        {
+          "q": "A tennis court is how many feet long, baseline to baseline?",
+          "answers": [
+            "78",
+            "27",
+            "36",
+            "60"
+          ]
+        },
+        {
+          "q": "Which of these is not a Grand Slam?",
+          "answers": [
+            "Indian Wells",
+            "Wimbledon",
+            "The French Open",
+            "The US Open"
+          ]
+        },
+        {
+          "q": "Rafael Nadal is from which country?",
+          "answers": [
+            "Spain",
+            "Italy",
+            "Argentina",
+            "Brazil"
+          ]
+        },
+        {
+          "q": "Roger Federer is from which country?",
+          "answers": [
+            "Switzerland",
+            "Austria",
+            "Germany",
+            "Sweden"
+          ]
+        },
+        {
+          "q": "Novak Djokovic is from which country?",
+          "answers": [
+            "Serbia",
+            "Croatia",
+            "Slovenia",
+            "Montenegro"
+          ]
+        },
+        {
+          "q": "Serena Williams is from which country?",
+          "answers": [
+            "United States",
+            "France",
+            "Canada",
+            "Australia"
+          ]
+        },
+        {
+          "q": "Which fruit is traditionally served with cream at Wimbledon?",
+          "answers": [
+            "Strawberries",
+            "Raspberries",
+            "Cherries",
+            "Peaches"
+          ]
+        },
+        {
+          "q": "A soft shot that drops just over the net is called a what?",
+          "answers": [
+            "Drop shot",
+            "Lob",
+            "Smash",
+            "Volley"
+          ]
+        },
+        {
+          "q": "Hitting the ball before it bounces is called a what?",
+          "answers": [
+            "Volley",
+            "Slice",
+            "Drop shot",
+            "Let"
+          ]
+        },
+        {
+          "q": "An overhead shot hit like a serve is called a what?",
+          "answers": [
+            "Smash",
+            "Lob",
+            "Chip",
+            "Drop shot"
+          ]
+        },
+        {
+          "q": "A high defensive shot is called a what?",
+          "answers": [
+            "Lob",
+            "Smash",
+            "Volley",
+            "Ace"
+          ]
+        },
+        {
+          "q": "Winning the game against the server is called a what?",
+          "answers": [
+            "Break",
+            "Hold",
+            "Ace",
+            "Let"
+          ]
+        },
+        {
+          "q": "The receiver must let the serve bounce how many times?",
+          "answers": [
+            "Once",
+            "Twice",
+            "Not at all",
+            "Three times"
+          ]
+        },
+        {
+          "q": "Rod Laver's calendar-year Grand Slam in the Open Era was in which year?",
+          "answers": [
+            "1969",
+            "1962",
+            "1970",
+            "1988"
+          ]
+        },
+        {
+          "q": "Steffi Graf's calendar-year Golden Slam was in which year?",
+          "answers": [
+            "1988",
+            "1987",
+            "1992",
+            "1969"
+          ]
+        },
+        {
+          "q": "The Davis Cup is an international team event for whom?",
+          "answers": [
+            "Men",
+            "Women",
+            "Juniors only",
+            "Doubles only"
+          ]
+        },
+        {
+          "q": "The Billie Jean King Cup was formerly called what?",
+          "answers": [
+            "The Fed Cup",
+            "The Davis Cup",
+            "The Hopman Cup",
+            "The Wightman Cup"
+          ]
+        },
+        {
+          "q": "Which of these completed set scores is legal?",
+          "answers": [
+            "6–4",
+            "5–4",
+            "6–5",
+            "5–3"
+          ]
+        },
+        {
+          "q": "Which of these is a legal set score?",
+          "answers": [
+            "7–5",
+            "7–4",
+            "8–6",
+            "6–6"
+          ]
+        },
+        {
+          "q": "Queen's Club in London is played on which surface?",
+          "answers": [
+            "Grass",
+            "Clay",
+            "Hard",
+            "Carpet"
+          ]
+        },
+        {
+          "q": "The advantage to the server is called what?",
+          "answers": [
+            "Advantage in",
+            "Advantage out",
+            "Deuce",
+            "Break point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "blurb": "Events that stay settled",
+      "questions": [
+        {
+          "q": "In which year did the Battle of Hastings take place?",
+          "answers": [
+            "1066",
+            "1215",
+            "1415",
+            "1666"
+          ]
+        },
+        {
+          "q": "Who won the Battle of Hastings?",
+          "answers": [
+            "William of Normandy",
+            "Harold Godwinson",
+            "Julius Caesar",
+            "Napoleon"
+          ]
+        },
+        {
+          "q": "In which year did Columbus's voyage reach the Americas?",
+          "answers": [
+            "1492",
+            "1066",
+            "1776",
+            "1588"
+          ]
+        },
+        {
+          "q": "In which year was the United States Declaration of Independence adopted?",
+          "answers": [
+            "1776",
+            "1789",
+            "1492",
+            "1812"
+          ]
+        },
+        {
+          "q": "In which year did the French Revolution begin?",
+          "answers": [
+            "1789",
+            "1776",
+            "1815",
+            "1848"
+          ]
+        },
+        {
+          "q": "The First World War began in which year?",
+          "answers": [
+            "1914",
+            "1918",
+            "1939",
+            "1905"
+          ]
+        },
+        {
+          "q": "The First World War ended in which year?",
+          "answers": [
+            "1918",
+            "1914",
+            "1945",
+            "1939"
+          ]
+        },
+        {
+          "q": "The Second World War began in Europe in which year?",
+          "answers": [
+            "1939",
+            "1914",
+            "1941",
+            "1945"
+          ]
+        },
+        {
+          "q": "In which year did the Second World War end?",
+          "answers": [
+            "1945",
+            "1939",
+            "1918",
+            "1944"
+          ]
+        },
+        {
+          "q": "Apollo 11 landed people on the Moon in which year?",
+          "answers": [
+            "1969",
+            "1961",
+            "1957",
+            "1975"
+          ]
+        },
+        {
+          "q": "The Berlin Wall fell in which year?",
+          "answers": [
+            "1989",
+            "1961",
+            "1945",
+            "1991"
+          ]
+        },
+        {
+          "q": "Magna Carta was sealed in which year?",
+          "answers": [
+            "1215",
+            "1066",
+            "1415",
+            "1666"
+          ]
+        },
+        {
+          "q": "The Great Fire of London was in which year?",
+          "answers": [
+            "1666",
+            "1066",
+            "1215",
+            "1605"
+          ]
+        },
+        {
+          "q": "The Titanic sank in which year?",
+          "answers": [
+            "1912",
+            "1905",
+            "1918",
+            "1898"
+          ]
+        },
+        {
+          "q": "The ancient city of Pompeii was buried by which volcano?",
+          "answers": [
+            "Vesuvius",
+            "Etna",
+            "Krakatoa",
+            "Fuji"
+          ]
+        },
+        {
+          "q": "Pompeii was buried in which year AD?",
+          "answers": [
+            "79",
+            "44",
+            "476",
+            "1066"
+          ]
+        },
+        {
+          "q": "The Rosetta Stone was the key to reading which writing?",
+          "answers": [
+            "Egyptian hieroglyphs",
+            "Cuneiform",
+            "Runes",
+            "Linear B only"
+          ]
+        },
+        {
+          "q": "Who was the first person to travel into space?",
+          "answers": [
+            "Yuri Gagarin",
+            "Neil Armstrong",
+            "Buzz Aldrin",
+            "John Glenn"
+          ]
+        },
+        {
+          "q": "Yuri Gagarin flew in space in which year?",
+          "answers": [
+            "1961",
+            "1957",
+            "1969",
+            "1945"
+          ]
+        },
+        {
+          "q": "Who was the first person to walk on the Moon?",
+          "answers": [
+            "Neil Armstrong",
+            "Buzz Aldrin",
+            "Yuri Gagarin",
+            "Michael Collins"
+          ]
+        },
+        {
+          "q": "D-Day, the Allied landing in Normandy, was in which year?",
+          "answers": [
+            "1944",
+            "1940",
+            "1945",
+            "1918"
+          ]
+        },
+        {
+          "q": "Napoleon was finally defeated at which battle?",
+          "answers": [
+            "Waterloo",
+            "Trafalgar",
+            "Hastings",
+            "Agincourt"
+          ]
+        },
+        {
+          "q": "Waterloo was in which year?",
+          "answers": [
+            "1815",
+            "1789",
+            "1776",
+            "1914"
+          ]
+        },
+        {
+          "q": "The storming of the Bastille was in which year?",
+          "answers": [
+            "1789",
+            "1799",
+            "1776",
+            "1815"
+          ]
+        },
+        {
+          "q": "Who is credited with a movable-type printing press in Europe around 1440?",
+          "answers": [
+            "Johannes Gutenberg",
+            "Leonardo da Vinci",
+            "Isaac Newton",
+            "Galileo Galilei"
+          ]
+        },
+        {
+          "q": "The Industrial Revolution began in which country?",
+          "answers": [
+            "Britain",
+            "France",
+            "The United States",
+            "Germany"
+          ]
+        },
+        {
+          "q": "The American Civil War began in which year?",
+          "answers": [
+            "1861",
+            "1776",
+            "1812",
+            "1914"
+          ]
+        },
+        {
+          "q": "The 13th Amendment, abolishing slavery in the United States, was ratified in which year?",
+          "answers": [
+            "1865",
+            "1776",
+            "1861",
+            "1964"
+          ]
+        },
+        {
+          "q": "Martin Luther King Jr gave the 'I Have a Dream' speech in which year?",
+          "answers": [
+            "1963",
+            "1955",
+            "1968",
+            "1945"
+          ]
+        },
+        {
+          "q": "The Wright brothers' first powered flight was in which year?",
+          "answers": [
+            "1903",
+            "1896",
+            "1914",
+            "1927"
+          ]
+        },
+        {
+          "q": "India became independent in which year?",
+          "answers": [
+            "1947",
+            "1945",
+            "1950",
+            "1939"
+          ]
+        },
+        {
+          "q": "Nelson Mandela was released from prison in which year?",
+          "answers": [
+            "1990",
+            "1964",
+            "1976",
+            "1994"
+          ]
+        },
+        {
+          "q": "Constantinople fell to the Ottomans in which year?",
+          "answers": [
+            "1453",
+            "1492",
+            "1204",
+            "1683"
+          ]
+        },
+        {
+          "q": "The Hundred Years' War was fought between England and which country?",
+          "answers": [
+            "France",
+            "Spain",
+            "Germany",
+            "Scotland"
+          ]
+        },
+        {
+          "q": "The Cold War was mainly between the United States and which state?",
+          "answers": [
+            "The Soviet Union",
+            "China",
+            "Germany",
+            "Japan"
+          ]
+        },
+        {
+          "q": "The Holocaust was carried out by which regime?",
+          "answers": [
+            "Nazi Germany",
+            "The Roman Empire",
+            "The British Empire",
+            "Imperial Japan alone"
+          ]
+        },
+        {
+          "q": "Which three countries formed the main Axis powers in the Second World War?",
+          "answers": [
+            "Germany, Italy and Japan",
+            "Britain, France and the USA",
+            "The USA, the USSR and Britain",
+            "Spain, Portugal and Italy"
+          ]
+        },
+        {
+          "q": "Ancient Athenian government is an early example of what?",
+          "answers": [
+            "Democracy",
+            "Feudalism",
+            "A caliphate",
+            "Apartheid"
+          ]
+        },
+        {
+          "q": "The Inca Empire was based in which present-day country?",
+          "answers": [
+            "Peru",
+            "Mexico",
+            "Egypt",
+            "India"
+          ]
+        },
+        {
+          "q": "The Aztec capital Tenochtitlan stood where which city is now?",
+          "answers": [
+            "Mexico City",
+            "Lima",
+            "Cusco",
+            "Madrid"
+          ]
+        },
+        {
+          "q": "Vikings came from which region?",
+          "answers": [
+            "Scandinavia",
+            "North Africa",
+            "The Balkans",
+            "Iberia"
+          ]
+        },
+        {
+          "q": "The Black Death that reached Europe in the 14th century was which disease?",
+          "answers": [
+            "Plague",
+            "Smallpox",
+            "Cholera",
+            "Influenza"
+          ]
+        },
+        {
+          "q": "Alexander Fleming discovered penicillin in which year?",
+          "answers": [
+            "1928",
+            "1895",
+            "1945",
+            "1865"
+          ]
+        },
+        {
+          "q": "Who painted the ceiling of the Sistine Chapel?",
+          "answers": [
+            "Michelangelo",
+            "Leonardo da Vinci",
+            "Raphael",
+            "Donatello"
+          ]
+        },
+        {
+          "q": "Leonardo da Vinci painted which famous portrait?",
+          "answers": [
+            "The Mona Lisa",
+            "The Starry Night",
+            "The Scream",
+            "Guernica"
+          ]
+        },
+        {
+          "q": "Cleopatra was a queen of which land?",
+          "answers": [
+            "Egypt",
+            "Rome",
+            "Persia",
+            "Greece"
+          ]
+        },
+        {
+          "q": "The Silk Road linked China with which sea?",
+          "answers": [
+            "The Mediterranean",
+            "The Caribbean",
+            "The Baltic",
+            "The Coral Sea"
+          ]
+        },
+        {
+          "q": "The first modern Olympic Games were held in which city in 1896?",
+          "answers": [
+            "Athens",
+            "Paris",
+            "London",
+            "Rome"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capitals",
+      "name": "Capitals",
+      "blurb": "Name the city",
+      "questions": [
+        {
+          "q": "What is the capital of France?",
+          "answers": [
+            "Paris",
+            "Lyon",
+            "Marseille",
+            "Nice"
+          ]
+        },
+        {
+          "q": "What is the capital of Japan?",
+          "answers": [
+            "Tokyo",
+            "Osaka",
+            "Kyoto",
+            "Hiroshima"
+          ]
+        },
+        {
+          "q": "What is the capital of Canada?",
+          "answers": [
+            "Ottawa",
+            "Toronto",
+            "Vancouver",
+            "Montreal"
+          ]
+        },
+        {
+          "q": "What is the capital of Australia?",
+          "answers": [
+            "Canberra",
+            "Sydney",
+            "Melbourne",
+            "Perth"
+          ]
+        },
+        {
+          "q": "What is the capital of Brazil?",
+          "answers": [
+            "Brasília",
+            "Rio de Janeiro",
+            "São Paulo",
+            "Salvador"
+          ]
+        },
+        {
+          "q": "What is the capital of Turkey?",
+          "answers": [
+            "Ankara",
+            "Istanbul",
+            "Izmir",
+            "Antalya"
+          ]
+        },
+        {
+          "q": "What is the capital of New Zealand?",
+          "answers": [
+            "Wellington",
+            "Auckland",
+            "Christchurch",
+            "Queenstown"
+          ]
+        },
+        {
+          "q": "What is the capital of Morocco?",
+          "answers": [
+            "Rabat",
+            "Casablanca",
+            "Marrakesh",
+            "Fez"
+          ]
+        },
+        {
+          "q": "What is the capital of the United States?",
+          "answers": [
+            "Washington, D.C.",
+            "New York",
+            "Los Angeles",
+            "Chicago"
+          ]
+        },
+        {
+          "q": "What is the capital of the Netherlands?",
+          "answers": [
+            "Amsterdam",
+            "The Hague",
+            "Rotterdam",
+            "Utrecht"
+          ]
+        },
+        {
+          "q": "Which city is the seat of the Swiss federal government?",
+          "answers": [
+            "Bern",
+            "Zurich",
+            "Geneva",
+            "Lausanne"
+          ]
+        },
+        {
+          "q": "What is the capital of India?",
+          "answers": [
+            "New Delhi",
+            "Mumbai",
+            "Kolkata",
+            "Chennai"
+          ]
+        },
+        {
+          "q": "What is the capital of China?",
+          "answers": [
+            "Beijing",
+            "Shanghai",
+            "Hong Kong",
+            "Guangzhou"
+          ]
+        },
+        {
+          "q": "What is the capital of Egypt?",
+          "answers": [
+            "Cairo",
+            "Alexandria",
+            "Luxor",
+            "Giza"
+          ]
+        },
+        {
+          "q": "What is the capital of Italy?",
+          "answers": [
+            "Rome",
+            "Milan",
+            "Venice",
+            "Naples"
+          ]
+        },
+        {
+          "q": "What is the capital of Spain?",
+          "answers": [
+            "Madrid",
+            "Barcelona",
+            "Seville",
+            "Valencia"
+          ]
+        },
+        {
+          "q": "What is the capital of Germany?",
+          "answers": [
+            "Berlin",
+            "Munich",
+            "Hamburg",
+            "Frankfurt"
+          ]
+        },
+        {
+          "q": "What is the capital of Portugal?",
+          "answers": [
+            "Lisbon",
+            "Porto",
+            "Faro",
+            "Coimbra"
+          ]
+        },
+        {
+          "q": "What is the capital of Greece?",
+          "answers": [
+            "Athens",
+            "Thessaloniki",
+            "Sparta",
+            "Rhodes"
+          ]
+        },
+        {
+          "q": "What is the capital of Poland?",
+          "answers": [
+            "Warsaw",
+            "Krakow",
+            "Gdansk",
+            "Wroclaw"
+          ]
+        },
+        {
+          "q": "What is the capital of Sweden?",
+          "answers": [
+            "Stockholm",
+            "Gothenburg",
+            "Malmö",
+            "Oslo"
+          ]
+        },
+        {
+          "q": "What is the capital of Norway?",
+          "answers": [
+            "Oslo",
+            "Bergen",
+            "Trondheim",
+            "Stockholm"
+          ]
+        },
+        {
+          "q": "What is the capital of Denmark?",
+          "answers": [
+            "Copenhagen",
+            "Aarhus",
+            "Oslo",
+            "Malmö"
+          ]
+        },
+        {
+          "q": "What is the capital of Finland?",
+          "answers": [
+            "Helsinki",
+            "Tampere",
+            "Turku",
+            "Tallinn"
+          ]
+        },
+        {
+          "q": "What is the capital of Ireland?",
+          "answers": [
+            "Dublin",
+            "Cork",
+            "Galway",
+            "Belfast"
+          ]
+        },
+        {
+          "q": "What is the capital of Austria?",
+          "answers": [
+            "Vienna",
+            "Salzburg",
+            "Graz",
+            "Innsbruck"
+          ]
+        },
+        {
+          "q": "What is the capital of Hungary?",
+          "answers": [
+            "Budapest",
+            "Vienna",
+            "Prague",
+            "Bucharest"
+          ]
+        },
+        {
+          "q": "What is the capital of Czechia?",
+          "answers": [
+            "Prague",
+            "Brno",
+            "Bratislava",
+            "Vienna"
+          ]
+        },
+        {
+          "q": "What is the capital of Croatia?",
+          "answers": [
+            "Zagreb",
+            "Split",
+            "Dubrovnik",
+            "Belgrade"
+          ]
+        },
+        {
+          "q": "What is the capital of Serbia?",
+          "answers": [
+            "Belgrade",
+            "Novi Sad",
+            "Niš",
+            "Zagreb"
+          ]
+        },
+        {
+          "q": "What is the capital of Romania?",
+          "answers": [
+            "Bucharest",
+            "Sofia",
+            "Budapest",
+            "Belgrade"
+          ]
+        },
+        {
+          "q": "What is the capital of Bulgaria?",
+          "answers": [
+            "Sofia",
+            "Bucharest",
+            "Athens",
+            "Belgrade"
+          ]
+        },
+        {
+          "q": "What is the capital of Belgium?",
+          "answers": [
+            "Brussels",
+            "Antwerp",
+            "Bruges",
+            "Amsterdam"
+          ]
+        },
+        {
+          "q": "What is the capital of Argentina?",
+          "answers": [
+            "Buenos Aires",
+            "Córdoba",
+            "Rosario",
+            "Santiago"
+          ]
+        },
+        {
+          "q": "What is the capital of Chile?",
+          "answers": [
+            "Santiago",
+            "Valparaíso",
+            "Buenos Aires",
+            "Lima"
+          ]
+        },
+        {
+          "q": "What is the capital of Peru?",
+          "answers": [
+            "Lima",
+            "Cusco",
+            "Quito",
+            "Bogotá"
+          ]
+        },
+        {
+          "q": "What is the capital of Colombia?",
+          "answers": [
+            "Bogotá",
+            "Medellín",
+            "Lima",
+            "Caracas"
+          ]
+        },
+        {
+          "q": "What is the capital of Mexico?",
+          "answers": [
+            "Mexico City",
+            "Guadalajara",
+            "Cancún",
+            "Monterrey"
+          ]
+        },
+        {
+          "q": "What is the capital of South Korea?",
+          "answers": [
+            "Seoul",
+            "Busan",
+            "Pyongyang",
+            "Tokyo"
+          ]
+        },
+        {
+          "q": "What is the capital of Thailand?",
+          "answers": [
+            "Bangkok",
+            "Chiang Mai",
+            "Phuket",
+            "Hanoi"
+          ]
+        },
+        {
+          "q": "What is the capital of Vietnam?",
+          "answers": [
+            "Hanoi",
+            "Ho Chi Minh City",
+            "Bangkok",
+            "Phnom Penh"
+          ]
+        },
+        {
+          "q": "What is the capital of Kenya?",
+          "answers": [
+            "Nairobi",
+            "Mombasa",
+            "Kampala",
+            "Addis Ababa"
+          ]
+        },
+        {
+          "q": "What is the capital of Nigeria?",
+          "answers": [
+            "Abuja",
+            "Lagos",
+            "Kano",
+            "Accra"
+          ]
+        },
+        {
+          "q": "What is the capital of Uruguay?",
+          "answers": [
+            "Montevideo",
+            "Buenos Aires",
+            "Asunción",
+            "Santiago"
+          ]
+        },
+        {
+          "q": "What is the capital of Scotland?",
+          "answers": [
+            "Edinburgh",
+            "Glasgow",
+            "Aberdeen",
+            "Dundee"
+          ]
+        },
+        {
+          "q": "What is the capital of Wales?",
+          "answers": [
+            "Cardiff",
+            "Swansea",
+            "Newport",
+            "Belfast"
+          ]
+        },
+        {
+          "q": "What is the capital of Iceland?",
+          "answers": [
+            "Reykjavík",
+            "Oslo",
+            "Helsinki",
+            "Copenhagen"
+          ]
+        },
+        {
+          "q": "What is the capital of Cuba?",
+          "answers": [
+            "Havana",
+            "Kingston",
+            "San Juan",
+            "Nassau"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "blurb": "Planets, moons and orbits",
+      "questions": [
+        {
+          "q": "How many planets are in the Solar System?",
+          "answers": [
+            "8",
+            "9",
+            "7",
+            "10"
+          ]
+        },
+        {
+          "q": "Which planet is closest to the Sun?",
+          "answers": [
+            "Mercury",
+            "Venus",
+            "Earth",
+            "Mars"
+          ]
+        },
+        {
+          "q": "Which planet is known as the Red Planet?",
+          "answers": [
+            "Mars",
+            "Venus",
+            "Jupiter",
+            "Mercury"
+          ]
+        },
+        {
+          "q": "Which is the largest planet in the Solar System?",
+          "answers": [
+            "Jupiter",
+            "Saturn",
+            "Neptune",
+            "Earth"
+          ]
+        },
+        {
+          "q": "Which planet is famous for its bright rings?",
+          "answers": [
+            "Saturn",
+            "Mars",
+            "Venus",
+            "Mercury"
+          ]
+        },
+        {
+          "q": "Which planet is farthest from the Sun?",
+          "answers": [
+            "Neptune",
+            "Uranus",
+            "Saturn",
+            "Pluto"
+          ]
+        },
+        {
+          "q": "The Great Red Spot is on which planet?",
+          "answers": [
+            "Jupiter",
+            "Mars",
+            "Saturn",
+            "Neptune"
+          ]
+        },
+        {
+          "q": "What does Earth orbit?",
+          "answers": [
+            "The Sun",
+            "The Moon",
+            "Jupiter",
+            "Mars"
+          ]
+        },
+        {
+          "q": "What orbits Earth?",
+          "answers": [
+            "The Moon",
+            "The Sun",
+            "Mars",
+            "Venus"
+          ]
+        },
+        {
+          "q": "How many moons does Earth have?",
+          "answers": [
+            "1",
+            "2",
+            "0",
+            "4"
+          ]
+        },
+        {
+          "q": "The Sun is a what?",
+          "answers": [
+            "Star",
+            "Planet",
+            "Comet",
+            "Galaxy"
+          ]
+        },
+        {
+          "q": "Our galaxy is called what?",
+          "answers": [
+            "The Milky Way",
+            "Andromeda",
+            "The Solar System",
+            "Orion"
+          ]
+        },
+        {
+          "q": "Day and night are caused by Earth's what?",
+          "answers": [
+            "Rotation",
+            "Orbit of the Moon",
+            "Tilt alone",
+            "The tides"
+          ]
+        },
+        {
+          "q": "The seasons are mainly caused by Earth's what?",
+          "answers": [
+            "Tilt",
+            "Distance from the Moon",
+            "The asteroid belt",
+            "Sunspots only"
+          ]
+        },
+        {
+          "q": "Earth is tilted by about how many degrees?",
+          "answers": [
+            "23.5",
+            "45",
+            "90",
+            "10"
+          ]
+        },
+        {
+          "q": "About how long is one day on Earth?",
+          "answers": [
+            "24 hours",
+            "12 hours",
+            "365 hours",
+            "28 hours"
+          ]
+        },
+        {
+          "q": "A year on Earth is one what?",
+          "answers": [
+            "Orbit of the Sun",
+            "Spin of the Moon",
+            "Orbit of Mars",
+            "Eclipse"
+          ]
+        },
+        {
+          "q": "The asteroid belt lies between which two planets?",
+          "answers": [
+            "Mars and Jupiter",
+            "Earth and Mars",
+            "Saturn and Uranus",
+            "Venus and Earth"
+          ]
+        },
+        {
+          "q": "In a solar eclipse, which body is between the Sun and Earth?",
+          "answers": [
+            "The Moon",
+            "Mars",
+            "Venus",
+            "Jupiter"
+          ]
+        },
+        {
+          "q": "In a lunar eclipse, which body is between the Sun and the Moon?",
+          "answers": [
+            "Earth",
+            "Mars",
+            "Venus",
+            "Mercury"
+          ]
+        },
+        {
+          "q": "The far side of the Moon is the side that faces away from what?",
+          "answers": [
+            "Earth",
+            "The Sun at all times",
+            "Mars",
+            "The Milky Way"
+          ]
+        },
+        {
+          "q": "Apollo 11 landed on the Moon in which year?",
+          "answers": [
+            "1969",
+            "1961",
+            "1957",
+            "1972 only as a fly-by"
+          ]
+        },
+        {
+          "q": "Who was the first person to walk on the Moon?",
+          "answers": [
+            "Neil Armstrong",
+            "Buzz Aldrin",
+            "Yuri Gagarin",
+            "Michael Collins"
+          ]
+        },
+        {
+          "q": "Who was the first person to orbit Earth?",
+          "answers": [
+            "Yuri Gagarin",
+            "Neil Armstrong",
+            "John Glenn",
+            "Valentina Tereshkova"
+          ]
+        },
+        {
+          "q": "Sputnik 1, the first artificial satellite, was launched in which year?",
+          "answers": [
+            "1957",
+            "1961",
+            "1969",
+            "1945"
+          ]
+        },
+        {
+          "q": "Pluto is classified as a what?",
+          "answers": [
+            "Dwarf planet",
+            "Gas giant",
+            "Moon of Neptune",
+            "Star"
+          ]
+        },
+        {
+          "q": "Which of these is a rocky planet?",
+          "answers": [
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Neptune"
+          ]
+        },
+        {
+          "q": "Which of these is a gas giant?",
+          "answers": [
+            "Jupiter",
+            "Mars",
+            "Mercury",
+            "Venus"
+          ]
+        },
+        {
+          "q": "Olympus Mons, a huge volcano, is on which body?",
+          "answers": [
+            "Mars",
+            "Earth",
+            "The Moon",
+            "Venus"
+          ]
+        },
+        {
+          "q": "Polaris is also called what?",
+          "answers": [
+            "The North Star",
+            "The Morning Star",
+            "The Dog Star",
+            "The Red Planet"
+          ]
+        },
+        {
+          "q": "A light-year is a unit of what?",
+          "answers": [
+            "Distance",
+            "Time",
+            "Brightness",
+            "Mass"
+          ]
+        },
+        {
+          "q": "Light travels about how many kilometres in one second?",
+          "answers": [
+            "300,000",
+            "300",
+            "3,000",
+            "150 million"
+          ]
+        },
+        {
+          "q": "The average distance from Earth to the Sun is about how many kilometres?",
+          "answers": [
+            "150 million",
+            "384,000",
+            "1 million",
+            "15,000"
+          ]
+        },
+        {
+          "q": "The average distance from Earth to the Moon is about how many kilometres?",
+          "answers": [
+            "384,000",
+            "150 million",
+            "38,000",
+            "3.8 million"
+          ]
+        },
+        {
+          "q": "Halley's Comet returns about every how many years?",
+          "answers": [
+            "76",
+            "12",
+            "200",
+            "1,000"
+          ]
+        },
+        {
+          "q": "A comet is made mostly of what?",
+          "answers": [
+            "Ice and dust",
+            "Molten iron",
+            "Liquid water",
+            "Solid gold"
+          ]
+        },
+        {
+          "q": "A meteorite is a space rock that does what?",
+          "answers": [
+            "Reaches the ground",
+            "Burns up as a streak only",
+            "Orbits the Moon",
+            "Becomes a planet"
+          ]
+        },
+        {
+          "q": "Which planet is the hottest?",
+          "answers": [
+            "Venus",
+            "Mercury",
+            "Mars",
+            "Jupiter"
+          ]
+        },
+        {
+          "q": "Which planet rotates on its side?",
+          "answers": [
+            "Uranus",
+            "Earth",
+            "Mars",
+            "Saturn"
+          ]
+        },
+        {
+          "q": "The Sun is made mostly of which element?",
+          "answers": [
+            "Hydrogen",
+            "Oxygen",
+            "Iron",
+            "Helium only"
+          ]
+        },
+        {
+          "q": "Gravity is what keeps a planet in what?",
+          "answers": [
+            "Orbit",
+            "A constellation",
+            "A black hole only",
+            "An eclipse"
+          ]
+        },
+        {
+          "q": "A constellation is a what?",
+          "answers": [
+            "Pattern of stars",
+            "Type of planet",
+            "Moon phase",
+            "Solar flare"
+          ]
+        },
+        {
+          "q": "Andromeda is the nearest large what?",
+          "answers": [
+            "Galaxy",
+            "Planet",
+            "Moon",
+            "Comet"
+          ]
+        },
+        {
+          "q": "Which phase shows the Moon as a full bright disc?",
+          "answers": [
+            "Full moon",
+            "New moon",
+            "Crescent only",
+            "Eclipse"
+          ]
+        },
+        {
+          "q": "Mercury, Venus, Earth and Mars are the what planets?",
+          "answers": [
+            "Inner rocky planets",
+            "Gas giants",
+            "Dwarf planets",
+            "Moons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "blurb": "Notes, instruments and composers",
+      "questions": [
+        {
+          "q": "How many lines are on a standard musical staff?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "8"
+          ]
+        },
+        {
+          "q": "How many keys does a standard piano have?",
+          "answers": [
+            "88",
+            "76",
+            "61",
+            "49"
+          ]
+        },
+        {
+          "q": "How many strings does a standard violin have?",
+          "answers": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ]
+        },
+        {
+          "q": "How many strings does a standard guitar have?",
+          "answers": [
+            "6",
+            "4",
+            "5",
+            "12"
+          ]
+        },
+        {
+          "q": "How many strings does a standard ukulele have?",
+          "answers": [
+            "4",
+            "6",
+            "3",
+            "8"
+          ]
+        },
+        {
+          "q": "How many semitones are in one octave?",
+          "answers": [
+            "12",
+            "7",
+            "8",
+            "6"
+          ]
+        },
+        {
+          "q": "In 4/4 time, a quarter note lasts how many beats?",
+          "answers": [
+            "1",
+            "2",
+            "4",
+            "8"
+          ]
+        },
+        {
+          "q": "In 4/4 time, a whole note lasts how many beats?",
+          "answers": [
+            "4",
+            "1",
+            "2",
+            "8"
+          ]
+        },
+        {
+          "q": "A crotchet is another name for which note?",
+          "answers": [
+            "A quarter note",
+            "A whole note",
+            "An eighth note",
+            "A half note"
+          ]
+        },
+        {
+          "q": "A minim is another name for which note?",
+          "answers": [
+            "A half note",
+            "A quarter note",
+            "A whole note",
+            "A sixteenth note"
+          ]
+        },
+        {
+          "q": "A quaver is another name for which note?",
+          "answers": [
+            "An eighth note",
+            "A quarter note",
+            "A half note",
+            "A whole note"
+          ]
+        },
+        {
+          "q": "The bottom line of the treble clef is which note?",
+          "answers": [
+            "E",
+            "G",
+            "C",
+            "F"
+          ]
+        },
+        {
+          "q": "Forte means the music should be what?",
+          "answers": [
+            "Loud",
+            "Soft",
+            "Slow",
+            "Fast"
+          ]
+        },
+        {
+          "q": "When 'piano' is a dynamic marking, it means what?",
+          "answers": [
+            "Soft",
+            "Loud",
+            "Fast",
+            "With a pedal"
+          ]
+        },
+        {
+          "q": "Tempo is the music's what?",
+          "answers": [
+            "Speed",
+            "Volume",
+            "Key",
+            "Harmony"
+          ]
+        },
+        {
+          "q": "Allegro means the tempo is what?",
+          "answers": [
+            "Fast",
+            "Slow",
+            "Very soft",
+            "Silent"
+          ]
+        },
+        {
+          "q": "Adagio means the tempo is what?",
+          "answers": [
+            "Slow",
+            "Fast",
+            "Loud",
+            "Syncopated"
+          ]
+        },
+        {
+          "q": "A sharp sign does what to a note?",
+          "answers": [
+            "Raises it",
+            "Lowers it",
+            "Silences it",
+            "Doubles its length"
+          ]
+        },
+        {
+          "q": "A flat sign does what to a note?",
+          "answers": [
+            "Lowers it",
+            "Raises it",
+            "Silences it",
+            "Halves its length"
+          ]
+        },
+        {
+          "q": "A rest in music means what?",
+          "answers": [
+            "Silence",
+            "A repeat",
+            "Play louder",
+            "Change key"
+          ]
+        },
+        {
+          "q": "Beethoven was from which country?",
+          "answers": [
+            "Germany",
+            "Austria",
+            "Italy",
+            "France"
+          ]
+        },
+        {
+          "q": "Mozart is associated with which country?",
+          "answers": [
+            "Austria",
+            "Italy",
+            "Spain",
+            "Russia"
+          ]
+        },
+        {
+          "q": "Johann Sebastian Bach was from which country?",
+          "answers": [
+            "Germany",
+            "France",
+            "England",
+            "Italy"
+          ]
+        },
+        {
+          "q": "Who composed The Four Seasons?",
+          "answers": [
+            "Vivaldi",
+            "Bach",
+            "Mozart",
+            "Chopin"
+          ]
+        },
+        {
+          "q": "Vivaldi was from which country?",
+          "answers": [
+            "Italy",
+            "Germany",
+            "Austria",
+            "Poland"
+          ]
+        },
+        {
+          "q": "A symphony is written mainly for what?",
+          "answers": [
+            "An orchestra",
+            "A solo piano only",
+            "A choir with no instruments",
+            "One singer"
+          ]
+        },
+        {
+          "q": "An opera is a play in which the words are what?",
+          "answers": [
+            "Sung",
+            "Only spoken",
+            "Whistled",
+            "Tapped"
+          ]
+        },
+        {
+          "q": "A concerto features a soloist with what?",
+          "answers": [
+            "An orchestra",
+            "A drum kit only",
+            "No other players",
+            "A brass band only"
+          ]
+        },
+        {
+          "q": "How many players are in a string quartet?",
+          "answers": [
+            "4",
+            "2",
+            "3",
+            "8"
+          ]
+        },
+        {
+          "q": "A duet is performed by how many people?",
+          "answers": [
+            "2",
+            "1",
+            "4",
+            "8"
+          ]
+        },
+        {
+          "q": "A solo is performed by how many people?",
+          "answers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "q": "The largest section of a symphony orchestra is usually what?",
+          "answers": [
+            "Strings",
+            "Brass",
+            "Percussion",
+            "Woodwind"
+          ]
+        },
+        {
+          "q": "A trumpet belongs to which family?",
+          "answers": [
+            "Brass",
+            "Strings",
+            "Woodwind",
+            "Percussion"
+          ]
+        },
+        {
+          "q": "A flute belongs to which family?",
+          "answers": [
+            "Woodwind",
+            "Brass",
+            "Strings",
+            "Percussion"
+          ]
+        },
+        {
+          "q": "A violin belongs to which family?",
+          "answers": [
+            "Strings",
+            "Brass",
+            "Woodwind",
+            "Percussion"
+          ]
+        },
+        {
+          "q": "A xylophone belongs to which family?",
+          "answers": [
+            "Percussion",
+            "Strings",
+            "Brass",
+            "Woodwind"
+          ]
+        },
+        {
+          "q": "The Beatles came from which city?",
+          "answers": [
+            "Liverpool",
+            "London",
+            "Manchester",
+            "Dublin"
+          ]
+        },
+        {
+          "q": "Which of these musicians was a Beatle?",
+          "answers": [
+            "Ringo Starr",
+            "Elvis Presley",
+            "Freddie Mercury",
+            "Mozart"
+          ]
+        },
+        {
+          "q": "Pizzicato means a string player does what?",
+          "answers": [
+            "Plucks the string",
+            "Uses the bow",
+            "Sings",
+            "Stops playing"
+          ]
+        },
+        {
+          "q": "A conductor often keeps time with a what?",
+          "answers": [
+            "Baton",
+            "Drumstick",
+            "Metronome only",
+            "Whistle"
+          ]
+        },
+        {
+          "q": "Do, re and mi are syllables used in what?",
+          "answers": [
+            "Solfege",
+            "Drum notation",
+            "Guitar tablature only",
+            "Ballet steps"
+          ]
+        },
+        {
+          "q": "Melody is best described as what?",
+          "answers": [
+            "The tune",
+            "The silence",
+            "The speed only",
+            "The printed paper"
+          ]
+        },
+        {
+          "q": "Rhythm is the pattern of what?",
+          "answers": [
+            "Beats in time",
+            "High and low only",
+            "Soft and loud only",
+            "The words"
+          ]
+        },
+        {
+          "q": "Jazz as a style began in which country?",
+          "answers": [
+            "The United States",
+            "Brazil",
+            "France",
+            "India"
+          ]
+        },
+        {
+          "q": "The double bass is the lowest common orchestral what?",
+          "answers": [
+            "String instrument",
+            "Brass instrument",
+            "Woodwind",
+            "Keyboard"
+          ]
+        },
+        {
+          "q": "Middle C sits near the middle of which instrument?",
+          "answers": [
+            "The piano",
+            "The flute",
+            "The drum",
+            "The triangle"
+          ]
+        },
+        {
+          "q": "A harp is which kind of instrument?",
+          "answers": [
+            "String",
+            "Brass",
+            "Woodwind",
+            "Percussion only"
+          ]
+        }
+      ]
     }
   ]
 }
