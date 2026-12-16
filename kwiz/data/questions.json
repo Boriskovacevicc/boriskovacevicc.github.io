@@ -9888,6 +9888,356 @@
             "Moons"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "How many stars sit at the centre of the Solar System?",
+          "answers": [
+            "1",
+            "2",
+            "8",
+            "0"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Which planet do people live on?",
+          "answers": [
+            "Earth",
+            "Mars",
+            "Venus",
+            "The Moon"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Which of these is closest to Earth?",
+          "answers": [
+            "The Moon",
+            "The Sun",
+            "Mars",
+            "Neptune"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A shooting star is usually a what?",
+          "answers": [
+            "Meteor",
+            "Planet",
+            "Galaxy",
+            "Satellite"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Outside a spacecraft, an astronaut wears a what?",
+          "answers": [
+            "Spacesuit",
+            "Wetsuit",
+            "Lab coat",
+            "Cape"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A rocket leaves the ground from a what?",
+          "answers": [
+            "Launch pad",
+            "Harbour",
+            "Runway of grass only",
+            "Pier"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The changing shapes of the Moon are called what?",
+          "answers": [
+            "Phases",
+            "Seasons",
+            "Tides",
+            "Orbits of Mars"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Planets shine by reflecting light from the what?",
+          "answers": [
+            "Sun",
+            "Moon",
+            "Earth",
+            "Milky Way"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "NASA is the space agency of which country?",
+          "answers": [
+            "The United States",
+            "Russia",
+            "China",
+            "France"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The side of Earth facing away from the Sun is in what?",
+          "answers": [
+            "Night",
+            "Summer only",
+            "An eclipse always",
+            "Winter only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A telescope helps you see objects that are what?",
+          "answers": [
+            "Far away",
+            "Underground",
+            "Inside the body",
+            "Under the sea only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Earth is which planet from the Sun?",
+          "answers": [
+            "The third",
+            "The first",
+            "The fifth",
+            "The eighth"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The International Space Station orbits which body?",
+          "answers": [
+            "Earth",
+            "The Moon",
+            "Mars",
+            "The Sun"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Mars is which planet from the Sun?",
+          "answers": [
+            "The fourth",
+            "The second",
+            "The sixth",
+            "The first"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Sunlight takes about how long to reach Earth?",
+          "answers": [
+            "8 minutes",
+            "8 seconds",
+            "8 hours",
+            "8 days"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Titan is a large moon of which planet?",
+          "answers": [
+            "Saturn",
+            "Jupiter",
+            "Mars",
+            "Neptune"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Jupiter, Saturn, Uranus and Neptune are the what?",
+          "answers": [
+            "Giant planets",
+            "Rocky planets",
+            "Dwarf planets",
+            "Moons"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Most of Earth's atmosphere is which gas?",
+          "answers": [
+            "Nitrogen",
+            "Oxygen",
+            "Carbon dioxide",
+            "Hydrogen"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The red colour of Mars comes mainly from which element?",
+          "answers": [
+            "Iron",
+            "Gold",
+            "Copper",
+            "Carbon"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Sun makes energy by fusing hydrogen into what?",
+          "answers": [
+            "Helium",
+            "Oxygen",
+            "Iron",
+            "Gold"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "NASA's best-known launch sites in the United States are in which state?",
+          "answers": [
+            "Florida",
+            "Texas",
+            "Alaska",
+            "Maine"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Perseids meteor shower peaks in which month?",
+          "answers": [
+            "August",
+            "January",
+            "April",
+            "November"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Who stayed in orbit while Armstrong and Aldrin walked on the Moon?",
+          "answers": [
+            "Michael Collins",
+            "Buzz Aldrin",
+            "John Glenn",
+            "Yuri Gagarin"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which Apollo mission failed to land after an oxygen-tank explosion?",
+          "answers": [
+            "Apollo 13",
+            "Apollo 11",
+            "Apollo 17",
+            "Apollo 8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Valentina Tereshkova, the first woman in space, flew in which year?",
+          "answers": [
+            "1963",
+            "1961",
+            "1969",
+            "1957"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "John Glenn became the first American to orbit Earth in which year?",
+          "answers": [
+            "1962",
+            "1961",
+            "1969",
+            "1958"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which star is the nearest to the Sun?",
+          "answers": [
+            "Proxima Centauri",
+            "Sirius",
+            "Polaris",
+            "Betelgeuse"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Which is the largest moon in the Solar System?",
+          "answers": [
+            "Ganymede",
+            "Titan",
+            "The Moon",
+            "Europa"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Phobos and Deimos orbit which planet?",
+          "answers": [
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Earth"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Halley's Comet last came closest to the Sun in which year?",
+          "answers": [
+            "1986",
+            "1910",
+            "1997",
+            "2006"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Mercury takes about how many Earth days to orbit the Sun?",
+          "answers": [
+            "88",
+            "225",
+            "365",
+            "687"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A pulsar is a spinning what?",
+          "answers": [
+            "Neutron star",
+            "White dwarf",
+            "Comet",
+            "Planet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Ceres, the largest object in the asteroid belt, is classed as a what?",
+          "answers": [
+            "Dwarf planet",
+            "Gas giant",
+            "Moon of Jupiter",
+            "Comet"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Charon is the largest moon of which dwarf planet?",
+          "answers": [
+            "Pluto",
+            "Ceres",
+            "Eris",
+            "Vesta"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Hubble Space Telescope was launched in which year?",
+          "answers": [
+            "1990",
+            "1977",
+            "1969",
+            "2009"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -10365,6 +10715,336 @@
             "Percussion only"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "The words of a song are the what?",
+          "answers": [
+            "Lyrics",
+            "Tempo",
+            "Clef",
+            "Scale"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A group of singers is a what?",
+          "answers": [
+            "Choir",
+            "Orchestra of brass only",
+            "Duet",
+            "Rest"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many musicians play in a trio?",
+          "answers": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many musicians play in a quintet?",
+          "answers": [
+            "5",
+            "4",
+            "6",
+            "8"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A cello belongs to which family?",
+          "answers": [
+            "Strings",
+            "Brass",
+            "Woodwind",
+            "Percussion"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A trombone belongs to which family?",
+          "answers": [
+            "Brass",
+            "Strings",
+            "Woodwind",
+            "Percussion"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A clarinet belongs to which family?",
+          "answers": [
+            "Woodwind",
+            "Brass",
+            "Strings",
+            "Percussion"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Cymbals belong to which family?",
+          "answers": [
+            "Percussion",
+            "Strings",
+            "Brass",
+            "Woodwind"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The black and white levers on a piano are called what?",
+          "answers": [
+            "Keys",
+            "Strings",
+            "Pedals only",
+            "Frets"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A composer is someone who does what?",
+          "answers": [
+            "Writes music",
+            "Only conducts",
+            "Only tunes pianos",
+            "Only prints tickets"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The Beatles were from which country?",
+          "answers": [
+            "England",
+            "The United States",
+            "Ireland",
+            "Germany"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Playing more quietly makes the music what?",
+          "answers": [
+            "Softer",
+            "Faster",
+            "Higher only",
+            "Longer only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A country's official song is its national what?",
+          "answers": [
+            "Anthem",
+            "Scale",
+            "Clef",
+            "Octave"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Clapping along means you are following the what?",
+          "answers": [
+            "Beat",
+            "Clef",
+            "Lyric sheet only",
+            "Key signature only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A drum is sounded by being what?",
+          "answers": [
+            "Struck",
+            "Bowed",
+            "Plucked only",
+            "Blown"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The distance from one C up to the next C is an what?",
+          "answers": [
+            "Octave",
+            "Fifth",
+            "Third",
+            "Unison"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A waltz is usually counted in which time?",
+          "answers": [
+            "3/4",
+            "4/4",
+            "2/4",
+            "6/8"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Tchaikovsky was from which country?",
+          "answers": [
+            "Russia",
+            "Germany",
+            "Italy",
+            "France"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Chopin was from which country?",
+          "answers": [
+            "Poland",
+            "Austria",
+            "Spain",
+            "Hungary"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Staccato tells the player to make the notes what?",
+          "answers": [
+            "Short and detached",
+            "Smooth and joined",
+            "As loud as possible",
+            "An octave higher"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Singing with no instruments is called what?",
+          "answers": [
+            "A cappella",
+            "Forte",
+            "Pizzicato",
+            "Staccato"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The treble clef is also called the what?",
+          "answers": [
+            "G clef",
+            "F clef",
+            "C clef",
+            "Bass clef"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The bass clef is also called the what?",
+          "answers": [
+            "F clef",
+            "G clef",
+            "Alto clef",
+            "Tenor clef"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "On the bass staff, the middle line is which note?",
+          "answers": [
+            "D",
+            "B",
+            "G",
+            "F"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A semibreve is another name for which note?",
+          "answers": [
+            "A whole note",
+            "A half note",
+            "A quarter note",
+            "An eighth note"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A semiquaver is another name for which note?",
+          "answers": [
+            "A sixteenth note",
+            "A whole note",
+            "A half note",
+            "A quarter note"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Crescendo means the music should become what?",
+          "answers": [
+            "Louder",
+            "Softer",
+            "Slower",
+            "Higher"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Diminuendo means the music should become what?",
+          "answers": [
+            "Softer",
+            "Louder",
+            "Faster",
+            "Lower"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The interval from C up to G is a what?",
+          "answers": [
+            "Fifth",
+            "Third",
+            "Fourth",
+            "Sixth"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A standard cello has how many strings?",
+          "answers": [
+            "4",
+            "5",
+            "6",
+            "3"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A natural sign does what?",
+          "answers": [
+            "Cancels a sharp or flat",
+            "Raises a note",
+            "Lowers a note",
+            "Halves the note's length"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The choral finale of Beethoven's Ninth uses which text?",
+          "answers": [
+            "Ode to Joy",
+            "The Messiah",
+            "The Magic Flute",
+            "The Four Seasons"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Of the standard voice types, the highest is the what?",
+          "answers": [
+            "Soprano",
+            "Alto",
+            "Tenor",
+            "Bass"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -13828,6 +14508,486 @@
             "Set a flying lap"
           ],
           "difficulty": "hard"
+        },
+        {
+          "q": "One trip around the circuit is a what?",
+          "answers": [
+            "Lap",
+            "Stage",
+            "Heat",
+            "Pit stop"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Passing another car is called what?",
+          "answers": [
+            "Overtaking",
+            "Drafting only in name",
+            "Boxing",
+            "A jump start"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Smooth tyres used on a dry track are called what?",
+          "answers": [
+            "Slicks",
+            "Wets",
+            "Intermediates only",
+            "Knobbly tyres"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Grooves in a wet tyre are there to clear what?",
+          "answers": [
+            "Water",
+            "Gravel",
+            "Oil only",
+            "Dust from the pits"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A very tight corner is called a what?",
+          "answers": [
+            "Hairpin",
+            "Straight",
+            "Chicane of three bends always",
+            "Kink"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A long stretch with no corner is a what?",
+          "answers": [
+            "Straight",
+            "Hairpin",
+            "Chicane",
+            "Apex"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The clear shield on a helmet is the what?",
+          "answers": [
+            "Visor",
+            "Halo",
+            "Balaclava",
+            "HANS only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The team talks to the driver by what?",
+          "answers": [
+            "Radio",
+            "Hand signals only",
+            "A pit board only",
+            "Flags only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A green flag means the track is what?",
+          "answers": [
+            "Clear",
+            "Slippery",
+            "Closed",
+            "Wet"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A black flag tells a driver to return to the what?",
+          "answers": [
+            "Pits",
+            "Grid",
+            "Podium",
+            "Stewards' room on foot"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Team motorhomes sit in the what, behind the garages?",
+          "answers": [
+            "Paddock",
+            "Grandstand",
+            "Gravel trap",
+            "Control tower"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A tight left-right sequence of corners is a what?",
+          "answers": [
+            "Chicane",
+            "Hairpin of one bend",
+            "Straight",
+            "Pit lane"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Gravel beside the track is meant to do what to a car that leaves the asphalt?",
+          "answers": [
+            "Slow it",
+            "Speed it up",
+            "Cool the tyres",
+            "Refuel it"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Metal barriers beside the track are there for what?",
+          "answers": [
+            "Safety",
+            "Timing",
+            "Advertising only",
+            "Drainage only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The people who change tyres in a pit stop are the what?",
+          "answers": [
+            "Mechanics",
+            "Marshals",
+            "Stewards",
+            "Drivers of the other team"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Switches on the steering wheel change the car's what?",
+          "answers": [
+            "Settings",
+            "Paint",
+            "Number",
+            "Flag"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A qualifying lap started already at speed is a what?",
+          "answers": [
+            "Flying lap",
+            "Out-lap",
+            "In-lap",
+            "Formation lap"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The lap on which a car leaves the pits is the what?",
+          "answers": [
+            "Out-lap",
+            "In-lap",
+            "Flying lap",
+            "Pole lap"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The lap on which a car enters the pits is the what?",
+          "answers": [
+            "In-lap",
+            "Out-lap",
+            "Flying lap",
+            "Parade lap"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Tucking in behind another car to cut through the air is called what?",
+          "answers": [
+            "Slipstream",
+            "Undercut",
+            "Lock-up",
+            "A jump start"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The force from the wings that presses the car onto the track is what?",
+          "answers": [
+            "Downforce",
+            "Drag only",
+            "Lift",
+            "Torque of the brakes"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Eau Rouge is a famous corner at which circuit?",
+          "answers": [
+            "Spa",
+            "Monza",
+            "Monaco",
+            "Silverstone"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The tunnel is a landmark of which Grand Prix?",
+          "answers": [
+            "Monaco",
+            "Monza",
+            "Spa",
+            "Suzuka"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Monaco is raced on closed public roads. It is a what?",
+          "answers": [
+            "Street circuit",
+            "Oval",
+            "Airfield circuit",
+            "Park circuit only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The first Formula 1 World Championship race was held in which year?",
+          "answers": [
+            "1950",
+            "1946",
+            "1960",
+            "1939"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A tyre that stops turning while the car is still moving has done what?",
+          "answers": [
+            "Locked up",
+            "A fly-by",
+            "A jump start",
+            "Retired"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The point where the car clips the inside of a corner is the what?",
+          "answers": [
+            "Apex",
+            "Pit wall",
+            "Curb of the pit",
+            "Grid slot"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Moving off the grid before the lights go out is a what?",
+          "answers": [
+            "Jump start",
+            "False start of a relay",
+            "Flying lap",
+            "Formation lap"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Which body governs Formula 1?",
+          "answers": [
+            "The FIA",
+            "FIFA",
+            "The IOC",
+            "UEFA"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "From 2014, Formula 1 power units also used what, besides the engine?",
+          "answers": [
+            "Electric power",
+            "Sail power",
+            "Steam",
+            "Pedals"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Two yellow flags waved together mean a driver should be ready to do what?",
+          "answers": [
+            "Stop",
+            "Pass at full speed",
+            "Enter the pits always",
+            "Ignore the corner"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The painted marks where cars line up are the what?",
+          "answers": [
+            "Grid slots",
+            "Pit boxes",
+            "Kerbs",
+            "Apexes"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The first World Championship Grand Prix was held at which circuit?",
+          "answers": [
+            "Silverstone",
+            "Monza",
+            "Monaco",
+            "Spa"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Who won the first Formula 1 drivers' title, in 1950?",
+          "answers": [
+            "Giuseppe Farina",
+            "Juan Manuel Fangio",
+            "Alberto Ascari",
+            "Stirling Moss"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Giuseppe Farina, the first champion, was from which country?",
+          "answers": [
+            "Italy",
+            "Argentina",
+            "Britain",
+            "France"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The constructors' championship was first awarded in which year?",
+          "answers": [
+            "1958",
+            "1950",
+            "1961",
+            "1970"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The halo over the cockpit was made compulsory in which year?",
+          "answers": [
+            "2018",
+            "2014",
+            "2009",
+            "2022"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Niki Lauda's fiery crash at the Nürburgring was in which year?",
+          "answers": [
+            "1976",
+            "1970",
+            "1982",
+            "1966"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The last World Championship race on the Nordschleife was in which year?",
+          "answers": [
+            "1976",
+            "1984",
+            "1968",
+            "1994"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Ayrton Senna suffered his fatal crash at Imola in which year?",
+          "answers": [
+            "1994",
+            "1988",
+            "1990",
+            "2000"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Interlagos is in which city?",
+          "answers": [
+            "São Paulo",
+            "Rio de Janeiro",
+            "Brasília",
+            "Buenos Aires"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Suzuka's track crosses itself, like a what?",
+          "answers": [
+            "Figure of eight",
+            "Oval",
+            "Straight line",
+            "Triangle"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A white flag warns drivers of a slow what on the track?",
+          "answers": [
+            "Vehicle",
+            "Patch of oil only",
+            "Marshal on a day off",
+            "Drop of rain only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A red-and-yellow striped flag means the surface is what?",
+          "answers": [
+            "Slippery",
+            "Clear",
+            "Closed",
+            "Dry and faster"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Pitting before a rival, then using fresher tyres to jump them, is an what?",
+          "answers": [
+            "Undercut",
+            "Overcut only",
+            "Undercut of the safety car",
+            "In-lap"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Parc fermé rules stop teams freely changing the car's what after qualifying?",
+          "answers": [
+            "Set-up",
+            "Paint",
+            "Driver's helmet",
+            "Number"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A virtual safety car slows the field without sending out a physical what?",
+          "answers": [
+            "Safety car",
+            "Medical car",
+            "Flag",
+            "Tractor"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Under a safety car, the time a driver must not beat is called the what?",
+          "answers": [
+            "Delta",
+            "Pole",
+            "Apex",
+            "Sector only"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -14155,6 +15315,486 @@
             "Horses"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "The Olympic flame is put out at which ceremony?",
+          "answers": [
+            "The closing ceremony",
+            "The opening ceremony",
+            "The medal ceremony only",
+            "The first heat"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Figure skating belongs to which Games?",
+          "answers": [
+            "The Winter Olympics",
+            "The Summer Olympics",
+            "The ancient Games only",
+            "Neither"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Visiting athletes are housed in the Olympic what?",
+          "answers": [
+            "Village",
+            "Stadium only",
+            "Pool",
+            "Museum"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A medal ceremony often plays the winner's national what?",
+          "answers": [
+            "Anthem",
+            "Anthem of the host only always",
+            "Club song",
+            "March of the losers"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "High jumpers try to clear a what?",
+          "answers": [
+            "Bar",
+            "Hurdle on the track only",
+            "Net",
+            "Wall"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A road cyclist rides a what?",
+          "answers": [
+            "Bicycle",
+            "Horse",
+            "Skate",
+            "Boat"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Olympic boxing takes place in a what?",
+          "answers": [
+            "Ring",
+            "Pool",
+            "Court of tennis",
+            "Lane"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The deciding race of an event is the what?",
+          "answers": [
+            "Final",
+            "Heat",
+            "Relay only",
+            "Parade"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A race held before the final is a what?",
+          "answers": [
+            "Heat",
+            "Final",
+            "Ceremony",
+            "Bye that is always a medal"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Divers leave the board and enter the what?",
+          "answers": [
+            "Water",
+            "Sand",
+            "Snow",
+            "Mat only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "An archer shoots an what?",
+          "answers": [
+            "Arrow",
+            "Javelin",
+            "Discus",
+            "Shot"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A weightlifter raises a what?",
+          "answers": [
+            "Barbell",
+            "Hammer only",
+            "Beam",
+            "Oar"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The marathon is a long what?",
+          "answers": [
+            "Run",
+            "Swim",
+            "Ride",
+            "Throw"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Which of these is a Summer Olympic team sport?",
+          "answers": [
+            "Volleyball",
+            "Curling",
+            "Ski jumping",
+            "Bobsleigh"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Alongside the Summer Games, the other edition is the what?",
+          "answers": [
+            "Winter Games",
+            "Autumn Games",
+            "Spring Games",
+            "Desert Games"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Crowds at the stadium sit in the what?",
+          "answers": [
+            "Stands",
+            "Village",
+            "Pool",
+            "Lanes"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Ancient Olympic winners were given a what?",
+          "answers": [
+            "Wreath",
+            "Gold medal",
+            "Silver cup",
+            "Cash prize from the IOC"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The ancient Games at Olympia honoured which god?",
+          "answers": [
+            "Zeus",
+            "Apollo",
+            "Poseidon",
+            "Ares"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Pierre de Coubertin was from which country?",
+          "answers": [
+            "France",
+            "Greece",
+            "Britain",
+            "Switzerland"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Women first competed at the modern Olympics in which year?",
+          "answers": [
+            "1900",
+            "1896",
+            "1924",
+            "1948"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The first Winter Olympics were held in which year?",
+          "answers": [
+            "1924",
+            "1896",
+            "1920",
+            "1936"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "One lap of a standard outdoor running track is how many metres?",
+          "answers": [
+            "400",
+            "100",
+            "200",
+            "800"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Olympic long-course pool is how many metres long?",
+          "answers": [
+            "50",
+            "25",
+            "100",
+            "40"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A pentathlon is made of how many events?",
+          "answers": [
+            "5",
+            "7",
+            "10",
+            "3"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Olympic triathlon is swimming, cycling and what?",
+          "answers": [
+            "Running",
+            "Rowing",
+            "Riding",
+            "Shooting"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Judo was developed in which country?",
+          "answers": [
+            "Japan",
+            "China",
+            "Korea",
+            "Brazil"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The three fencing weapons are foil, épée and what?",
+          "answers": [
+            "Sabre",
+            "Rapier",
+            "Cutlass",
+            "Lance"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The letters IOC stand for the International Olympic what?",
+          "answers": [
+            "Committee",
+            "Club",
+            "Court",
+            "Company"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The first Paralympic Games were held in Rome in which year?",
+          "answers": [
+            "1960",
+            "1948",
+            "1896",
+            "1976"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Equestrian athletes compete on a what?",
+          "answers": [
+            "Horse",
+            "Bicycle",
+            "Boat",
+            "Sled"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a slalom, skiers pass through what?",
+          "answers": [
+            "Gates",
+            "Hurdles on a track",
+            "Rings",
+            "Nets"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A hurdler must do what to each barrier?",
+          "answers": [
+            "Jump it",
+            "Throw it",
+            "Carry it",
+            "Swim under it"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The first Winter Olympics were held in which town?",
+          "answers": [
+            "Chamonix",
+            "Oslo",
+            "St Moritz",
+            "Innsbruck"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The International Olympic Committee was founded in which year?",
+          "answers": [
+            "1894",
+            "1896",
+            "1913",
+            "1924"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Jesse Owens won four gold medals at the Games in which city?",
+          "answers": [
+            "Berlin",
+            "London",
+            "Paris",
+            "Rome"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The Olympic flag was first raised at the Games in which year?",
+          "answers": [
+            "1920",
+            "1896",
+            "1912",
+            "1936"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The three curved shapes of the Paralympic symbol are called what?",
+          "answers": [
+            "Agitos",
+            "Rings",
+            "Torches",
+            "Laurels"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The biathlon combines cross-country skiing with what?",
+          "answers": [
+            "Rifle shooting",
+            "Ski jumping",
+            "Bobsleigh",
+            "Curling"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The decathlon is contested over how many days?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The marathon is named after a battle at which place?",
+          "answers": [
+            "Marathon",
+            "Thermopylae",
+            "Salamis",
+            "Plataea"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The ancient mix of boxing and wrestling was called what?",
+          "answers": [
+            "Pankration",
+            "Pentathlon",
+            "Stadion",
+            "Discus"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In skeleton, the rider goes down the ice in which position?",
+          "answers": [
+            "Head first",
+            "Feet first",
+            "Sitting up",
+            "Standing"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "On the Olympic flag, the top rings from left to right are blue, black and what?",
+          "answers": [
+            "Red",
+            "Yellow",
+            "Green",
+            "White"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Nordic combined joins cross-country skiing with what?",
+          "answers": [
+            "Ski jumping",
+            "Biathlon shooting",
+            "Alpine slalom",
+            "Curling"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The short foot race at ancient Olympia was called the what?",
+          "answers": [
+            "Stadion",
+            "Marathon",
+            "Pankration",
+            "Diaulos"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The women's marathon was added to the Olympics in which year?",
+          "answers": [
+            "1984",
+            "1928",
+            "1960",
+            "2000"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "In rowing, the person who steers and calls the rhythm is the what?",
+          "answers": [
+            "Cox",
+            "Stroke of the bow only",
+            "Umpire in the boat",
+            "Coxswain of the launch only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Uneven bars are an apparatus in which sport?",
+          "answers": [
+            "Women's artistic gymnastics",
+            "Men's artistic gymnastics",
+            "Diving",
+            "Trampoline only"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
@@ -14482,6 +16122,486 @@
             "Pad"
           ],
           "difficulty": "medium"
+        },
+        {
+          "q": "How many teams play in a cricket match?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many batters are in at the crease together?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "11"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "To score a run, the batters run between the two what?",
+          "answers": [
+            "Wickets",
+            "Sightscreens",
+            "Pavilions",
+            "Boundaries"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A cricket bat is made mainly of what?",
+          "answers": [
+            "Wood",
+            "Metal",
+            "Plastic",
+            "Willow cloth"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A helmet protects the batter's what?",
+          "answers": [
+            "Head",
+            "Knees",
+            "Hands only",
+            "Feet"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The prepared strip in the middle of the ground is the what?",
+          "answers": [
+            "Pitch",
+            "Boundary",
+            "Sight screen",
+            "Pavilion"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "In a traditional Test, the new ball is which colour?",
+          "answers": [
+            "Red",
+            "White",
+            "Pink",
+            "Orange"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Winning the toss lets a captain choose to bat or to what?",
+          "answers": [
+            "Bowl",
+            "Field with 12",
+            "Take a free hit",
+            "Move the pitch"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A Test match is scheduled for at most how many days?",
+          "answers": [
+            "5",
+            "1",
+            "3",
+            "7"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "How many wickets fall before a normal innings is closed?",
+          "answers": [
+            "10",
+            "11",
+            "9",
+            "6"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "If the ball hits the stumps and a bail falls, the batter is what?",
+          "answers": [
+            "Out",
+            "Not out",
+            "Retired hurt",
+            "On strike still"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The fielding side tries to get the batters what?",
+          "answers": [
+            "Out",
+            "To a century always",
+            "Off the ground",
+            "Into pads only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The captain leads the what?",
+          "answers": [
+            "Team",
+            "Umpires",
+            "Groundsmen",
+            "Scorers only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "Large gloves help the wicketkeeper to do what?",
+          "answers": [
+            "Catch",
+            "Bat",
+            "Bowl spin",
+            "Mark the crease"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "The sightscreen helps the batter see the what?",
+          "answers": [
+            "Ball",
+            "Scoreboard",
+            "Crowd",
+            "Sun only"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "After each over, the next over is bowled from the other what?",
+          "answers": [
+            "End",
+            "Side of the sightscreen only",
+            "Pavilion",
+            "Boundary rope"
+          ],
+          "difficulty": "easy"
+        },
+        {
+          "q": "A no-ball is an illegal what?",
+          "answers": [
+            "Delivery",
+            "Shot",
+            "Catch",
+            "Run"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Runs scored when the bat misses the ball are called what?",
+          "answers": [
+            "Byes",
+            "Leg-byes always",
+            "Wides",
+            "No-balls"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Catchers beside the wicketkeeper stand in the what?",
+          "answers": [
+            "Slips",
+            "Covers",
+            "Outfield",
+            "Sight screen"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Bowling with a bent arm can be called a what?",
+          "answers": [
+            "Throw",
+            "Yorker",
+            "Bouncer",
+            "Swing"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Movement of the ball through the air is called what?",
+          "answers": [
+            "Swing",
+            "Spin",
+            "Drift of the sightscreen",
+            "A wide"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Turn off the pitch from a slow bowler is called what?",
+          "answers": [
+            "Spin",
+            "Swing",
+            "Pace",
+            "A bouncer"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Bowlers who rely on speed are called what?",
+          "answers": [
+            "Pace bowlers",
+            "Spinners",
+            "Wicketkeepers",
+            "Umpires"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Choosing to close your innings early is a what?",
+          "answers": [
+            "Declaration",
+            "Follow-on",
+            "Wide",
+            "Maiden"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In limited-overs cricket, a no-ball is often followed by a what?",
+          "answers": [
+            "Free hit",
+            "Free toss of a coin",
+            "Lunch",
+            "New innings"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Out for nought off the first ball faced is a what?",
+          "answers": [
+            "Golden duck",
+            "King pair",
+            "Century",
+            "Maiden"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Television replays can be judged by the third what?",
+          "answers": [
+            "Umpire",
+            "Captain",
+            "Scorer",
+            "Groundsman"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "The Ashes are symbolised by a small what?",
+          "answers": [
+            "Urn",
+            "Cup of gold",
+            "Shield",
+            "Ball of gold"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A very full ball aimed at the feet is a what?",
+          "answers": [
+            "Yorker",
+            "Bouncer",
+            "Wide",
+            "Lob from the outfield"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "A short ball that rises steeply is a what?",
+          "answers": [
+            "Bouncer",
+            "Yorker",
+            "Full toss at the feet",
+            "Wide down the leg"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "Leg-byes are recorded as a kind of what?",
+          "answers": [
+            "Extra",
+            "Boundary four",
+            "Wicket",
+            "Maiden"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "When the batter is out of the ground and the keeper breaks the wicket, that is a what?",
+          "answers": [
+            "Stumping",
+            "Bowled",
+            "Run-out by the bowler only",
+            "Hit-wicket only"
+          ],
+          "difficulty": "medium"
+        },
+        {
+          "q": "In a five-day Test, a follow-on needs a lead of at least how many runs?",
+          "answers": [
+            "200",
+            "150",
+            "100",
+            "300"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Test match was played in which year?",
+          "answers": [
+            "1877",
+            "1882",
+            "1900",
+            "1860"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The first Test match was played in which city?",
+          "answers": [
+            "Melbourne",
+            "London",
+            "Sydney",
+            "Cape Town"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Lord's is the home ground of which club?",
+          "answers": [
+            "MCC",
+            "Surrey",
+            "Yorkshire",
+            "The ICC only"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Out first ball in both innings is called a what?",
+          "answers": [
+            "King pair",
+            "Golden duck",
+            "Pair of fifties",
+            "Double century"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How tall are the stumps above the ground?",
+          "answers": [
+            "28 inches",
+            "22 inches",
+            "32 inches",
+            "18 inches"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The laws limit a bat's width to how many inches?",
+          "answers": [
+            "4.25",
+            "4",
+            "5",
+            "3.5"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The popping crease is how many feet in front of the stumps?",
+          "answers": [
+            "4",
+            "2",
+            "6",
+            "8"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "How many umpires stand on the field?",
+          "answers": [
+            "2",
+            "1",
+            "3",
+            "4"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "The ICC is the International Cricket what?",
+          "answers": [
+            "Council",
+            "Club",
+            "Court",
+            "Cup"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A lower-order batter sent in late to protect a specialist is a what?",
+          "answers": [
+            "Nightwatchman",
+            "Wicketkeeper",
+            "Twelfth man",
+            "Umpire"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Covers are pulled over the pitch to keep off what?",
+          "answers": [
+            "Rain",
+            "Sun for the whole match",
+            "The crowd",
+            "The sightscreen"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A men's cricket ball must weigh between 5.5 and how many ounces?",
+          "answers": [
+            "5.75",
+            "6.5",
+            "5",
+            "4.75"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "England's Bodyline tour of Australia was in which season?",
+          "answers": [
+            "1932–33",
+            "1920–21",
+            "1948",
+            "1970–71"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "A 22-yard pitch is roughly how many metres?",
+          "answers": [
+            "20",
+            "18",
+            "25",
+            "30"
+          ],
+          "difficulty": "hard"
+        },
+        {
+          "q": "Some limited-overs ties are settled by one extra over called a what?",
+          "answers": [
+            "Super over",
+            "Super ball",
+            "Free hit",
+            "Powerplay"
+          ],
+          "difficulty": "hard"
         }
       ]
     },
