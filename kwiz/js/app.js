@@ -10,8 +10,12 @@ const params = new URLSearchParams(location.search);
 const FAST = params.has("fast");
 const ROUND_MS = FAST ? 4000 : ROUND_MS_DEFAULT;
 const HOLD_MS = FAST ? 40 : 2000;
-const MOVE_MS = FAST || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const OUT_MS = FAST || reducedMotion ? 0 : 300;
+const IN_MS = FAST || reducedMotion ? 0 : 300;
+const READY_MS = FAST ? 0 : 1000;
 const COUNT_MS = FAST ? 0 : 1000;
+const SEEN_KEY = "kwiz-seen";
 
 const view = document.getElementById("view");
 const brandSub = document.getElementById("brand-sub");
@@ -155,8 +159,30 @@ function showHome() {
   view.append(hero, picker);
 }
 
+function readSeen(topicId) {
+  try {
+    const all = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
+    const list = all[topicId];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSeen(topicId, ids) {
+  try {
+    const all = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
+    all[topicId] = ids;
+    localStorage.setItem(SEEN_KEY, JSON.stringify(all));
+  } catch {
+    // A blocked store still lets the match play.
+  }
+}
+
 function deal(item) {
-  return pickRound(item.questions).map((question) => ({
+  const dealt = pickRound(item.questions, readSeen(item.id));
+  writeSeen(item.id, dealt.seen);
+  return dealt.round.map((question) => ({
     q: question.q,
     difficulty: question.difficulty,
     flag: question.flag || "",
@@ -209,6 +235,7 @@ function showCountdown(mid, done) {
 function showQuestion() {
   clearClocks();
   const mine = ++token;
+  const mid = matchId;
   const question = round[index];
   const bonus = index === 6;
   let started = 0;
@@ -305,16 +332,30 @@ function showQuestion() {
     if (mine !== token || !playerDone || !botDone) return;
     advanceTimer = setTimeout(() => {
       if (mine !== token) return;
+      const next = index + 1;
       const go = () => {
-        if (mine !== token) return;
-        index += 1;
-        if (index >= 7) showResult();
-        else showQuestion();
+        if (mine !== token || matchId !== mid) return;
+        if (next >= 7) {
+          showResult();
+          return;
+        }
+        if (READY_MS === 0) {
+          index = next;
+          showQuestion();
+          return;
+        }
+        showReady(mid, next + 1, () => {
+          if (mine !== token || matchId !== mid) return;
+          index = next;
+          showQuestion();
+        });
       };
-      if (MOVE_MS === 0) go();
+      if (OUT_MS === 0) go();
       else {
-        play.classList.add("is-leave");
-        advanceTimer = setTimeout(go, MOVE_MS);
+        ask.classList.add("is-clear");
+        answers.classList.add("is-clear");
+        timerRow.classList.add("is-clear");
+        advanceTimer = setTimeout(go, OUT_MS);
       }
     }, HOLD_MS);
   }
@@ -395,8 +436,8 @@ function showQuestion() {
   requestAnimationFrame(() => {
     if (mine !== token) return;
     play.classList.add("is-shown");
-    if (MOVE_MS === 0) beginClocks();
-    else advanceTimer = setTimeout(beginClocks, MOVE_MS);
+    if (IN_MS === 0) beginClocks();
+    else advanceTimer = setTimeout(beginClocks, IN_MS);
   });
 
   onKey = (event) => {
@@ -405,6 +446,19 @@ function showQuestion() {
     if (num >= 1 && num <= 4) choose(num - 1);
   };
   document.addEventListener("keydown", onKey);
+}
+
+function showReady(mid, questionNumber, done) {
+  if (mid !== matchId) return;
+  const screen = el("section", "count-screen");
+  const stack = el("div", "ready");
+  stack.append(el("p", "ready-kicker", "Get ready"), el("p", "ready-title", `Question ${questionNumber}`));
+  screen.append(stack);
+  view.replaceChildren(screen);
+  advanceTimer = setTimeout(() => {
+    if (mid !== matchId) return;
+    done();
+  }, READY_MS);
 }
 
 function showResult() {
