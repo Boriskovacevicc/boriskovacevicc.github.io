@@ -207,12 +207,28 @@ body::before {
 .is-enter.is-shown {
   opacity: 1;
   transform: none;
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: opacity 300ms ease, transform 300ms ease;
 }
-.is-leave {
+.is-clear {
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: opacity 300ms ease;
+}
+.ready { text-align: center; }
+.ready-kicker {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--faint);
+}
+.ready-title {
+  margin: 8px 0 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-size: clamp(36px, 9vw, 56px);
+  color: var(--ink);
 }
 .count-screen {
   flex: 1;
