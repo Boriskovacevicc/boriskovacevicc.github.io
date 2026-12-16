@@ -79,6 +79,24 @@ function el(tag, className, text) {
   return node;
 }
 
+function fitName(node, name) {
+  const text = String(name || "").slice(0, 20);
+  node.textContent = text;
+  node.style.textOverflow = "clip";
+  const fit = () => {
+    if (!node.isConnected) return;
+    let size = 11;
+    const min = 8;
+    node.style.fontSize = `${size}px`;
+    while (size > min && node.scrollWidth > node.clientWidth + 0.5) {
+      size -= 0.5;
+      node.style.fontSize = `${size}px`;
+    }
+    if (node.scrollWidth > node.clientWidth + 0.5) node.style.textOverflow = "ellipsis";
+  };
+  requestAnimationFrame(fit);
+}
+
 function icon(kind) {
   if (kind === "sun") {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>';
@@ -205,9 +223,11 @@ function showQuestion() {
   const board = el("div", "board");
   const youSide = el("div", "side you");
   const youScore = el("strong", "pts", "0");
+  const youName = el("span", "who");
   youScore.id = "you-score";
-  youSide.append(el("span", "who", "You"), youScore);
+  youSide.append(youName, youScore, el("span", "status"));
   youScore.textContent = String(you);
+  fitName(youName, "You");
 
   const meta = el("div", "qmeta");
   meta.append(el("div", "qcount", `${index + 1} / 7`));
@@ -215,8 +235,10 @@ function showQuestion() {
 
   const oppSide = el("div", "side opp");
   const oppScore = el("strong", "pts", String(opp));
-  const oppState = el("span", "opp-state", "Thinking");
-  oppSide.append(el("span", "who", botName), oppScore, oppState);
+  const oppName = el("span", "who");
+  const oppState = el("span", "status", "Thinking");
+  oppSide.append(oppName, oppScore, oppState);
+  fitName(oppName, botName);
 
   board.append(youSide, meta, oppSide);
 
@@ -400,9 +422,13 @@ function showResult() {
   const title = el("h1", `outcome ${kind}`, outcome);
   const scores = el("div", "final");
   const youSide = el("div", "side");
-  youSide.append(el("span", "who", "You"), el("strong", "pts", String(you)));
+  const youName = el("span", "who");
+  youSide.append(youName, el("strong", "pts", String(you)));
+  fitName(youName, "You");
   const oppSide = el("div", "side");
-  oppSide.append(el("span", "who", botName), el("strong", "pts", String(opp)));
+  const oppName = el("span", "who");
+  oppSide.append(oppName, el("strong", "pts", String(opp)));
+  fitName(oppName, botName);
   scores.append(youSide, oppSide);
   const actions = el("div", "actions");
   const again = el("button", "go", "Play again");
