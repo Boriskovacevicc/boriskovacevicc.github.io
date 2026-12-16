@@ -140,7 +140,7 @@ function showHome() {
   const select = el("select", "topic-select");
   select.id = "topic-select";
   select.setAttribute("aria-label", "Topic");
-  bank.topics.forEach((item) => {
+  bank.topics.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).forEach((item) => {
     const option = el("option", null, item.name);
     option.value = item.id;
     select.append(option);

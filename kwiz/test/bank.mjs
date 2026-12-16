@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { FLAG_IDS, flagSvg } from "../js/flags.js";
 
 const bank = JSON.parse(readFileSync(new URL("../data/questions.json", import.meta.url), "utf8"));
-const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry", "Football", "Tennis", "History", "Capitals", "Space", "Music", "Human Body", "Inventions", "Animals", "Languages", "World Landmarks", "Food & Drink", "Physics", "Basketball"];
+const names = ["Sports", "Math", "Geography", "Flags", "Biology", "Chemistry", "Football", "Tennis", "History", "Capitals", "Space", "Music", "Human Body", "Inventions", "Animals", "Languages", "World Landmarks", "Food & Drink", "Physics", "Basketball", "Formula 1", "Olympics", "Cricket", "Padel", "Art", "Mythology", "Cars", "Video Games", "Film & TV", "Rivers", "Literature", "Dinosaurs", "Weather", "Birds", "Chess", "Golf", "Rugby", "Swimming", "Ancient Rome", "Ancient Egypt"];
 let failed = 0;
 const t = (name, cond, extra = "") => {
   console.log(`${cond ? "PASS" : "FAIL"}  ${name}${!cond && extra ? "  " + extra : ""}`);
