@@ -24,6 +24,12 @@ window.BOKI_GAMES = [
     leaderboard: "leaderboards/chess.html",
     icon: "icons/chess.svg",
   },
+  {
+    name: "Kwiz",
+    description: "Seven questions. Beat the clock.",
+    href: "kwiz/",
+    icon: "❓",
+  },
 
   // {
   //   name: "New game",
