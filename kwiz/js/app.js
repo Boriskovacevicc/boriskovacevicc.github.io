@@ -1,7 +1,7 @@
 import { pointsFor } from "./score.js";
 import { flagSvg } from "./flags.js";
 import { pickRound } from "./deal.js";
-import { ROSTER, planAnswer, chooseCategory, randomCategory, decideSet, roundPick, pickNote, seriesOver, matchCall, pointsLine } from "./bots.js";
+import { ROSTER, planAnswer, chooseCategory, randomCategory, decideSet, roundPick, pickNote, pickDuration, seriesOver, matchCall, pointsLine } from "./bots.js";
 
 const ROUND_MS_DEFAULT = 10000;
 const LETTERS = ["A", "B", "C", "D"];
@@ -18,7 +18,6 @@ const READ_MS = FAST ? 0 : 2000;
 const COUNT_MS = FAST ? 0 : 1000;
 const COIN_MS = FAST || reducedMotion ? 0 : 1100;
 const COIN_HOLD = FAST ? 1500 : 900;
-const PICK_MS = FAST ? 1200 : 15000;
 const OPP_PICK_MS = FAST ? 200 : 2300;
 const REVEAL_MS = FAST ? 200 : 2500;
 const SET_MS = FAST ? 80 : 2500;
@@ -173,13 +172,23 @@ function showHome() {
   hero.append(el("h1", null, "Kwiz"), el("p", null, "Seven questions. Beat the clock."));
 
   const modes = el("div", "modes");
-  const single = el("button", "mode");
-  single.type = "button";
-  single.append(el("b", null, "Single"), el("span", null, "One round of 7 questions"));
-  const match = el("button", "mode");
-  match.type = "button";
-  match.append(el("b", null, "Match"), el("span", null, "Best of 5 series"));
-  modes.append(single, match);
+  const choices = [
+    ["single", "Single", "One round of 7 questions"],
+    ["topic", "Topic Match", "Best of 5 · pick topics"],
+    ["general", "General Match", "Best of 5 · random topics"],
+  ];
+  const buttons = choices.map(([id, title, detail]) => {
+    const button = el("button", "mode");
+    button.type = "button";
+    button.dataset.mode = id;
+    button.append(el("b", null, title), el("span", null, detail));
+    button.addEventListener("click", () => {
+      homeMode = id;
+      paint();
+    });
+    modes.append(button);
+    return button;
+  });
 
   const picker = el("div", "picker");
   const select = el("select", "topic-select");
@@ -189,23 +198,15 @@ function showHome() {
   const start = el("button", "go", "Play");
   start.type = "button";
   const paint = () => {
-    const seriesMode = homeMode === "series";
-    single.setAttribute("aria-pressed", seriesMode ? "false" : "true");
-    match.setAttribute("aria-pressed", seriesMode ? "true" : "false");
-    select.hidden = seriesMode;
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.mode === homeMode ? "true" : "false");
+    });
+    select.hidden = homeMode !== "single";
     start.textContent = "Play";
   };
-  single.addEventListener("click", () => {
-    homeMode = "single";
-    paint();
-  });
-  match.addEventListener("click", () => {
-    homeMode = "series";
-    paint();
-  });
   start.addEventListener("click", () => {
-    if (homeMode === "series") {
-      startSeries(false);
+    if (homeMode !== "single") {
+      startSeries(false, homeMode);
       return;
     }
     const item = bank.topics.find((topicItem) => topicItem.id === select.value);
@@ -291,9 +292,10 @@ function beginRound(item) {
   else showCountdown(mid, begin);
 }
 
-function startSeries(sameBot) {
+function startSeries(sameBot, kind) {
   freshRival(sameBot);
   series = {
+    kind: kind === "general" ? "general" : "topic",
     setsYou: 0,
     setsOpp: 0,
     pointsYou: 0,
@@ -306,7 +308,15 @@ function startSeries(sameBot) {
     pickNote: "",
   };
   finishRound = () => finishSet();
-  showCoin();
+  if (series.kind === "general") showGeneralRound();
+  else showCoin();
+}
+
+function showGeneralRound() {
+  series.pickNote = "";
+  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  const item = randomCategory(bank.topics, series.played);
+  revealCategory(item, "random");
 }
 
 function showCoin() {
@@ -347,6 +357,10 @@ function nextPick() {
     showSeriesResult();
     return;
   }
+  if (series.kind === "general") {
+    showGeneralRound();
+    return;
+  }
   const choice = roundPick(series.round, series.youFirst, series.setsYou, series.setsOpp, series.pointsYou, series.pointsOpp);
   series.picker = choice.who;
   series.pickNote = pickNote(choice.who, choice.reason, botName, series.pointsYou, series.pointsOpp);
@@ -365,7 +379,8 @@ function showPlayerPick() {
   brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
   const screen = el("section", "stage pick-screen");
   const kicker = el("p", "eyebrow", `Round ${series.round + 1} · your pick`);
-  const clock = el("p", "pick-clock", String(Math.ceil(PICK_MS / 1000)));
+  const limit = pickDuration(series.round, FAST);
+  const clock = el("p", "pick-clock", String(Math.ceil(limit / 1000)));
   const bar = el("div", "timer pick-bar");
   const fill = el("span", "timer-fill");
   bar.append(fill);
@@ -395,8 +410,8 @@ function showPlayerPick() {
   const started = performance.now();
   const tick = (now) => {
     if (locked || mid !== matchId) return;
-    const left = Math.max(0, PICK_MS - (now - started));
-    fill.style.transform = `scaleX(${left / PICK_MS})`;
+    const left = Math.max(0, limit - (now - started));
+    fill.style.transform = `scaleX(${left / limit})`;
     clock.textContent = String(Math.ceil(left / 1000));
     if (left <= 0) {
       choose(randomCategory(bank.topics, series.played));
@@ -443,7 +458,7 @@ function revealCategory(item, who) {
   const bits = [
     el("p", "ready-kicker", `Round ${series.round + 1}`),
     el("h2", "ready-title", item.name),
-    el("p", "stage-note", who === "you" ? "Your pick" : "Opponent's pick"),
+    el("p", "stage-note", who === "you" ? "Your pick" : who === "opp" ? "Opponent's pick" : "Random topic"),
   ];
   if (series.pickNote) bits.push(el("p", "stage-note pick-reason", series.pickNote));
   screen.append(...bits);
@@ -538,7 +553,7 @@ function showSeriesResult() {
   const actions = el("div", "actions");
   const again = el("button", "go", "Play again");
   again.type = "button";
-  again.addEventListener("click", () => startSeries(true));
+  again.addEventListener("click", () => startSeries(true, series.kind));
   const menu = el("button", "go ghost", "Main menu");
   menu.type = "button";
   menu.addEventListener("click", showHome);
@@ -588,7 +603,8 @@ function showQuestion() {
   const youScore = el("strong", "pts", "0");
   const youName = el("span", "who");
   youScore.id = "you-score";
-  youSide.append(youName, youScore, el("span", "status"));
+  const youState = el("span", "status");
+  youSide.append(youName, youScore, youState);
   youScore.textContent = String(you);
   fitName(youName, "You");
 
@@ -707,6 +723,7 @@ function showQuestion() {
     const used = Math.round(elapsedMs);
     playerPoints = pointsFor(used, correct, bonus);
     you += playerPoints;
+    youState.textContent = playerPoints > 0 ? `+${playerPoints}` : "Miss";
     paintScores("you");
     buttons.forEach((button, buttonIndex) => {
       const answer = question.answers[buttonIndex];

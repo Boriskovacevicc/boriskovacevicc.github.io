@@ -73,6 +73,11 @@ export function decideSet(you, opp) {
   return { winner: "draw" };
 }
 
+export function pickDuration(roundIndex, fast) {
+  if (fast) return 1200;
+  return roundIndex < 2 ? 45000 : 15000;
+}
+
 export function pickerFor(roundIndex, youFirst) {
   const youPick = youFirst ? roundIndex % 2 === 0 : roundIndex % 2 === 1;
   return youPick ? "you" : "opp";
