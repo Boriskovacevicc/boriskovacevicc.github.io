@@ -1,7 +1,7 @@
 import { pointsFor } from "./score.js";
 import { flagSvg } from "./flags.js";
 import { pickRound } from "./deal.js";
-import { ROSTER, planAnswer, chooseCategory, randomCategory, decideSet, pickerFor } from "./bots.js";
+import { ROSTER, planAnswer, chooseCategory, randomCategory, decideSet, roundPick, pickNote, seriesOver, matchCall, pointsLine } from "./bots.js";
 
 const ROUND_MS_DEFAULT = 10000;
 const LETTERS = ["A", "B", "C", "D"];
@@ -57,8 +57,6 @@ let round = [];
 let index = 0;
 let you = 0;
 let opp = 0;
-let youMs = 0;
-let oppMs = 0;
 let token = 0;
 let matchId = 0;
 let phase = "home";
@@ -275,8 +273,6 @@ function beginRound(item) {
   index = 0;
   you = 0;
   opp = 0;
-  youMs = 0;
-  oppMs = 0;
   phase = "play";
   document.documentElement.classList.add("playing");
   rails.hidden = false;
@@ -298,11 +294,14 @@ function startSeries(sameBot) {
   series = {
     setsYou: 0,
     setsOpp: 0,
+    pointsYou: 0,
+    pointsOpp: 0,
     round: 0,
     youFirst: false,
     played: new Set(),
     log: [],
     picker: "you",
+    pickNote: "",
   };
   finishRound = () => finishSet();
   showCoin();
@@ -342,13 +341,14 @@ function showCoin() {
 }
 
 function nextPick() {
-  if (!series || series.setsYou >= 3 || series.setsOpp >= 3 || series.round >= 5) {
+  if (!series || seriesOver(series.setsYou, series.setsOpp, series.round)) {
     showSeriesResult();
     return;
   }
-  const who = pickerFor(series.round, series.youFirst);
-  series.picker = who;
-  if (who === "you") showPlayerPick();
+  const choice = roundPick(series.round, series.youFirst, series.setsYou, series.setsOpp, series.pointsYou, series.pointsOpp);
+  series.picker = choice.who;
+  series.pickNote = pickNote(choice.who, choice.reason, botName, series.pointsYou, series.pointsOpp);
+  if (choice.who === "you") showPlayerPick();
   else showOppPick();
 }
 
@@ -384,7 +384,10 @@ function showPlayerPick() {
     const item = bank.topics.find((topicItem) => topicItem.id === select.value);
     choose(item);
   });
-  screen.append(kicker, clock, bar, select, lock);
+  const bits = [kicker];
+  if (series.pickNote) bits.push(el("p", "stage-note pick-reason", series.pickNote));
+  bits.push(clock, bar, select, lock);
+  screen.append(...bits);
   view.replaceChildren(screen);
   const started = performance.now();
   const tick = (now) => {
@@ -411,10 +414,12 @@ function showOppPick() {
   document.documentElement.classList.remove("playing");
   brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
   const screen = el("section", "stage");
-  screen.append(
+  const bits = [
     el("p", "eyebrow", `Round ${series.round + 1}`),
     el("h2", "stage-title", "Opponent is selecting a category..."),
-  );
+  ];
+  if (series.pickNote) bits.push(el("p", "stage-note pick-reason", series.pickNote));
+  screen.append(...bits);
   view.replaceChildren(screen);
   advanceTimer = setTimeout(() => {
     if (mid !== matchId) return;
@@ -432,11 +437,13 @@ function revealCategory(item, who) {
   rails.hidden = true;
   hub.hidden = true;
   const screen = el("section", "stage reveal-screen");
-  screen.append(
+  const bits = [
     el("p", "ready-kicker", `Round ${series.round + 1}`),
     el("h2", "ready-title", item.name),
     el("p", "stage-note", who === "you" ? "Your pick" : "Opponent's pick"),
-  );
+  ];
+  if (series.pickNote) bits.push(el("p", "stage-note pick-reason", series.pickNote));
+  screen.append(...bits);
   view.replaceChildren(screen);
   advanceTimer = setTimeout(() => {
     if (mid !== matchId) return;
@@ -446,9 +453,11 @@ function revealCategory(item, who) {
 
 function finishSet() {
   clearClocks();
-  const call = decideSet(you, opp, youMs, oppMs);
+  const call = decideSet(you, opp);
   if (call.winner === "you") series.setsYou += 1;
-  else series.setsOpp += 1;
+  else if (call.winner === "opp") series.setsOpp += 1;
+  series.pointsYou += you;
+  series.pointsOpp += opp;
   series.log.push({
     round: series.round + 1,
     name: topic.name,
@@ -465,21 +474,17 @@ function finishSet() {
   document.documentElement.classList.remove("playing");
   brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
   const screen = el("section", "stage set-result");
-  const who = call.winner === "you" ? "You take the set" : `${botName} takes the set`;
+  const who = call.winner === "draw" ? "Round drawn" : call.winner === "you" ? "You take the set" : `${botName} takes the set`;
   screen.append(
     el("p", "eyebrow", topic.name),
     el("h2", "stage-title", who),
     el("p", "stage-score", `${you} – ${opp}`),
+    el("p", "stage-note", `Sets ${series.setsYou} – ${series.setsOpp}`),
   );
-  if (call.tied) {
-    const quicker = call.winner === "you" ? "You were quicker" : `${botName} was quicker`;
-    screen.append(el("p", "stage-note", `Level scores. ${quicker}.`));
-  }
-  screen.append(el("p", "stage-note", `Sets ${series.setsYou} – ${series.setsOpp}`));
   view.replaceChildren(screen);
   advanceTimer = setTimeout(() => {
     if (mid !== matchId) return;
-    if (series.setsYou >= 3 || series.setsOpp >= 3) showSeriesResult();
+    if (seriesOver(series.setsYou, series.setsOpp, series.round)) showSeriesResult();
     else nextPick();
   }, SET_MS);
 }
@@ -490,16 +495,18 @@ function showSeriesResult() {
   rails.hidden = true;
   hub.hidden = false;
   document.documentElement.classList.remove("playing");
-  const youWon = series.setsYou > series.setsOpp;
+  const result = matchCall(series.setsYou, series.setsOpp, series.pointsYou, series.pointsOpp);
+  const youWon = result.winner === "you";
   brandSub.textContent = "Match";
   const screen = el("section", "result series-end");
-  const title = el("h1", `outcome ${youWon ? "win" : ""}`, youWon ? "You win" : "You lose");
+  const titleText = result.winner === "draw" ? "Draw" : youWon ? "You win" : "You lose";
+  const title = el("h1", `outcome ${youWon ? "win" : ""}`, titleText);
   const scores = el("div", "final");
   const youSide = el("div", `side${youWon ? " ahead" : ""}`);
   const youName = el("span", "who");
   youSide.append(youName, el("strong", "pts", String(series.setsYou)));
   fitName(youName, "You");
-  const oppSide = el("div", `side${!youWon ? " ahead" : ""}`);
+  const oppSide = el("div", `side${result.winner === "opp" ? " ahead" : ""}`);
   const oppName = el("span", "who");
   oppSide.append(oppName, el("strong", "pts", String(series.setsOpp)));
   fitName(oppName, botName);
@@ -516,6 +523,15 @@ function showSeriesResult() {
     line.append(el("span", "set-round", `R${row.round}`), el("span", "set-name", row.name), pair);
     list.append(line);
   });
+  const total = el("div", "set-row total");
+  const totals = el("span", "set-scores");
+  totals.append(
+    el("span", "set-score", String(series.pointsYou)),
+    el("span", "set-dash", "–"),
+    el("span", "set-score", String(series.pointsOpp)),
+  );
+  total.append(el("span", "set-name", "Total score"), totals);
+  list.append(total);
   const actions = el("div", "actions");
   const again = el("button", "go", "Play again");
   again.type = "button";
@@ -524,7 +540,10 @@ function showSeriesResult() {
   menu.type = "button";
   menu.addEventListener("click", showHome);
   actions.append(again, menu);
-  screen.append(el("p", "eyebrow", "Match"), title, scores, list, actions);
+  const head = [el("p", "eyebrow", "Match"), title, scores];
+  if (result.via === "points") head.push(el("p", "series-note", pointsLine(series.pointsYou, series.pointsOpp, result.winner === "draw")));
+  head.push(list, actions);
+  screen.append(...head);
   view.replaceChildren(screen);
 }
 
@@ -684,7 +703,6 @@ function showQuestion() {
     const used = Math.round(elapsedMs);
     playerPoints = pointsFor(used, correct, bonus);
     you += playerPoints;
-    youMs += used;
     paintScores("you");
     buttons.forEach((button, buttonIndex) => {
       const answer = question.answers[buttonIndex];
@@ -745,7 +763,6 @@ function showQuestion() {
       botDone = true;
       const gained = pointsFor(plan.elapsedMs, plan.correct, bonus);
       opp += gained;
-      oppMs += plan.elapsedMs;
       oppState.textContent = plan.correct ? `+${gained}` : "Miss";
       paintScores("opp");
       maybeAdvance();

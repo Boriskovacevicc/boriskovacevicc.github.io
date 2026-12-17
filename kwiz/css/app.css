@@ -585,6 +585,15 @@ body::before {
   line-height: 1.05;
 }
 .stage-note { margin: 0; color: var(--muted); font-weight: 700; font-size: 14px; }
+.pick-reason { max-width: 100%; line-height: 1.35; text-wrap: balance; }
+.series-note {
+  margin: 0;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
 .stage-score {
   margin: 0;
   font-size: 32px;
@@ -623,6 +632,8 @@ body::before {
   letter-spacing: 0.04em;
 }
 .set-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.set-row.total { grid-template-columns: minmax(0, 1fr) auto; }
+.set-row.total .set-name { font-weight: 800; }
 .set-scores {
   display: inline-flex;
   align-items: center;
@@ -712,11 +723,13 @@ body::before {
   .hero h1 { font-size: clamp(36px, 10vw, 56px); }
   .hero .mark { width: 40px; height: 40px; }
   .mode { min-height: 64px; padding: 8px 10px; }
-  .series-end { gap: 8px; padding-top: 0; }
+  .series-end { gap: 6px; padding-top: 0; }
   .series-end .outcome { font-size: 32px; }
   .series-end .final .pts { font-size: 32px; }
   .series-end .final .side { padding: 6px 8px 8px; }
-  .set-row { padding: 6px 10px; }
+  .sets { gap: 4px; }
+  .set-row { padding: 5px 10px; }
+  .series-note { font-size: 13px; }
 }
 @media (max-height: 520px) {
   .top { padding: calc(4px + var(--safe-t)) 10px 4px; }
