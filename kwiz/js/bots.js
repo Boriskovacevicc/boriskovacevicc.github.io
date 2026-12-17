@@ -59,15 +59,49 @@ export function randomCategory(topics, used, rand = Math.random) {
   return pool[Math.floor(rand() * pool.length)];
 }
 
-export function decideSet(you, opp, youMs, oppMs) {
-  if (you > opp) return { winner: "you", tied: false };
-  if (opp > you) return { winner: "opp", tied: false };
-  if (youMs < oppMs) return { winner: "you", tied: true };
-  if (oppMs < youMs) return { winner: "opp", tied: true };
-  return { winner: "you", tied: true };
+export function decideSet(you, opp) {
+  if (you > opp) return { winner: "you" };
+  if (opp > you) return { winner: "opp" };
+  return { winner: "draw" };
 }
 
 export function pickerFor(roundIndex, youFirst) {
   const youPick = youFirst ? roundIndex % 2 === 0 : roundIndex % 2 === 1;
   return youPick ? "you" : "opp";
+}
+
+const MATCH_ROUNDS = 5;
+
+export function seriesOver(setsYou, setsOpp, roundsPlayed) {
+  const remaining = MATCH_ROUNDS - roundsPlayed;
+  if (remaining <= 0) return true;
+  return setsYou > setsOpp + remaining || setsOpp > setsYou + remaining;
+}
+
+export function roundPick(roundIndex, youFirst, setsYou, setsOpp, pointsYou, pointsOpp) {
+  const alternate = pickerFor(roundIndex, youFirst);
+  if (roundIndex !== 4 || setsYou !== 2 || setsOpp !== 2) return { who: alternate, reason: "" };
+  if (pointsYou > pointsOpp) return { who: "you", reason: "points" };
+  if (pointsOpp > pointsYou) return { who: "opp", reason: "points" };
+  return { who: youFirst ? "you" : "opp", reason: "toss" };
+}
+
+export function pickNote(who, reason, botName, pointsYou, pointsOpp) {
+  if (reason === "toss") return `Tied on total points (${pointsYou} – ${pointsOpp}) — coin toss winner picks`;
+  if (reason === "points" && who === "you") return `You pick Round 5 — leading on total points (${pointsYou} – ${pointsOpp})`;
+  if (reason === "points") return `${botName} picks Round 5 — leading on total points (${pointsOpp} – ${pointsYou})`;
+  return "";
+}
+
+export function matchCall(setsYou, setsOpp, pointsYou, pointsOpp) {
+  if (setsYou > setsOpp) return { winner: "you", via: "sets" };
+  if (setsOpp > setsYou) return { winner: "opp", via: "sets" };
+  if (pointsYou > pointsOpp) return { winner: "you", via: "points" };
+  if (pointsOpp > pointsYou) return { winner: "opp", via: "points" };
+  return { winner: "draw", via: "points" };
+}
+
+export function pointsLine(pointsYou, pointsOpp, drawn) {
+  const score = `${pointsYou} – ${pointsOpp}`;
+  return drawn ? `Tied on total points: ${score}` : `Won on total points: ${score}`;
 }

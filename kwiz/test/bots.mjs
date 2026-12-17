@@ -1,4 +1,4 @@
-import { ROSTER, roundScore, chooseCategory, randomCategory, decideSet, pickerFor } from "../js/bots.js";
+import { ROSTER, roundScore, chooseCategory, randomCategory, decideSet, pickerFor, seriesOver, roundPick, pickNote, matchCall, pointsLine } from "../js/bots.js";
 
 let failed = 0;
 const t = (name, cond, extra = "") => {
@@ -40,10 +40,23 @@ t("a used favourite is skipped", later.id === "history", later.id);
 const fallback = randomCategory(topics, new Set(["football", "history"]), () => 0);
 t("a random fallback prefers an unused category", fallback.id === "chemistry");
 
-t("a higher score wins the set", decideSet(100, 90, 5000, 4000).winner === "you");
-t("a tied score goes to the quicker player", decideSet(80, 80, 9000, 7000).winner === "opp" && decideSet(80, 80, 4000, 7000).winner === "you");
+t("a higher score wins the set", decideSet(100, 90).winner === "you" && decideSet(70, 90).winner === "opp");
+t("an exact tie draws the round", decideSet(86, 86).winner === "draw");
 t("the toss winner picks round 1", pickerFor(0, true) === "you" && pickerFor(0, false) === "opp");
-t("picks alternate", pickerFor(1, true) === "opp" && pickerFor(2, true) === "you");
+t("picks alternate through round 4", pickerFor(1, true) === "opp" && pickerFor(2, true) === "you" && pickerFor(3, true) === "opp" && pickerFor(4, true) === "you");
+t("three sets clinch with rounds left", seriesOver(3, 0, 3) && seriesOver(1, 3, 4));
+t("2–0 after round 4 is clinched", seriesOver(2, 0, 4) && !seriesOver(2, 0, 3));
+t("2–1 after round 4 still plays round 5", !seriesOver(2, 1, 4));
+t("a 2–2 series is not over before round 5", !seriesOver(2, 2, 4) && seriesOver(2, 2, 5));
+t("round 5 at 2–1 stays with the toss winner", roundPick(4, true, 2, 1, 300, 400).who === "you" && roundPick(4, false, 1, 2, 400, 300).who === "opp" && roundPick(4, true, 2, 1, 300, 400).reason === "");
+t("round 5 at 2–2 goes to the points leader", roundPick(4, false, 2, 2, 410, 406).who === "you" && roundPick(4, true, 2, 2, 406, 410).who === "opp");
+t("tied round 5 points fall back to the toss winner", roundPick(4, true, 2, 2, 400, 400).who === "you" && roundPick(4, false, 2, 2, 400, 400).who === "opp" && roundPick(4, false, 2, 2, 400, 400).reason === "toss");
+t("the points leader note names the totals", pickNote("you", "points", "Nico", 410, 406) === "You pick Round 5 — leading on total points (410 – 406)" && pickNote("opp", "points", "Nico", 406, 410) === "Nico picks Round 5 — leading on total points (410 – 406)");
+t("a tied points note names the toss", pickNote("opp", "toss", "Nico", 400, 400) === "Tied on total points (400 – 400) — coin toss winner picks");
+t("more sets win the match", matchCall(3, 1, 100, 400).winner === "you" && matchCall(3, 1, 100, 400).via === "sets");
+t("tied sets go to total points", matchCall(2, 2, 482, 474).winner === "you" && matchCall(1, 1, 300, 320).winner === "opp" && matchCall(0, 0, 10, 12).via === "points");
+t("identical totals draw the match", matchCall(2, 2, 400, 400).winner === "draw" && matchCall(0, 0, 0, 0).winner === "draw");
+t("the points line states the totals", pointsLine(482, 474, false) === "Won on total points: 482 – 474" && pointsLine(400, 400, true) === "Tied on total points: 400 – 400");
 
 if (failed) {
   console.error(`${failed} failed`);
