@@ -14,6 +14,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 const OUT_MS = FAST || reducedMotion ? 0 : 300;
 const IN_MS = FAST || reducedMotion ? 0 : 300;
 const READY_MS = FAST ? 0 : 1000;
+const READ_MS = FAST ? 0 : 2000;
 const COUNT_MS = FAST ? 0 : 1000;
 const COIN_MS = FAST || reducedMotion ? 0 : 1100;
 const COIN_HOLD = FAST ? 1500 : 900;
@@ -647,6 +648,7 @@ function showQuestion() {
     return button;
   });
 
+  if (READ_MS > 0) answers.classList.add("is-sealed");
   play.append(board, ask, timerRow, answers);
   play.classList.add("is-enter");
   view.replaceChildren(play);
@@ -774,7 +776,13 @@ function showQuestion() {
   requestAnimationFrame(() => {
     if (mine !== token) return;
     play.classList.add("is-shown");
-    if (IN_MS === 0) beginClocks();
+    const open = () => {
+      if (mine !== token) return;
+      answers.classList.remove("is-sealed");
+      beginClocks();
+    };
+    if (READ_MS > 0) advanceTimer = setTimeout(open, READ_MS);
+    else if (IN_MS === 0) beginClocks();
     else advanceTimer = setTimeout(beginClocks, IN_MS);
   });
 

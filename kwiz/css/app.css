@@ -411,6 +411,8 @@ body::before {
 .feedback.bad { color: var(--loss); }
 
 .answers { display: grid; gap: 8px; }
+.answer > span { transition: opacity 280ms ease; }
+.answers.is-sealed .answer > span { opacity: 0; }
 .answer {
   text-align: left;
   display: flex;
