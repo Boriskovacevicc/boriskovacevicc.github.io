@@ -1,4 +1,4 @@
-import { ROSTER, roundScore, planAnswer, chooseCategory, randomCategory, decideSet, pickerFor, seriesOver, roundPick, pickNote, matchCall, pointsLine } from "../js/bots.js";
+import { ROSTER, roundScore, planAnswer, chooseCategory, randomCategory, decideSet, pickerFor, pickDuration, seriesOver, roundPick, pickNote, matchCall, pointsLine } from "../js/bots.js";
 
 let failed = 0;
 const t = (name, cond, extra = "") => {
@@ -51,6 +51,7 @@ t("a used category cannot be picked again", repeats.every(([botPick, anyPick]) =
 
 t("a higher score wins the set", decideSet(100, 90).winner === "you" && decideSet(70, 90).winner === "opp");
 t("an exact tie draws the round", decideSet(86, 86).winner === "draw");
+t("the first two topic picks last 45 seconds", pickDuration(0, false) === 45000 && pickDuration(1, false) === 45000 && pickDuration(2, false) === 15000 && pickDuration(4, false) === 15000 && pickDuration(0, true) === 1200);
 t("the toss winner picks round 1", pickerFor(0, true) === "you" && pickerFor(0, false) === "opp");
 t("picks alternate through round 4", pickerFor(1, true) === "opp" && pickerFor(2, true) === "you" && pickerFor(3, true) === "opp" && pickerFor(4, true) === "you");
 t("three sets clinch with rounds left", seriesOver(3, 0, 3) && seriesOver(1, 3, 4));
