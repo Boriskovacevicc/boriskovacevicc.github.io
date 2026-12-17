@@ -1,9 +1,9 @@
 import { pointsFor } from "./score.js";
 import { flagSvg } from "./flags.js";
 import { pickRound } from "./deal.js";
+import { ROSTER, planAnswer, chooseCategory, randomCategory, decideSet, pickerFor } from "./bots.js";
 
 const ROUND_MS_DEFAULT = 10000;
-const BOTS = ["Riley", "Jordan", "Casey", "Avery", "Quinn", "Skye", "Nico", "Remy"];
 const LETTERS = ["A", "B", "C", "D"];
 
 const params = new URLSearchParams(location.search);
@@ -15,6 +15,12 @@ const OUT_MS = FAST || reducedMotion ? 0 : 300;
 const IN_MS = FAST || reducedMotion ? 0 : 300;
 const READY_MS = FAST ? 0 : 1000;
 const COUNT_MS = FAST ? 0 : 1000;
+const COIN_MS = FAST || reducedMotion ? 0 : 1100;
+const COIN_HOLD = FAST ? 1500 : 900;
+const PICK_MS = FAST ? 1200 : 10000;
+const OPP_PICK_MS = FAST ? 200 : 2300;
+const REVEAL_MS = FAST ? 200 : 2500;
+const SET_MS = FAST ? 80 : 2500;
 const SEEN_KEY = "kwiz-seen";
 
 const view = document.getElementById("view");
@@ -45,14 +51,20 @@ function setRailHeights() {
 
 let bank = null;
 let topic = null;
+let rival = null;
 let botName = "Riley";
 let round = [];
 let index = 0;
 let you = 0;
 let opp = 0;
+let youMs = 0;
+let oppMs = 0;
 let token = 0;
 let matchId = 0;
 let phase = "home";
+let homeMode = "single";
+let series = null;
+let finishRound = null;
 let raf = 0;
 let botTimer = 0;
 let advanceTimer = 0;
@@ -126,37 +138,82 @@ themeBtn.addEventListener("click", () => {
 
 applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
 
+function sortedTopics() {
+  return bank.topics.slice().sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
+
+function fillTopicSelect(select) {
+  sortedTopics().forEach((item) => {
+    const option = el("option", null, item.name);
+    option.value = item.id;
+    select.append(option);
+  });
+}
+
+function freshRival(keep) {
+  if (!keep || !rival) rival = ROSTER[Math.floor(Math.random() * ROSTER.length)];
+  botName = rival.name;
+}
+
 function showHome() {
   clearClocks();
   phase = "home";
   token += 1;
   matchId += 1;
+  series = null;
+  finishRound = null;
   document.documentElement.classList.remove("playing");
   rails.hidden = true;
   setRailHeights();
-  brandSub.textContent = "Pick a topic";
+  brandSub.textContent = "Pick a mode";
   hub.hidden = false;
   view.replaceChildren();
   const hero = el("section", "hero");
   hero.innerHTML = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#dff25a"/><path fill="#15200c" d="M11.2 8.4h3.2v5.6l4.8-5.6h3.5l-5.8 6.5 6.2 8.3h-3.6l-4.9-6.8v6.8h-3.4z"/></svg>`;
   hero.append(el("h1", null, "Kwiz"), el("p", null, "Seven questions. Beat the clock."));
+
+  const modes = el("div", "modes");
+  const single = el("button", "mode");
+  single.type = "button";
+  single.append(el("b", null, "Single"), el("span", null, "One round of 7 questions"));
+  const match = el("button", "mode");
+  match.type = "button";
+  match.append(el("b", null, "Match"), el("span", null, "Best of 5 series"));
+  modes.append(single, match);
+
   const picker = el("div", "picker");
   const select = el("select", "topic-select");
   select.id = "topic-select";
   select.setAttribute("aria-label", "Topic");
-  bank.topics.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).forEach((item) => {
-    const option = el("option", null, item.name);
-    option.value = item.id;
-    select.append(option);
-  });
-  const start = el("button", "go", "Start");
+  fillTopicSelect(select);
+  const start = el("button", "go", "Play");
   start.type = "button";
-  start.addEventListener("click", () => {
-    const item = bank.topics.find((topicItem) => topicItem.id === select.value);
-    if (item) startMatch(item);
+  const paint = () => {
+    const seriesMode = homeMode === "series";
+    single.setAttribute("aria-pressed", seriesMode ? "false" : "true");
+    match.setAttribute("aria-pressed", seriesMode ? "true" : "false");
+    select.hidden = seriesMode;
+    start.textContent = "Play";
+  };
+  single.addEventListener("click", () => {
+    homeMode = "single";
+    paint();
   });
+  match.addEventListener("click", () => {
+    homeMode = "series";
+    paint();
+  });
+  start.addEventListener("click", () => {
+    if (homeMode === "series") {
+      startSeries(false);
+      return;
+    }
+    const item = bank.topics.find((topicItem) => topicItem.id === select.value);
+    if (item) startSingle(item, false);
+  });
+  paint();
   picker.append(select, start);
-  view.append(hero, picker);
+  view.append(hero, modes, picker);
 }
 
 function readSeen(topicId) {
@@ -191,19 +248,36 @@ function deal(item) {
   }));
 }
 
-function startMatch(item, sameBot) {
+function labelRound() {
+  if (!series) {
+    brandSub.textContent = topic ? topic.name : "Pick a mode";
+    return;
+  }
+  const sets = `${series.setsYou}–${series.setsOpp}`;
+  brandSub.textContent = topic ? `${topic.name} · ${sets}` : `Sets ${sets}`;
+}
+
+function startSingle(item, sameBot) {
+  series = null;
+  finishRound = () => showResult();
+  freshRival(sameBot);
+  beginRound(item);
+}
+
+function beginRound(item) {
   topic = item;
-  if (!sameBot) botName = BOTS[Math.floor(Math.random() * BOTS.length)];
   round = deal(item);
   index = 0;
   you = 0;
   opp = 0;
+  youMs = 0;
+  oppMs = 0;
   phase = "play";
   document.documentElement.classList.add("playing");
   rails.hidden = false;
   setRailHeights();
   hub.hidden = true;
-  brandSub.textContent = item.name;
+  labelRound();
   matchId += 1;
   const mid = matchId;
   const begin = () => {
@@ -212,6 +286,239 @@ function startMatch(item, sameBot) {
   };
   if (COUNT_MS === 0) begin();
   else showCountdown(mid, begin);
+}
+
+function startSeries(sameBot) {
+  freshRival(sameBot);
+  series = {
+    setsYou: 0,
+    setsOpp: 0,
+    round: 0,
+    youFirst: false,
+    played: new Set(),
+    log: [],
+    picker: "you",
+  };
+  finishRound = () => finishSet();
+  showCoin();
+}
+
+function showCoin() {
+  clearClocks();
+  phase = "coin";
+  matchId += 1;
+  const mid = matchId;
+  const youWin = Math.random() < 0.5;
+  series.youFirst = youWin;
+  document.documentElement.classList.remove("playing");
+  rails.hidden = true;
+  hub.hidden = true;
+  brandSub.textContent = "Toss";
+  const screen = el("section", "stage coin-screen");
+  const coin = el("div", `coin ${youWin ? "land-you" : "land-opp"}`);
+  const front = el("div", "coin-face", "You");
+  const back = el("div", "coin-face back", botName);
+  coin.append(front, back);
+  const title = el("h2", "stage-title", "Toss");
+  const note = el("p", "stage-note", "Who picks first?");
+  screen.append(coin, title, note);
+  view.replaceChildren(screen);
+  const reveal = () => {
+    if (mid !== matchId) return;
+    title.textContent = youWin ? "You win the toss" : `${botName} wins the toss`;
+    note.textContent = youWin ? "You pick first" : `${botName} picks first`;
+    advanceTimer = setTimeout(() => {
+      if (mid !== matchId) return;
+      nextPick();
+    }, COIN_HOLD);
+  };
+  if (COIN_MS === 0) reveal();
+  else advanceTimer = setTimeout(reveal, COIN_MS);
+}
+
+function nextPick() {
+  if (!series || series.setsYou >= 3 || series.setsOpp >= 3 || series.round >= 5) {
+    showSeriesResult();
+    return;
+  }
+  const who = pickerFor(series.round, series.youFirst);
+  series.picker = who;
+  if (who === "you") showPlayerPick();
+  else showOppPick();
+}
+
+function showPlayerPick() {
+  clearClocks();
+  phase = "pick";
+  matchId += 1;
+  const mid = matchId;
+  rails.hidden = true;
+  hub.hidden = true;
+  document.documentElement.classList.remove("playing");
+  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  const screen = el("section", "stage pick-screen");
+  const kicker = el("p", "eyebrow", `Round ${series.round + 1} · your pick`);
+  const clock = el("p", "pick-clock", String(Math.ceil(PICK_MS / 1000)));
+  const bar = el("div", "timer pick-bar");
+  const fill = el("span", "timer-fill");
+  bar.append(fill);
+  const select = el("select", "topic-select");
+  select.id = "topic-select";
+  select.setAttribute("aria-label", "Category");
+  fillTopicSelect(select);
+  const lock = el("button", "go", "Lock in");
+  lock.type = "button";
+  let locked = false;
+  const choose = (item) => {
+    if (locked || mid !== matchId || !item) return;
+    locked = true;
+    clearClocks();
+    revealCategory(item, "you");
+  };
+  lock.addEventListener("click", () => {
+    const item = bank.topics.find((topicItem) => topicItem.id === select.value);
+    choose(item);
+  });
+  screen.append(kicker, clock, bar, select, lock);
+  view.replaceChildren(screen);
+  const started = performance.now();
+  const tick = (now) => {
+    if (locked || mid !== matchId) return;
+    const left = Math.max(0, PICK_MS - (now - started));
+    fill.style.transform = `scaleX(${left / PICK_MS})`;
+    clock.textContent = String(Math.ceil(left / 1000));
+    if (left <= 0) {
+      choose(randomCategory(bank.topics, series.played));
+      return;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+
+function showOppPick() {
+  clearClocks();
+  phase = "pick";
+  matchId += 1;
+  const mid = matchId;
+  rails.hidden = true;
+  hub.hidden = true;
+  document.documentElement.classList.remove("playing");
+  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  const screen = el("section", "stage");
+  screen.append(
+    el("p", "eyebrow", `Round ${series.round + 1}`),
+    el("h2", "stage-title", "Opponent is selecting a category..."),
+  );
+  view.replaceChildren(screen);
+  advanceTimer = setTimeout(() => {
+    if (mid !== matchId) return;
+    const item = chooseCategory(rival, bank.topics, series.played);
+    revealCategory(item, "opp");
+  }, OPP_PICK_MS);
+}
+
+function revealCategory(item, who) {
+  clearClocks();
+  phase = "reveal";
+  matchId += 1;
+  const mid = matchId;
+  series.played.add(item.id);
+  rails.hidden = true;
+  hub.hidden = true;
+  const screen = el("section", "stage reveal-screen");
+  screen.append(
+    el("p", "ready-kicker", `Round ${series.round + 1}`),
+    el("h2", "ready-title", item.name),
+    el("p", "stage-note", who === "you" ? "Your pick" : "Opponent's pick"),
+  );
+  view.replaceChildren(screen);
+  advanceTimer = setTimeout(() => {
+    if (mid !== matchId) return;
+    beginRound(item);
+  }, REVEAL_MS);
+}
+
+function finishSet() {
+  clearClocks();
+  const call = decideSet(you, opp, youMs, oppMs);
+  if (call.winner === "you") series.setsYou += 1;
+  else series.setsOpp += 1;
+  series.log.push({
+    round: series.round + 1,
+    name: topic.name,
+    you,
+    opp,
+    winner: call.winner,
+  });
+  series.round += 1;
+  phase = "set";
+  matchId += 1;
+  const mid = matchId;
+  rails.hidden = true;
+  hub.hidden = true;
+  document.documentElement.classList.remove("playing");
+  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  const screen = el("section", "stage set-result");
+  const who = call.winner === "you" ? "You take the set" : `${botName} takes the set`;
+  screen.append(
+    el("p", "eyebrow", topic.name),
+    el("h2", "stage-title", who),
+    el("p", "stage-score", `${you} – ${opp}`),
+  );
+  if (call.tied) {
+    const quicker = call.winner === "you" ? "You were quicker" : `${botName} was quicker`;
+    screen.append(el("p", "stage-note", `Level scores. ${quicker}.`));
+  }
+  screen.append(el("p", "stage-note", `Sets ${series.setsYou} – ${series.setsOpp}`));
+  view.replaceChildren(screen);
+  advanceTimer = setTimeout(() => {
+    if (mid !== matchId) return;
+    if (series.setsYou >= 3 || series.setsOpp >= 3) showSeriesResult();
+    else nextPick();
+  }, SET_MS);
+}
+
+function showSeriesResult() {
+  clearClocks();
+  phase = "series";
+  rails.hidden = true;
+  hub.hidden = false;
+  document.documentElement.classList.remove("playing");
+  const youWon = series.setsYou > series.setsOpp;
+  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  const screen = el("section", "result series-end");
+  const title = el("h1", `outcome ${youWon ? "win" : ""}`, youWon ? "You win" : "You lose");
+  const scores = el("div", "final");
+  const youSide = el("div", "side");
+  const youName = el("span", "who");
+  youSide.append(youName, el("strong", "pts", String(series.setsYou)));
+  fitName(youName, "You");
+  const oppSide = el("div", "side");
+  const oppName = el("span", "who");
+  oppSide.append(oppName, el("strong", "pts", String(series.setsOpp)));
+  fitName(oppName, botName);
+  scores.append(youSide, oppSide);
+  const list = el("div", "sets");
+  series.log.forEach((row) => {
+    const line = el("div", "set-row");
+    line.append(
+      el("span", null, `R${row.round}`),
+      el("span", "set-name", row.name),
+      el("span", null, `${row.you}–${row.opp}`),
+    );
+    list.append(line);
+  });
+  const actions = el("div", "actions");
+  const again = el("button", "go", "Play again");
+  again.type = "button";
+  again.addEventListener("click", () => startSeries(true));
+  const menu = el("button", "go ghost", "Main menu");
+  menu.type = "button";
+  menu.addEventListener("click", showHome);
+  actions.append(again, menu);
+  screen.append(el("p", "eyebrow", "Match"), title, scores, list, actions);
+  view.replaceChildren(screen);
 }
 
 function showCountdown(mid, done) {
@@ -257,7 +564,8 @@ function showQuestion() {
   fitName(youName, "You");
 
   const meta = el("div", "qmeta");
-  meta.append(el("div", "qcount", `${index + 1} / 7`));
+  const setMark = series ? ` · ${series.setsYou}–${series.setsOpp}` : "";
+  meta.append(el("div", "qcount", `${index + 1} / 7${setMark}`));
   if (bonus) meta.append(el("div", "bonus", "Bonus round x2"));
 
   const oppSide = el("div", "side opp");
@@ -313,10 +621,7 @@ function showQuestion() {
   view.scrollTop = 0;
   buttons.forEach((button) => { button.disabled = true; });
 
-  const plan = {
-    correct: Math.random() < 0.62,
-    elapsedMs: FAST ? 40 : 1200 + Math.random() * 5200,
-  };
+  const plan = planAnswer(rival, topic.id, question.difficulty, FAST);
 
   function paintScores(which) {
     youScore.textContent = String(you);
@@ -336,7 +641,8 @@ function showQuestion() {
       const go = () => {
         if (mine !== token || matchId !== mid) return;
         if (next >= 7) {
-          showResult();
+          if (finishRound) finishRound();
+          else showResult();
           return;
         }
         if (READY_MS === 0) {
@@ -367,6 +673,7 @@ function showQuestion() {
     const used = Math.round(elapsedMs);
     playerPoints = pointsFor(used, correct, bonus);
     you += playerPoints;
+    youMs += used;
     paintScores("you");
     buttons.forEach((button, buttonIndex) => {
       const answer = question.answers[buttonIndex];
@@ -427,6 +734,7 @@ function showQuestion() {
       botDone = true;
       const gained = pointsFor(plan.elapsedMs, plan.correct, bonus);
       opp += gained;
+      oppMs += plan.elapsedMs;
       oppState.textContent = plan.correct ? `+${gained}` : "Miss";
       paintScores("opp");
       maybeAdvance();
@@ -487,7 +795,7 @@ function showResult() {
   const actions = el("div", "actions");
   const again = el("button", "go", "Play again");
   again.type = "button";
-  again.addEventListener("click", () => startMatch(topic, true));
+  again.addEventListener("click", () => startSingle(topic, true));
   const change = el("button", "go ghost", "Change topic");
   change.type = "button";
   change.addEventListener("click", showHome);
