@@ -37,8 +37,12 @@ const pick = chooseCategory(neutral, topics, new Set(), () => 0);
 t("the bot picks a favourite category first", pick.id === "football", pick.id);
 const later = chooseCategory(neutral, topics, new Set(["football"]), () => 0);
 t("a used favourite is skipped", later.id === "history", later.id);
-const fallback = randomCategory(topics, new Set(["football", "history"]), () => 0);
-t("a random fallback prefers an unused category", fallback.id === "chemistry");
+const onlyFresh = new Set(["football", "history"]);
+const repeats = Array.from({ length: 12 }, (_, i) => {
+  const roll = (i + 0.5) / 12;
+  return [chooseCategory(neutral, topics, onlyFresh, () => roll).id, randomCategory(topics, onlyFresh, () => roll).id];
+});
+t("a used category cannot be picked again", repeats.every(([botPick, anyPick]) => botPick === "chemistry" && anyPick === "chemistry"));
 
 t("a higher score wins the set", decideSet(100, 90).winner === "you" && decideSet(70, 90).winner === "opp");
 t("an exact tie draws the round", decideSet(86, 86).winner === "draw");

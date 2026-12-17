@@ -140,8 +140,9 @@ function sortedTopics() {
   return bank.topics.slice().sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
-function fillTopicSelect(select) {
+function fillTopicSelect(select, used) {
   sortedTopics().forEach((item) => {
+    if (used && used.has(item.id)) return;
     const option = el("option", null, item.name);
     option.value = item.id;
     select.append(option);
@@ -370,7 +371,7 @@ function showPlayerPick() {
   const select = el("select", "topic-select");
   select.id = "topic-select";
   select.setAttribute("aria-label", "Category");
-  fillTopicSelect(select);
+  fillTopicSelect(select, series.played);
   const lock = el("button", "go", "Lock in");
   lock.type = "button";
   let locked = false;
@@ -382,6 +383,7 @@ function showPlayerPick() {
   };
   lock.addEventListener("click", () => {
     const item = bank.topics.find((topicItem) => topicItem.id === select.value);
+    if (!item || series.played.has(item.id)) return;
     choose(item);
   });
   const bits = [kicker];
