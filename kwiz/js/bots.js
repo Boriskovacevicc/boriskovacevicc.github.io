@@ -43,9 +43,13 @@ export function roundScore(bot, topicId, rand = Math.random) {
   }, 0);
 }
 
-export function chooseCategory(bot, topics, used, rand = Math.random) {
+function freshTopics(topics, used) {
   const unused = topics.filter((topic) => !used.has(topic.id));
-  const pool = unused.length ? unused : topics.slice();
+  return unused.length ? unused : topics;
+}
+
+export function chooseCategory(bot, topics, used, rand = Math.random) {
+  const pool = freshTopics(topics, used);
   const strong = pool.filter((topic) => bot.strong.includes(topic.id));
   const neutral = pool.filter((topic) => !bot.strong.includes(topic.id) && !bot.weak.includes(topic.id));
   const weak = pool.filter((topic) => bot.weak.includes(topic.id));
@@ -54,8 +58,7 @@ export function chooseCategory(bot, topics, used, rand = Math.random) {
 }
 
 export function randomCategory(topics, used, rand = Math.random) {
-  const unused = topics.filter((topic) => !used.has(topic.id));
-  const pool = unused.length ? unused : topics;
+  const pool = freshTopics(topics, used);
   return pool[Math.floor(rand() * pool.length)];
 }
 
