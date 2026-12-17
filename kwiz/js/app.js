@@ -17,7 +17,7 @@ const READY_MS = FAST ? 0 : 1000;
 const COUNT_MS = FAST ? 0 : 1000;
 const COIN_MS = FAST || reducedMotion ? 0 : 1100;
 const COIN_HOLD = FAST ? 1500 : 900;
-const PICK_MS = FAST ? 1200 : 10000;
+const PICK_MS = FAST ? 1200 : 15000;
 const OPP_PICK_MS = FAST ? 200 : 2300;
 const REVEAL_MS = FAST ? 200 : 2500;
 const SET_MS = FAST ? 80 : 2500;
@@ -249,12 +249,17 @@ function deal(item) {
 }
 
 function labelRound() {
-  if (!series) {
-    brandSub.textContent = topic ? topic.name : "Pick a mode";
-    return;
+  brandSub.textContent = topic ? topic.name : "Pick a mode";
+}
+
+function setPips(won) {
+  const stack = el("div", "set-pips");
+  stack.setAttribute("role", "img");
+  stack.setAttribute("aria-label", `${won} of 3 sets`);
+  for (let slot = 3; slot >= 1; slot -= 1) {
+    stack.append(el("span", slot <= won ? "pip on" : "pip"));
   }
-  const sets = `${series.setsYou}–${series.setsOpp}`;
-  brandSub.textContent = topic ? `${topic.name} · ${sets}` : `Sets ${sets}`;
+  return stack;
 }
 
 function startSingle(item, sameBot) {
@@ -486,15 +491,15 @@ function showSeriesResult() {
   hub.hidden = false;
   document.documentElement.classList.remove("playing");
   const youWon = series.setsYou > series.setsOpp;
-  brandSub.textContent = `Sets ${series.setsYou}–${series.setsOpp}`;
+  brandSub.textContent = "Match";
   const screen = el("section", "result series-end");
   const title = el("h1", `outcome ${youWon ? "win" : ""}`, youWon ? "You win" : "You lose");
   const scores = el("div", "final");
-  const youSide = el("div", "side");
+  const youSide = el("div", `side${youWon ? " ahead" : ""}`);
   const youName = el("span", "who");
   youSide.append(youName, el("strong", "pts", String(series.setsYou)));
   fitName(youName, "You");
-  const oppSide = el("div", "side");
+  const oppSide = el("div", `side${!youWon ? " ahead" : ""}`);
   const oppName = el("span", "who");
   oppSide.append(oppName, el("strong", "pts", String(series.setsOpp)));
   fitName(oppName, botName);
@@ -502,11 +507,13 @@ function showSeriesResult() {
   const list = el("div", "sets");
   series.log.forEach((row) => {
     const line = el("div", "set-row");
-    line.append(
-      el("span", null, `R${row.round}`),
-      el("span", "set-name", row.name),
-      el("span", null, `${row.you}–${row.opp}`),
+    const pair = el("span", "set-scores");
+    pair.append(
+      el("span", `set-score${row.winner === "you" ? " won" : ""}`, String(row.you)),
+      el("span", "set-dash", "–"),
+      el("span", `set-score${row.winner === "opp" ? " won" : ""}`, String(row.opp)),
     );
+    line.append(el("span", "set-round", `R${row.round}`), el("span", "set-name", row.name), pair);
     list.append(line);
   });
   const actions = el("div", "actions");
@@ -564,8 +571,7 @@ function showQuestion() {
   fitName(youName, "You");
 
   const meta = el("div", "qmeta");
-  const setMark = series ? ` · ${series.setsYou}–${series.setsOpp}` : "";
-  meta.append(el("div", "qcount", `${index + 1} / 7${setMark}`));
+  meta.append(el("div", "qcount", `${index + 1} / 7`));
   if (bonus) meta.append(el("div", "bonus", "Bonus round x2"));
 
   const oppSide = el("div", "side opp");
@@ -575,7 +581,12 @@ function showQuestion() {
   oppSide.append(oppName, oppScore, oppState);
   fitName(oppName, botName);
 
-  board.append(youSide, meta, oppSide);
+  if (series) {
+    board.classList.add("match-board");
+    board.append(setPips(series.setsYou), youSide, meta, oppSide, setPips(series.setsOpp));
+  } else {
+    board.append(youSide, meta, oppSide);
+  }
 
   const ask = el("div", "ask");
   ask.append(el("h2", "question", question.q));

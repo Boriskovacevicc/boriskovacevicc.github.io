@@ -256,6 +256,25 @@ body::before {
   gap: 8px;
   align-items: stretch;
 }
+.board.match-board {
+  grid-template-columns: 12px minmax(0, 1fr) auto minmax(0, 1fr) 12px;
+  column-gap: 6px;
+}
+.set-pips {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  align-self: center;
+}
+.pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+}
+.pip.on { background: var(--ink); }
 .side {
   background: var(--card);
   border: 1px solid var(--line);
@@ -579,16 +598,45 @@ body::before {
   letter-spacing: -0.05em;
   line-height: 0.9;
 }
-.sets { width: 100%; display: grid; gap: 4px; }
+.series-end { width: min(440px, 100%); gap: 10px; }
+.series-end .outcome { font-size: clamp(36px, 9vw, 52px); }
+.series-end .final .side { padding: 10px 8px 12px; }
+.series-end .final .pts { font-size: 40px; }
+.series-end .side.ahead { border-color: var(--ball); }
+.sets { width: 100%; display: grid; gap: 6px; }
 .set-row {
   display: grid;
   grid-template-columns: 2.2em minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
-  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
   font-weight: 700;
 }
+.set-round {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 .set-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.set-scores {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+}
+.set-score {
+  min-width: 2em;
+  padding: 2px 6px;
+  border-radius: 8px;
+  text-align: center;
+}
+.set-score.won { background: var(--ball); color: var(--on-ball); }
+.set-dash { color: var(--faint); }
 .coin-wrap, .coin { width: 92px; height: 92px; }
 .coin {
   position: relative;
@@ -665,9 +713,10 @@ body::before {
   .hero .mark { width: 40px; height: 40px; }
   .mode { min-height: 64px; padding: 8px 10px; }
   .series-end { gap: 8px; padding-top: 0; }
-  .series-end .outcome { font-size: 36px; }
-  .series-end .final .pts { font-size: 28px; }
-  .series-end .final .side { padding: 8px 8px; }
+  .series-end .outcome { font-size: 32px; }
+  .series-end .final .pts { font-size: 32px; }
+  .series-end .final .side { padding: 6px 8px 8px; }
+  .set-row { padding: 6px 10px; }
 }
 @media (max-height: 520px) {
   .top { padding: calc(4px + var(--safe-t)) 10px 4px; }
