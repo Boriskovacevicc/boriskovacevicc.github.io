@@ -1,4 +1,4 @@
-import { ROSTER, roundScore, chooseCategory, randomCategory, decideSet, pickerFor, seriesOver, roundPick, pickNote, matchCall, pointsLine } from "../js/bots.js";
+import { ROSTER, roundScore, planAnswer, chooseCategory, randomCategory, decideSet, pickerFor, seriesOver, roundPick, pickNote, matchCall, pointsLine } from "../js/bots.js";
 
 let failed = 0;
 const t = (name, cond, extra = "") => {
@@ -27,6 +27,11 @@ const weak = Array.from({ length: 400 }, (_, i) => roundScore(neutral, "chemistr
 const strongMean = strong.reduce((sum, n) => sum + n, 0) / strong.length;
 const weakMean = weak.reduce((sum, n) => sum + n, 0) / weak.length;
 t("a favourite topic scores higher than a weak one", strongMean > weakMean + 12, `${strongMean.toFixed(1)} vs ${weakMean.toFixed(1)}`);
+const quick = planAnswer(neutral, "football", "easy", false, () => 0);
+t("a fast favourite still takes over a second", quick.elapsedMs >= 1100 && quick.elapsedMs <= 1300, String(quick.elapsedMs));
+const shortPrompt = planAnswer(neutral, "history", "medium", false, () => 0.2, "Name the capital.");
+const longPrompt = planAnswer(neutral, "history", "medium", false, () => 0.2, "Which of these long descriptions matches the landmark that was finished after decades of work by several architects?");
+t("a long prompt adds a little reading time", longPrompt.elapsedMs - shortPrompt.elapsedMs >= 150 && longPrompt.elapsedMs - shortPrompt.elapsedMs <= 400, `${shortPrompt.elapsedMs} vs ${longPrompt.elapsedMs}`);
 
 const topics = [
   { id: "football", name: "Football" },

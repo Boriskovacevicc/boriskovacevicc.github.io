@@ -655,7 +655,7 @@ function showQuestion() {
   view.scrollTop = 0;
   buttons.forEach((button) => { button.disabled = true; });
 
-  const plan = planAnswer(rival, topic.id, question.difficulty, FAST);
+  const plan = planAnswer(rival, topic.id, question.difficulty, FAST, Math.random, question.q);
 
   function paintScores(which) {
     youScore.textContent = String(you);

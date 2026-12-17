@@ -13,10 +13,15 @@ export const ROSTER = [
 ];
 
 const BASE = {
-  easy: { hit: 0.92, min: 900, span: 1600 },
-  medium: { hit: 0.8, min: 1400, span: 1800 },
-  hard: { hit: 0.58, min: 2000, span: 2400 },
+  easy: { hit: 0.92, min: 1150, span: 1600 },
+  medium: { hit: 0.8, min: 1650, span: 1800 },
+  hard: { hit: 0.58, min: 2250, span: 2400 },
 };
+
+function readTime(prompt) {
+  const extra = Math.max(0, String(prompt || "").length - 60);
+  return Math.min(400, extra * 10);
+}
 
 function tune(bot, topicId) {
   if (bot.strong.includes(topicId)) return { hit: 0.12, time: -500 };
@@ -24,13 +29,13 @@ function tune(bot, topicId) {
   return { hit: 0, time: 0 };
 }
 
-export function planAnswer(bot, topicId, difficulty, fast, rand = Math.random) {
+export function planAnswer(bot, topicId, difficulty, fast, rand = Math.random, prompt = "") {
   const level = BASE[difficulty] || BASE.medium;
   const shift = tune(bot, topicId || "");
   const hit = Math.min(0.97, Math.max(0.2, level.hit + shift.hit));
   const correct = rand() < hit;
   if (fast) return { correct, elapsedMs: 40 };
-  const min = Math.max(400, level.min + shift.time);
+  const min = Math.max(1100, level.min + shift.time + readTime(prompt));
   const elapsedMs = Math.round(min + rand() * level.span);
   return { correct, elapsedMs };
 }
