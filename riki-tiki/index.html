@@ -377,12 +377,17 @@
       box-shadow: 4px 0 8px rgba(0,0,0,.04);
     }
     .board thead th.meta { z-index: 4; background: #efe6cf; }
-    .board th.leader { background: #f3e3a4; color: var(--gold-deep); }
-    .board td.leader { background: #fff6d4; }
-    .board th.meta.leader, .board td.meta { }
+    .board th.place-gold, .board td.place-gold { background: #fff6d4; }
+    .board th.place-silver, .board td.place-silver { background: #e7eef3; }
+    .board th.place-bronze, .board td.place-bronze { background: #f6e6d6; }
+    .board th.place-grey, .board td.place-grey { background: #e6e4de; }
+    .board th.place-gold { color: var(--gold-deep); }
     .board tbody tr.current td { background: #eef6ef; }
     .board tbody tr.current td.meta { background: #e0eee4; }
-    .board tbody tr.current td.leader { background: #eef3c9; }
+    .board tbody tr.current td.place-gold { background: #f4efc8; }
+    .board tbody tr.current td.place-silver { background: #e4eef2; }
+    .board tbody tr.current td.place-bronze { background: #f3e4d4; }
+    .board tbody tr.current td.place-grey { background: #e4e6e0; }
     .board tbody tr.editable { cursor: pointer; }
     .board tbody tr.editable:active td { background: #e8d8b5; }
     .meta .r-num { font-weight: 800; color: var(--ink); display: block; font-size: 20px; line-height: 1.1; text-align: center; }
@@ -404,7 +409,10 @@
       padding: 12px 8px;
     }
     .board tfoot td.meta { background: var(--felt); color: var(--gold-2); z-index: 4; }
-    .board tfoot td.leader { background: #2f5c28; color: var(--gold-2); }
+    .board tfoot td.place-gold { background: #8c6d12; color: #fff6d4; }
+    .board tfoot td.place-silver { background: #5c6770; color: #f4f7f8; }
+    .board tfoot td.place-bronze { background: #8a5a32; color: #f8efe6; }
+    .board tfoot td.place-grey { background: #5c5a54; color: #f3f1ec; }
 
     .action-card { padding: 20px 18px 18px; }
     .action-card h3 {
@@ -542,7 +550,10 @@
       border: 1px solid var(--cream-3);
       font-size: 18px;
     }
-    .rank-list li.first { background: #fff6d4; border-color: var(--gold-2); }
+    .rank-list li.place-gold { background: #fff6d4; border-color: var(--gold-2); }
+    .rank-list li.place-silver { background: #e7eef3; border-color: #c5d0d8; }
+    .rank-list li.place-bronze { background: #f6e6d6; border-color: #d6a478; }
+    .rank-list li.place-grey { background: #e6e4de; border-color: #c8c4ba; }
     .rank-list .place { font-weight: 800; color: var(--gold-deep); text-align: center; }
     .rank-list .score { font-weight: 800; font-variant-numeric: tabular-nums; }
 
@@ -591,7 +602,10 @@
       padding: 8px 12px;
       min-width: 92px;
     }
-    .chip.leader { background: rgba(232, 212, 139, 0.22); border-color: var(--gold-2); }
+    .chip.place-gold { background: rgba(232, 212, 139, 0.28); border-color: var(--gold-2); }
+    .chip.place-silver { background: rgba(210, 220, 228, 0.28); border-color: #c5d0d8; }
+    .chip.place-bronze { background: rgba(214, 164, 120, 0.28); border-color: #d6a478; }
+    .chip.place-grey { background: rgba(180, 176, 168, 0.28); border-color: #b4b0a8; }
     .chip .cn { font-size: 12px; opacity: 0.85; }
     .chip .cs { font-size: 20px; font-weight: 800; color: var(--gold-2); }
     .chip .dealer-dot { box-shadow: 0 0 0 2px rgba(255, 253, 248, 0.35); }
@@ -649,6 +663,42 @@
     .pick-chip:active { background: var(--cream-2); }
     .pick-chip.seated { opacity: 0.4; }
     .pick-chip .wins-badge { margin-left: 4px; }
+    .chip-pack { display: inline-flex; align-items: center; gap: 4px; }
+    .mini-act {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 1.5px solid var(--cream-3);
+      color: var(--felt);
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .mini-act.danger { color: var(--berry); }
+    .player-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 6px;
+    }
+    .player-open {
+      text-align: left;
+      min-height: 44px;
+      padding: 0;
+    }
+    .player-open .who, .player-open .muted { display: block; }
+    .player-open .who { font-weight: 700; font-size: 16px; }
+    .edit-field {
+      width: 100%;
+      min-height: 52px;
+      margin: 8px 0 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--cream-3);
+      padding: 0 12px;
+      font: inherit;
+      font-size: 18px;
+    }
+    .edit-error { color: var(--berry); font-weight: 700; min-height: 1.2em; }
     .setup-nav { justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .setup-nav .top-actions { margin-left: auto; }
     .setup-nav .icon-btn { min-width: 44px; padding: 0 12px; }
@@ -680,6 +730,7 @@
       margin: 8px 0;
       min-height: 52px;
     }
+    .player-item { grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; }
     .match-item:active, .player-item:active { background: var(--cream-2); }
     .match-item .when, .muted { color: var(--ink-soft); font-size: 14px; }
     .match-item .who { font-weight: 700; font-size: 16px; color: var(--ink); display: block; }
@@ -983,6 +1034,18 @@
   <div class="modal-backdrop" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
     <div class="modal" id="name-modal-inner"></div>
   </div>
+
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal">
+      <h2 id="edit-title">Edit name</h2>
+      <input id="edit-name" class="edit-field" maxlength="32" autocomplete="off" autocapitalize="words" />
+      <p class="edit-error" id="edit-error"></p>
+      <div class="setup-actions">
+        <button type="button" class="btn btn-primary btn-full" id="edit-save">Save name</button>
+        <button type="button" class="btn btn-ghost btn-full" id="edit-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
   <input type="file" id="import-file" accept="application/json,.json" hidden />
 
   <script type="module" src="../shared/status.js"></script>
@@ -1091,6 +1154,65 @@ const Rikki = (() => {
     return totals.map((t, i) => (t === best ? i : -1)).filter((i) => i >= 0);
   }
 
+  // Best round score is a made bid of every trick: 10 + 2c.
+  // Worst round score is missing by every trick: -2c.
+  // The largest pairwise swing in a c-card round is therefore (10 + 2c) - (-2c) = 10 + 4c.
+  function roundSwing(cards) {
+    const c = Math.max(0, Math.round(Number(cards) || 0));
+    return 10 + 4 * c;
+  }
+
+  function remainingSwing(cardsList) {
+    return (cardsList || []).reduce((sum, cards) => sum + roundSwing(cards), 0);
+  }
+
+  function sharedPlaces(totals) {
+    return (totals || []).map((score) => 1 + totals.filter((other) => other > score).length);
+  }
+
+  function confirmedPlaces(totals, remainingCards) {
+    const scores = totals || [];
+    const left = remainingCards || [];
+    if (!left.length) return sharedPlaces(scores);
+    const swing = remainingSwing(left);
+    return scores.map((score, i) => {
+      let ahead = 0;
+      for (let j = 0; j < scores.length; j++) {
+        if (j === i) continue;
+        if (scores[j] - score > swing) ahead += 1;
+        else if (score - scores[j] > swing) continue;
+        else return null;
+      }
+      return ahead + 1;
+    });
+  }
+
+  function lastPlaceFlags(totals) {
+    if (!totals || !totals.length) return [];
+    const worst = Math.min.apply(null, totals);
+    return totals.map((score) => score === worst);
+  }
+
+  function placeClass(place, playerCount, isLast) {
+    if (place == null) return "";
+    if (place === 1) return "place-gold";
+    if (playerCount === 2) return "place-grey";
+    if (place === 2) return "place-silver";
+    if (playerCount >= 4 && isLast) return "place-grey";
+    if (place === 3) return "place-bronze";
+    return "";
+  }
+
+  function placeLabel(place) {
+    if (place == null) return "";
+    const n = place % 100;
+    if (n >= 11 && n <= 13) return place + "th";
+    if (place % 10 === 1) return place + "st";
+    if (place % 10 === 2) return place + "nd";
+    if (place % 10 === 3) return place + "rd";
+    return place + "th";
+  }
+
   return {
     maxCards,
     clampPeak,
@@ -1108,6 +1230,13 @@ const Rikki = (() => {
     collectedValid,
     runningTotals,
     leaderIndexes,
+    roundSwing,
+    remainingSwing,
+    sharedPlaces,
+    confirmedPlaces,
+    lastPlaceFlags,
+    placeClass,
+    placeLabel,
   };
 })();
 /* --- RIKKI LOGIC END --- */
@@ -1179,14 +1308,32 @@ function nameKey(s) {
   return normName(s).toLowerCase();
 }
 
+function activeProfiles() {
+  return profiles.filter((p) => p && p.id && p.name && !p.removed);
+}
+
 function getProfile(id) {
-  return profiles.find((p) => p.id === id) || null;
+  return activeProfiles().find((p) => p.id === id) || null;
 }
 
 function findProfilesByName(name) {
   const k = nameKey(name);
   if (!k) return [];
-  return profiles.filter((p) => nameKey(p.name) === k);
+  return activeProfiles().filter((p) => nameKey(p.name) === k);
+}
+
+function nameTaken(key, exceptId) {
+  return profiles.some((p) => p && !p.removed && p.id !== exceptId && nameKey(p.name) === key);
+}
+
+function hiddenNameKeys() {
+  const keys = new Set();
+  profiles.forEach((p) => {
+    if (!p) return;
+    if (p.removed && p.name) keys.add(nameKey(p.name));
+    (p.formerKeys || []).forEach((key) => { if (key) keys.add(key); });
+  });
+  return keys;
 }
 
 function seatedIds() {
@@ -1197,14 +1344,38 @@ function matchHasTest(match) {
   return (match.players || []).some((p) => isTestName(p && p.name != null ? p.name : p));
 }
 
+function matchWonBy(match, profileId) {
+  if (!match || !profileId) return false;
+  const players = match.players || [];
+  const index = players.findIndex((p) => p && p.id === profileId);
+  if (index < 0) return false;
+  const totals = match.totals || [];
+  if (totals.length === players.length && totals.length) {
+    const best = Math.max.apply(null, totals.map((total) => Number(total) || 0));
+    return (Number(totals[index]) || 0) === best;
+  }
+  return (match.winnerIds || []).includes(profileId);
+}
+
+function matchWinnerNames(match) {
+  const players = (match && match.players) || [];
+  const totals = (match && match.totals) || [];
+  if (players.length && totals.length === players.length) {
+    const best = Math.max.apply(null, totals.map((total) => Number(total) || 0));
+    return players.filter((_, index) => (Number(totals[index]) || 0) === best).map((player) => player.name);
+  }
+  if (match && match.winnerNames && match.winnerNames.length) return match.winnerNames;
+  return players.filter((player) => (match.winnerIds || []).includes(player.id)).map((player) => player.name);
+}
+
 function winsFor(profileId) {
   if (!profileId) return 0;
-  return matches.filter((m) => !matchHasTest(m) && (m.winnerIds || []).includes(profileId)).length;
+  return matches.filter((m) => !matchHasTest(m) && matchWonBy(m, profileId)).length;
 }
 
 function profileStats(profileId) {
   const played = matches.filter((m) => !matchHasTest(m) && (m.players || []).some((p) => p.id === profileId));
-  const won = played.filter((m) => (m.winnerIds || []).includes(profileId));
+  const won = played.filter((m) => matchWonBy(m, profileId));
   const scores = played.map((m) => {
     const i = m.players.findIndex((p) => p.id === profileId);
     return i >= 0 ? Number(m.totals[i]) || 0 : 0;
@@ -1277,8 +1448,12 @@ function fillNameList() {
   const list = document.getElementById("boki-names");
   if (!list) return;
   const names = new Map();
-  profiles.forEach((p) => { if (p && p.name) names.set(nameKey(p.name), p.name); });
-  sharedPlayers.forEach((p) => { if (p && p.name) names.set(p.nameKey || nameKey(p.name), p.name); });
+  const hidden = hiddenNameKeys();
+  profiles.forEach((p) => { if (p && p.name && !p.removed) names.set(nameKey(p.name), p.name); });
+  sharedPlayers.forEach((p) => {
+    const key = p && (p.nameKey || nameKey(p.name));
+    if (p && p.name && !hidden.has(key)) names.set(key, p.name);
+  });
   list.replaceChildren();
   names.forEach((name) => {
     const option = document.createElement("option");
@@ -1326,7 +1501,7 @@ async function load() {
   } catch (e) { /* corrupt or offline */ }
   try {
     for (const p of profiles) {
-      if (p && p.name) await rememberPlayer(p.name);
+      if (p && p.name && !p.removed) await rememberPlayer(p.name);
     }
     sharedPlayers = await listPlayers();
     fillNameList();
@@ -1437,17 +1612,21 @@ function refreshSeatBadge(wrap, i, input) {
 }
 
 function renderChips() {
-  const extras = sharedPlayers.filter((sp) => sp && sp.name && !profiles.some((p) => nameKey(p.name) === (sp.nameKey || nameKey(sp.name))));
-  if (!profiles.length && !extras.length) {
+  const hidden = hiddenNameKeys();
+  const extras = sharedPlayers.filter((sp) => sp && sp.name && !hidden.has(sp.nameKey || nameKey(sp.name)) && !profiles.some((p) => nameKey(p.name) === (sp.nameKey || nameKey(sp.name))));
+  const live = activeProfiles();
+  if (!live.length && !extras.length) {
     ui.chipsWrap.hidden = true;
     ui.chips.innerHTML = "";
     return;
   }
   ui.chipsWrap.hidden = false;
   const used = new Set(seatedIds());
-  const sorted = profiles.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const sorted = live.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
   ui.chips.innerHTML = "";
   sorted.forEach((p) => {
+    const pack = document.createElement("span");
+    pack.className = "chip-pack";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pick-chip" + (used.has(p.id) ? " seated" : "");
@@ -1456,7 +1635,20 @@ function renderChips() {
     if (!used.has(p.id)) {
       btn.addEventListener("click", () => assignSeat(focusedOrEmptySeat(), p));
     }
-    ui.chips.appendChild(btn);
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "mini-act";
+    edit.textContent = "✎";
+    edit.setAttribute("aria-label", "Edit " + p.name);
+    edit.addEventListener("click", () => openEditPlayer(p.id));
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "mini-act danger";
+    del.textContent = "✕";
+    del.setAttribute("aria-label", "Delete " + p.name);
+    del.addEventListener("click", () => confirmDeletePlayer(p.id));
+    pack.append(btn, edit, del);
+    ui.chips.appendChild(pack);
   });
   extras.forEach((sp) => {
     const btn = document.createElement("button");
@@ -1762,28 +1954,36 @@ function dealerMark(name, isDealer) {
   return (isDealer ? dealerDot() : "") + "<strong>" + esc(name) + "</strong>";
 }
 
-function nameWithWins(name, profileId, isLeader) {
-  return esc(name) + winsBadge(profileId) + (isLeader ? " ★" : "");
+function nameWithWins(name, profileId) {
+  return esc(name) + winsBadge(profileId);
 }
 
-function renderBoard(src, opts) {
-  const g = src || game;
-  const readOnly = !!(opts && opts.readOnly);
+function boardProgress(g) {
   const n = g.players.length;
   const completedScores = [];
   for (let r = 0; r < g.rounds.length; r++) {
     if (g.results[r].scores.every((s) => s != null)) completedScores.push(g.results[r].scores);
     else break;
   }
+  const remaining = g.rounds.slice(completedScores.length);
   const { totals, history } = Rikki.runningTotals(completedScores, n);
-  const leaders = Rikki.leaderIndexes(totals.length ? totals : Array(n).fill(0));
-  const showLeaders = completedScores.length > 0;
+  const displayTotals = totals.length ? totals : Array(n).fill(0);
+  const places = Rikki.confirmedPlaces(displayTotals, remaining);
+  const lasts = Rikki.lastPlaceFlags(displayTotals);
+  return { completedScores, remaining, totals, history, displayTotals, places, lasts };
+}
+
+function renderBoard(src, opts) {
+  const g = src || game;
+  const readOnly = !!(opts && opts.readOnly);
+  const n = g.players.length;
+  const { history, displayTotals, places, lasts } = boardProgress(g);
   const ids = g.profileIds || g.players.map(() => null);
 
   let html = "<thead><tr><th class='meta'>Cards</th>";
   for (let i = 0; i < n; i++) {
-    html += "<th class='" + (showLeaders && leaders.includes(i) ? "leader" : "") + "'>" +
-      nameWithWins(g.players[i], ids[i], showLeaders && leaders.includes(i)) + "</th>";
+    const tint = Rikki.placeClass(places[i], n, lasts[i]);
+    html += "<th class='" + tint + "'>" + nameWithWins(g.players[i], ids[i]) + "</th>";
   }
   html += "</tr></thead><tbody>";
 
@@ -1801,7 +2001,7 @@ function renderBoard(src, opts) {
     html += "<tr class='" + cls + "' data-edit-round='" + (!readOnly && done ? r : "") + "'>";
     html += "<td class='meta'><span class='r-num'>" + cards + "</span></td>";
     for (let i = 0; i < n; i++) {
-      const lead = showLeaders && leaders.includes(i) ? " leader" : "";
+      const tint = Rikki.placeClass(places[i], n, lasts[i]);
       const isDealer = i === dealerIdx;
       const dot = isDealer ? dealerDot() : "";
       if (done) {
@@ -1809,7 +2009,7 @@ function renderBoard(src, opts) {
         const got = res.collected[i];
         const pts = res.scores[i];
         const run = history[r] ? history[r][i] : pts;
-        html += "<td class='" + lead + "'><div class='cell-pred'>" + dot + "<b>" + pred + "</b> → " + got + "</div>" +
+        html += "<td class='" + tint + "'><div class='cell-pred'>" + dot + "<b>" + pred + "</b> → " + got + "</div>" +
           "<div class='cell-pts " + (pts >= 0 ? "up" : "down") + "'>" + (pts > 0 ? "+" : "") + pts + "</div>" +
           "<div class='cell-tot'>Total " + run + "</div></td>";
       } else if (isCurrent && (game.phase === "collecting" || game.phase === "recap" || game.phase === "bidding")) {
@@ -1817,18 +2017,16 @@ function renderBoard(src, opts) {
         const got = res.collected[i];
         const predText = game.phase === "bidding" ? "…" : String(pred);
         const gotText = got == null ? "—" : String(got);
-        html += "<td class='" + lead + "'><div class='cell-pred'>" + dot + "<b>" + predText + "</b> → " + gotText + "</div><div class='cell-tot'>" + (isCurrent ? "this round" : "") + "</div></td>";
+        html += "<td class='" + tint + "'><div class='cell-pred'>" + dot + "<b>" + predText + "</b> → " + gotText + "</div><div class='cell-tot'>" + (isCurrent ? "this round" : "") + "</div></td>";
       } else {
-        html += "<td class='" + lead + "'><div class='cell-pred'>" + dot + "—</div></td>";
+        html += "<td class='" + tint + "'><div class='cell-pred'>" + dot + "—</div></td>";
       }
     }
     html += "</tr>";
   }
   html += "</tbody><tfoot><tr><td class='meta'>Total</td>";
-  const displayTotals = totals.length ? totals : Array(n).fill(0);
-  const footLeaders = showLeaders ? leaders : [];
   for (let i = 0; i < n; i++) {
-    html += "<td class='" + (footLeaders.includes(i) ? "leader" : "") + "'>" + displayTotals[i] + "</td>";
+    html += "<td class='" + Rikki.placeClass(places[i], n, lasts[i]) + "'>" + displayTotals[i] + "</td>";
   }
   html += "</tr></tfoot>";
   ui.board.innerHTML = html;
@@ -1845,15 +2043,13 @@ function renderBoard(src, opts) {
 
 function renderTotalsStrip() {
   const n = game.players.length;
-  const completed = game.results.filter((r) => r.scores.every((s) => s != null)).map((r) => r.scores);
-  const { totals } = Rikki.runningTotals(completed, n);
-  const leaders = Rikki.leaderIndexes(totals.length ? totals : Array(n).fill(0));
-  const show = completed.length > 0;
+  const { displayTotals, places, lasts } = boardProgress(game);
   const currentDealer = Rikki.dealerIndex(currentRoundIndex(), n);
   ui.totals.innerHTML = game.players.map((name, i) => {
-    return '<div class="chip' + (show && leaders.includes(i) ? " leader" : "") + '"><div class="cn">' +
+    const tint = Rikki.placeClass(places[i], n, lasts[i]);
+    return '<div class="chip' + (tint ? " " + tint : "") + '"><div class="cn">' +
       dealerMark(name, i === currentDealer) + winsBadge(playerProfileId(i)) +
-      (show && leaders.includes(i) ? " ★" : "") + '</div><div class="cs">' + (totals[i] || 0) + "</div></div>";
+      '</div><div class="cs">' + (displayTotals[i] || 0) + "</div></div>";
   }).join("");
 }
 
@@ -2157,11 +2353,12 @@ function renderResults(match) {
   const n = src.players.length;
   const completed = src.results.map((r) => r.scores);
   const { totals } = Rikki.runningTotals(completed, n);
+  const places = Rikki.sharedPlaces(totals);
+  const lasts = Rikki.lastPlaceFlags(totals);
   const ranking = totals.map((t, i) => ({ name: src.players[i], score: t, i, id: (src.profileIds && src.profileIds[i]) || (match && match.players[i] && match.players[i].id) || null }))
     .sort((a, b) => b.score - a.score || a.i - b.i);
   const best = ranking[0].score;
   const winners = ranking.filter((r) => r.score === best);
-  const medal = ["1st", "2nd", "3rd", "4th", "5th", "6th"];
   const endedAt = historical ? match.endedAt : (game && game.endedAt);
   let title, sub;
   if (winners.length === 1) {
@@ -2177,8 +2374,9 @@ function renderResults(match) {
   html += '<p class="winner-name">' + title + "</p>";
   html += '<p class="winner-score">' + esc(sub) + "</p>";
   html += "<ul class='rank-list'>";
-  ranking.forEach((r, place) => {
-    html += '<li class="' + (r.score === best ? "first" : "") + '"><span class="place">' + medal[place] + '</span><span class="who-cell">';
+  ranking.forEach((r) => {
+    const place = places[r.i];
+    html += '<li class="' + Rikki.placeClass(place, n, lasts[r.i]) + '"><span class="place">' + Rikki.placeLabel(place) + '</span><span class="who-cell">';
     if (r.id) html += '<button type="button" class="link-name" data-profile="' + r.id + '">' + esc(r.name) + "</button>";
     else html += "<span>" + esc(r.name) + "</span>";
     html += winsBadge(r.id) + "</span><span class='score'>" + r.score + "</span></li>";
@@ -2229,13 +2427,12 @@ function showReviewBoard(src, historical) {
   setScreen("game");
   renderBoard(src, { readOnly: historical });
   const n = src.players.length;
-  const completed = src.results.filter((r) => r.scores.every((s) => s != null)).map((r) => r.scores);
-  const { totals } = Rikki.runningTotals(completed, n);
-  const leaders = Rikki.leaderIndexes(totals);
+  const { displayTotals, places, lasts } = boardProgress(src);
   ui.totals.innerHTML = src.players.map((name, i) => {
-    return '<div class="chip' + (leaders.includes(i) ? " leader" : "") + '"><div class="cn">' +
+    const tint = Rikki.placeClass(places[i], n, lasts[i]);
+    return '<div class="chip' + (tint ? " " + tint : "") + '"><div class="cn">' +
       esc(name) + winsBadge((src.profileIds && src.profileIds[i]) || null) +
-      (leaders.includes(i) ? " ★" : "") + '</div><div class="cs">' + (totals[i] || 0) + "</div></div>";
+      '</div><div class="cs">' + (displayTotals[i] || 0) + "</div></div>";
   }).join("");
   ui.banner.innerHTML = '<div class="kicker">Game over</div><h2>Full scoreboard</h2><p>' +
     (historical ? "This is a saved match." : "Tap a round if you need to correct it, or go back to the results.") + "</p>";
@@ -2262,15 +2459,18 @@ function openHistory(back) {
 
 function renderHistory() {
   let html = "";
-  if (profiles.length) {
+  const live = activeProfiles();
+  if (live.length) {
     html += '<div class="label" style="padding:8px 8px 0">Players</div>';
-    const sorted = profiles.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+    const sorted = live.slice().sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
     sorted.forEach((p) => {
       if (isTestName(p.name)) return;
       const st = profileStats(p.id);
-      html += '<button type="button" class="player-item" data-profile="' + p.id + '"><span class="who">' +
+      html += '<div class="player-item"><button type="button" class="player-open" data-profile="' + p.id + '"><span class="who">' +
         esc(p.name) + winsBadge(p.id) + "</span><span class='muted'>" + st.played + " match" + (st.played === 1 ? "" : "es") +
-        (st.played ? " · " + st.won + " won" : "") + "</span></button>";
+        (st.played ? " · " + st.won + " won" : "") + '</span></button>' +
+        '<button type="button" class="mini-act" data-edit="' + p.id + '" aria-label="Edit ' + esc(p.name) + '">✎</button>' +
+        '<button type="button" class="mini-act danger" data-delete="' + p.id + '" aria-label="Delete ' + esc(p.name) + '">✕</button></div>';
     });
   }
   html += '<div class="label" style="padding:12px 8px 0">Matches</div>';
@@ -2279,7 +2479,7 @@ function renderHistory() {
   } else {
     matches.forEach((m) => {
       const line = m.players.map((p, i) => esc(p.name) + " " + (m.totals[i] != null ? m.totals[i] : "")).join(" · ");
-      const winners = (m.winnerNames && m.winnerNames.length) ? m.winnerNames : m.players.filter((p) => (m.winnerIds || []).includes(p.id)).map((p) => p.name);
+      const winners = matchWinnerNames(m);
       const peak = m.peak || Rikki.peakFromRounds(m.rounds);
       const nRounds = (m.rounds && m.rounds.length) ? m.rounds.length : Rikki.roundCount(peak);
       html += '<button type="button" class="match-item" data-match="' + m.id + '">' +
@@ -2291,6 +2491,12 @@ function renderHistory() {
   ui.historyCard.innerHTML = html;
   ui.historyCard.querySelectorAll("[data-profile]").forEach((btn) => {
     btn.addEventListener("click", () => openProfile(btn.getAttribute("data-profile"), "history"));
+  });
+  ui.historyCard.querySelectorAll("[data-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => openEditPlayer(btn.getAttribute("data-edit")));
+  });
+  ui.historyCard.querySelectorAll("[data-delete]").forEach((btn) => {
+    btn.addEventListener("click", () => confirmDeletePlayer(btn.getAttribute("data-delete")));
   });
   ui.historyCard.querySelectorAll("[data-match]").forEach((btn) => {
     btn.addEventListener("click", () => openMatch(btn.getAttribute("data-match")));
@@ -2334,18 +2540,80 @@ function renderProfile() {
     html += '<div class="label" style="text-align:left;margin-top:8px">Recent matches</div>';
     played.slice(0, 8).forEach((m) => {
       const i = m.players.findIndex((x) => x.id === p.id);
-      const won = (m.winnerIds || []).includes(p.id);
+      const won = matchWonBy(m, p.id);
       html += '<button type="button" class="match-item" data-match="' + m.id + '">' +
         '<span class="when">' + esc(formatDateTime(m.endedAt)) + (won ? " · Won" : "") + "</span>" +
         '<span class="who">Scored ' + m.totals[i] + "</span></button>";
     });
   }
-  html += '<button type="button" class="btn btn-danger-outline btn-full" id="delete-player" style="margin-top:16px">Delete player</button>';
+  html += '<button type="button" class="btn btn-secondary btn-full" id="edit-player" style="margin-top:16px">Edit name</button>';
+  html += '<button type="button" class="btn btn-danger-outline btn-full" id="delete-player" style="margin-top:8px">Delete player</button>';
   ui.profileCard.innerHTML = html;
   ui.profileCard.querySelectorAll("[data-match]").forEach((btn) => {
     btn.addEventListener("click", () => openMatch(btn.getAttribute("data-match")));
   });
+  document.getElementById("edit-player").addEventListener("click", () => openEditPlayer(p.id));
   document.getElementById("delete-player").addEventListener("click", () => confirmDeletePlayer(p.id));
+}
+
+let editingPlayerId = null;
+function openEditPlayer(id) {
+  const p = getProfile(id);
+  if (!p) return;
+  editingPlayerId = id;
+  document.getElementById("edit-name").value = p.name;
+  document.getElementById("edit-error").textContent = "";
+  document.getElementById("edit-modal").classList.add("open");
+  document.getElementById("edit-name").focus();
+}
+function closeEditPlayer() {
+  editingPlayerId = null;
+  document.getElementById("edit-modal").classList.remove("open");
+}
+function saveEditedPlayer() {
+  const p = getProfile(editingPlayerId);
+  if (!p) { closeEditPlayer(); return; }
+  const next = normName(document.getElementById("edit-name").value);
+  if (!next) {
+    document.getElementById("edit-error").textContent = "Type a name.";
+    return;
+  }
+  const key = nameKey(next);
+  if (nameTaken(key, p.id)) {
+    document.getElementById("edit-error").textContent = "That name is already saved.";
+    return;
+  }
+  const oldKey = nameKey(p.name);
+  if (key !== oldKey) {
+    p.formerKeys = Array.from(new Set([...(p.formerKeys || []), oldKey]));
+    matches.forEach((match) => {
+      (match.players || []).forEach((player) => {
+        if (player && player.id === p.id) player.name = next;
+      });
+      if (Array.isArray(match.winnerNames)) {
+        match.winnerNames = match.winnerNames.map((name) => nameKey(name) === oldKey ? next : name);
+      }
+      match.updatedAt = Date.now();
+    });
+    setupSeats.forEach((seat) => {
+      if (seat.profileId === p.id) seat.name = next;
+    });
+    if (game && Array.isArray(game.profileIds)) {
+      game.profileIds.forEach((id, index) => {
+        if (id === p.id && Array.isArray(game.players)) game.players[index] = next;
+      });
+    }
+  }
+  p.name = next;
+  p.updatedAt = Date.now();
+  rememberPlayer(next).catch(() => {});
+  closeEditPlayer();
+  save();
+  fillNameList();
+  if (ui.setup.classList.contains("active")) renderSetup();
+  if (document.getElementById("screen-history").classList.contains("active")) renderHistory();
+  if (document.getElementById("screen-profile").classList.contains("active")) renderProfile();
+  if (document.getElementById("screen-game").classList.contains("active")) renderGame();
 }
 
 function confirmDeletePlayer(id) {
@@ -2353,10 +2621,14 @@ function confirmDeletePlayer(id) {
   if (!p) return;
   askConfirm({
     title: "Delete " + p.name + "?",
-    body: "Their profile and career stats will be removed. Past matches will still show the name, but it will no longer be linked.",
+    body: "They will disappear from the saved names. Past matches will still show the name.",
     yes: "Yes, delete player",
   }, () => {
-    profiles = profiles.filter((x) => x.id !== id);
+    const gone = profiles.find((x) => x.id === id);
+    if (gone) {
+      gone.removed = true;
+      gone.updatedAt = Date.now();
+    }
     setupSeats.forEach((s) => { if (s.profileId === id) s.profileId = null; });
     if (game && game.profileIds) game.profileIds = game.profileIds.map((x) => (x === id ? null : x));
     closeConfirm();
@@ -2462,6 +2734,11 @@ document.getElementById("confirm-yes").addEventListener("click", () => {
   if (fn) fn();
 });
 document.getElementById("confirm-no").addEventListener("click", closeConfirm);
+document.getElementById("edit-save").addEventListener("click", saveEditedPlayer);
+document.getElementById("edit-cancel").addEventListener("click", closeEditPlayer);
+document.getElementById("edit-name").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") { event.preventDefault(); saveEditedPlayer(); }
+});
 document.querySelectorAll("[data-open-help]").forEach((btn) => btn.addEventListener("click", () => ui.help.classList.add("open")));
 document.getElementById("help-close").addEventListener("click", () => ui.help.classList.remove("open"));
 ui.help.addEventListener("click", (e) => { if (e.target === ui.help) ui.help.classList.remove("open"); });
