@@ -28,9 +28,15 @@ export function rikiStandings(matches) {
       row.played += 1;
       const total = match.totals && match.totals[index];
       row.points += Number(total) || 0;
-      const byId = player && player.id && (match.winnerIds || []).includes(player.id);
-      const byName = (match.winnerNames || []).some((n) => nameKey(n) === key);
-      if (byId || byName) row.wins += 1;
+      const totals = match.totals || [];
+      if (totals.length === players.length && totals.length) {
+        const best = Math.max.apply(null, totals.map((value) => Number(value) || 0));
+        if ((Number(total) || 0) === best) row.wins += 1;
+      } else {
+        const byId = player && player.id && (match.winnerIds || []).includes(player.id);
+        const byName = (match.winnerNames || []).some((n) => nameKey(n) === key);
+        if (byId || byName) row.wins += 1;
+      }
     });
   }
   return [...map.values()]

@@ -61,7 +61,7 @@ if (kind === "tablice") {
   const data = await loadRiki();
   const rows = rikiStandings(data && data.matches);
   render(["", "Player", "Wins", "Average", "Matches"], rows.map((row, index) => [
-    String(index + 1),
+    String(1 + rows.filter((other) => other.wins > row.wins || (other.wins === row.wins && other.avg > row.avg)).length),
     row.name,
     String(row.wins),
     row.played ? (Math.round(row.avg * 10) / 10).toString() : "–",

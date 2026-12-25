@@ -118,7 +118,7 @@ function mergeTablice(local, remoteProfiles, remoteMatches) {
 
 function mergeRiki(local, remoteProfiles, remoteMatches) {
   const base = local && typeof local === "object" ? { ...local } : { version: 2, profiles: [], matches: [] };
-  base.profiles = mergeById(base.profiles, remoteProfiles).filter((p) => p && p.id && p.name && !p.removed);
+  base.profiles = mergeById(base.profiles, remoteProfiles).filter((p) => p && p.id && p.name);
   base.matches = mergeById(base.matches, remoteMatches).filter((m) => m && m.id && !m.removed);
   base.matches.sort((a, b) => String(b.endedAt || "").localeCompare(String(a.endedAt || "")));
   if (!base.version) base.version = 2;

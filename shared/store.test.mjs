@@ -53,6 +53,10 @@ const ranks = rikiStandings([
   { players: [{ id: "a", name: "Boris Kovacevic" }, { id: "b", name: "Mum" }], totals: [8, 8], winnerIds: ["a", "b"], winnerNames: ["Boris Kovacevic", "Mum"] },
 ]);
 t("Riki ranks by wins then average points", ranks[0].name === "Boris Kovacevic" && ranks[0].wins === 2 && ranks[1].wins === 2 && ranks[0].avg > ranks[1].avg, JSON.stringify(ranks));
+const tiedOnlyTotals = rikiStandings([
+  { players: [{ id: "a", name: "Boris Kovacevic" }, { id: "b", name: "Mum" }], totals: [11, 11], winnerIds: ["a"], winnerNames: ["Boris Kovacevic"] },
+]);
+t("a tied top score credits both players with a win", tiedOnlyTotals[0].wins === 1 && tiedOnlyTotals[1].wins === 1, JSON.stringify(tiedOnlyTotals));
 
 await store.recordChessResult({ id: "c1", white: "Boris Kovacevic", black: "Mum", result: "1-0" });
 await store.recordChessResult({ id: "c2", white: "Mum", black: "Boris Kovacevic", result: "1/2-1/2" });
