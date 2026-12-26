@@ -772,6 +772,225 @@
       border: 1.5px solid #e3b4bb;
     }
 
+    /* ——— First dealer roulette ——— */
+    .draw-wrap { max-width: 920px; margin: 0 auto; padding-bottom: 8px; }
+    .draw-hero { text-align: center; color: var(--cream); margin-bottom: 12px; }
+    .draw-hero .kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      font-weight: 700;
+    }
+    .draw-hero h2 {
+      margin: 4px 0 6px;
+      font-size: clamp(26px, 5vw, 36px);
+      color: var(--white);
+    }
+    .draw-hero p { margin: 0; color: var(--cream-2); font-size: 16px; }
+    .draw-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .draw-card { padding: 18px 18px 16px; }
+    .wheel-stage {
+      position: relative;
+      width: min(68vw, 300px);
+      height: min(68vw, 300px);
+      margin: 8px auto 12px;
+    }
+    .wheel-spin {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 0 0 8px #0d1f16;
+      transform: rotate(0deg);
+      will-change: transform;
+    }
+    .wheel-spin svg { display: block; width: 100%; height: 100%; }
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 0;
+      height: 0;
+      margin-left: -14px;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold-2);
+      filter: drop-shadow(0 2px 0 #0d1f16);
+      z-index: 3;
+      transform-origin: 50% 0;
+    }
+    .wheel-pointer.tick { animation: pointer-tick 90ms ease-out; }
+    @keyframes pointer-tick {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(4px) scale(1.08); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .wheel-hub {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+      border-radius: 50%;
+      background: var(--felt);
+      color: var(--gold-2);
+      border: 4px solid var(--gold-2);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    }
+    .wheel-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+    .wheel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1.5px solid var(--cream-3);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .wheel-chip .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .wheel-chip.live { border-color: var(--gold); background: #fff6d4; }
+    .wheel-chip.winner { border-color: var(--gold-deep); background: #fff6d4; box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.28); }
+    .draw-status {
+      min-height: 1.4em;
+      text-align: center;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .winner-reveal {
+      text-align: center;
+      padding: 12px 10px 4px;
+      animation: reveal-pop 420ms cubic-bezier(.2,1.2,.3,1);
+    }
+    @keyframes reveal-pop {
+      0% { transform: scale(0.86); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .winner-reveal .badge {
+      display: inline-block;
+      background: #fff6d4;
+      color: var(--gold-deep);
+      border: 1.5px solid var(--gold-2);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .winner-reveal h3 {
+      margin: 8px 0 2px;
+      font-size: clamp(28px, 6vw, 40px);
+      color: var(--felt);
+    }
+    .winner-reveal p { margin: 0; color: var(--ink-soft); }
+    .confetti {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 4;
+    }
+    .confetti i {
+      position: absolute;
+      top: -12px;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      animation: confetti-fall 1.4s ease-in forwards;
+    }
+    @keyframes confetti-fall {
+      to { transform: translateY(380px) rotate(240deg); opacity: 0.15; }
+    }
+    .seat-list { display: grid; gap: 8px; margin: 8px 0 14px; }
+    .seat-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 6px 8px 6px 6px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1.5px solid var(--cream-3);
+    }
+    .seat-row.dealer {
+      background: #fff6d4;
+      border-color: var(--gold-2);
+    }
+    .seat-row.picked { border-color: var(--felt); box-shadow: 0 0 0 3px rgba(28, 67, 50, 0.18); }
+    .seat-row .who { font-weight: 700; font-size: 17px; min-width: 0; }
+    .seat-row .who small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+    .seat-move { display: flex; gap: 6px; }
+    .seat-move button {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--felt);
+      color: var(--gold-2);
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 0 #0d1f16;
+    }
+    .seat-move button:disabled { background: #c5bca8; color: #f4efe3; box-shadow: none; }
+    .seat-hint { margin: 0 0 10px; color: var(--ink-soft); font-size: 14px; line-height: 1.4; }
+    .draw-wait {
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 28px 12px;
+    }
+    .draw-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 4px 0 calc(8px + var(--safe-b));
+    }
+    .draw-actions .btn-ghost {
+      background: rgba(255, 253, 248, 0.12);
+      color: var(--cream);
+      border-color: rgba(232, 212, 139, 0.35);
+    }
+    .seat-move button:disabled {
+      background: var(--cream-3);
+      color: var(--muted);
+      box-shadow: none;
+    }
+
     @media (max-width: 900px), (orientation: portrait) {
       .game-grid {
         grid-template-columns: 1fr;
@@ -779,6 +998,16 @@
       .board-scroll { max-height: 42vh; }
       .totals-strip { display: flex; }
       .action-card { order: -1; }
+      .draw-grid { grid-template-columns: 1fr; }
+      .draw-wrap { padding-bottom: calc(132px + var(--safe-b)); }
+      .draw-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        margin-top: 10px;
+        padding: 12px 0 calc(10px + var(--safe-b));
+        background: linear-gradient(180deg, rgba(16, 38, 28, 0), rgba(16, 38, 28, 0.94) 28%);
+      }
     }
     @media (orientation: landscape) and (max-height: 800px) {
       .board-scroll { max-height: calc(100dvh - 120px); }
@@ -801,6 +1030,33 @@
       input[type="range"] { margin: 8px 0 0; }
       .label { margin-bottom: 4px; }
       .help-link { min-height: 36px; line-height: 36px; margin-top: 2px; }
+      .draw-hero { margin-bottom: 6px; }
+      .draw-hero h2 { font-size: 24px; }
+      .draw-hero p { font-size: 14px; }
+      .draw-card { padding: 10px 12px 10px; }
+      .wheel-stage { width: min(34vh, 168px); height: min(34vh, 168px); margin: 4px auto 6px; }
+      .draw-wrap { padding-bottom: calc(118px + var(--safe-b)); }
+      .draw-hero h2 { font-size: 22px; }
+      .draw-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        background: linear-gradient(180deg, rgba(16, 38, 28, 0), rgba(16, 38, 28, 0.94) 28%);
+        padding-top: 8px;
+      }
+      .wheel-hub { width: 48px; height: 48px; margin: -24px 0 0 -24px; font-size: 10px; }
+      .seat-row { min-height: 48px; }
+      .seat-move button { width: 40px; height: 40px; }
+      .draw-grid { grid-template-columns: minmax(240px, 0.9fr) minmax(260px, 1.1fr); }
+    }
+    @media (orientation: landscape) and (min-height: 801px) {
+      .wheel-stage { width: min(34vh, 250px); height: min(34vh, 250px); }
+      .draw-hero { margin-bottom: 8px; }
+      .draw-hero h2 { font-size: 30px; }
+      .draw-card { padding: 12px 14px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-pointer.tick, .winner-reveal, .confetti i { animation: none; }
     }
   </style>
 </head>
@@ -864,10 +1120,51 @@
           </div>
 
           <div class="setup-actions">
-            <button type="button" class="btn btn-primary btn-full" id="start-btn">Start game</button>
+            <button type="button" class="btn btn-primary btn-full" id="start-btn">Choose first dealer</button>
             <button type="button" class="btn btn-ghost btn-full" id="resume-btn" hidden>Continue saved game</button>
           </div>
           <button type="button" class="help-link" data-open-help>How to play &amp; scoring</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIRST DEALER ROULETTE -->
+    <section id="screen-draw" class="screen">
+      <div class="topbar setup-nav">
+        <button type="button" class="icon-btn" id="draw-back">Back</button>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" data-open-help>Help</button>
+        </div>
+      </div>
+      <div class="draw-wrap">
+        <div class="draw-hero">
+          <div class="kicker">Before round 1</div>
+          <h2>First dealer roulette</h2>
+          <p>Spin to see who deals first, then set the seating order around the table.</p>
+        </div>
+        <div class="draw-grid">
+          <div class="panel draw-card">
+            <div class="wheel-stage" id="wheel-stage">
+              <div class="wheel-pointer" id="wheel-pointer" aria-hidden="true"></div>
+              <div class="wheel-spin" id="wheel-spin">
+                <svg id="wheel-svg" viewBox="0 0 320 320" role="img" aria-label="Player roulette wheel"></svg>
+              </div>
+              <div class="wheel-hub">DEAL</div>
+            </div>
+            <div class="wheel-legend" id="wheel-legend"></div>
+            <p class="draw-status" id="draw-status" aria-live="polite">Tap Spin roulette to pick the first dealer.</p>
+          </div>
+          <div class="panel draw-card" id="seat-card">
+            <div class="label">Seating order</div>
+            <div id="seat-panel">
+              <p class="draw-wait">The first dealer is locked in Seat 1 after the wheel lands. Then arrange everyone else as you are sitting.</p>
+            </div>
+          </div>
+        </div>
+        <div class="draw-actions" id="draw-actions">
+          <button type="button" class="btn btn-primary btn-full" id="spin-btn">Spin roulette</button>
+          <button type="button" class="btn btn-ghost btn-full" id="respin-btn" hidden>Re-spin</button>
+          <button type="button" class="btn btn-primary btn-full" id="draw-start-btn" hidden>Start game</button>
         </div>
       </div>
     </section>
@@ -993,7 +1290,7 @@
       </div>
       <div class="help-section">
         <h3>Dealing &amp; bidding</h3>
-        <p>The dealer moves around the table in order: player 1 deals round 1, player 2 deals round 2, and so on. Bidding starts with the player after the dealer, so the dealer always bids last.</p>
+        <p>After you enter the names, spin the roulette to pick who deals first. Then set the seating order around the table. The first dealer is Seat 1 and deals round 1; the next seat deals round 2, and so on. Bidding starts with the player after the dealer, so the dealer always bids last.</p>
         <p>Each player predicts how many tricks they will win, from 0 up to the number of cards that round.</p>
         <p><strong>Last-bidder rule:</strong> in rounds with more than one card, the final bidder may not choose a number that would make the bids add up exactly to the number of cards. That way it is impossible for everybody to be right. In the one-card rounds (the first and last of the match), this restriction is lifted, so everyone can be right.</p>
       </div>
@@ -1013,7 +1310,7 @@
       </div>
       <div class="help-section">
         <h3>Using this scorekeeper</h3>
-        <p>Enter bids before the round, then how many tricks each person actually collected. The app does the sums, keeps a running total, and remembers the game if you refresh the page. Tap a finished round in the scoreboard if you need to fix a mistake.</p>
+        <p>Enter the names, spin for the first dealer, set the seats, then enter bids before the round and how many tricks each person actually collected. The app does the sums, keeps a running total, and remembers the game if you refresh the page. Tap a finished round in the scoreboard if you need to fix a mistake.</p>
         <p>Finished matches are saved in History, and player names become profiles with wins and averages. You can export a backup file so the record isn’t lost if the iPad clears its storage.</p>
       </div>
       <button type="button" class="btn btn-primary btn-full" id="help-close" style="margin-top:18px">Got it</button>
@@ -1246,6 +1543,7 @@ const STORAGE_KEY_V1 = "rikki-tikki-v1";
 
 const ui = {
   setup: document.getElementById("screen-setup"),
+  draw: document.getElementById("screen-draw"),
   game: document.getElementById("screen-game"),
   results: document.getElementById("screen-results"),
   history: document.getElementById("screen-history"),
@@ -1508,7 +1806,7 @@ async function load() {
   } catch (e) { /* directory can catch up later */ }
 }
 
-const SCREENS = ["setup", "game", "results", "history", "profile", "backup"];
+const SCREENS = ["setup", "draw", "game", "results", "history", "profile", "backup"];
 
 function setScreen(name) {
   SCREENS.forEach((s) => ui[s].classList.toggle("active", s === name));
@@ -1830,6 +2128,356 @@ function ensureSeatProfile(i) {
 }
 
 let playStarted = false;
+let drawActive = false;
+let drawPlayers = [];
+let drawWinner = null;
+let seatingOrder = [];
+let selectedSeat = null;
+let wheelRotation = 0;
+let wheelSpinning = false;
+let wheelRaf = 0;
+let wheelAudio = null;
+const WHEEL_COLORS = [
+  { fill: "#1c4332", text: "#fbf6eb" },
+  { fill: "#9b2335", text: "#fff8eb" },
+  { fill: "#c9a227", text: "#1c1814" },
+  { fill: "#24543e", text: "#e8d48b" },
+  { fill: "#7a1b29", text: "#f3ead4" },
+  { fill: "#8c6d12", text: "#fffdf8" },
+];
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function sliceAngle(n) {
+  return 360 / Math.max(1, n);
+}
+
+function sliceUnderPointer(rotation, n) {
+  const slice = sliceAngle(n);
+  const pos = ((-rotation % 360) + 360) % 360;
+  return Math.floor((pos + 1e-9) / slice) % n;
+}
+
+function pickFairIndex(n) {
+  return Math.floor(Math.random() * n);
+}
+
+function landingRotation(current, winner, n, extraSpins) {
+  const slice = sliceAngle(n);
+  const jitter = (Math.random() - 0.5) * slice * 0.28;
+  const targetPos = winner * slice + slice / 2 + jitter;
+  const targetMod = ((-targetPos % 360) + 360) % 360;
+  const currentMod = ((current % 360) + 360) % 360;
+  let delta = (targetMod - currentMod + 360) % 360;
+  if (delta < 24) delta += 360;
+  return current + extraSpins * 360 + delta;
+}
+
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function polarPoint(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function shortWheelName(name) {
+  const text = String(name || "");
+  return text.length > 11 ? text.slice(0, 10) + "…" : text;
+}
+
+function drawSeatName(setupIndex) {
+  const seat = setupSeats[setupIndex] || {};
+  return normName(seat.name) || defaultName(setupIndex);
+}
+
+function tickWheel() {
+  const pointer = document.getElementById("wheel-pointer");
+  if (pointer) {
+    pointer.classList.remove("tick");
+    void pointer.offsetWidth;
+    pointer.classList.add("tick");
+  }
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    wheelAudio = wheelAudio || new Ctx();
+    if (wheelAudio.state === "suspended") wheelAudio.resume();
+    const osc = wheelAudio.createOscillator();
+    const gain = wheelAudio.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = 760;
+    gain.gain.value = 0.035;
+    osc.connect(gain);
+    gain.connect(wheelAudio.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, wheelAudio.currentTime + 0.05);
+    osc.stop(wheelAudio.currentTime + 0.06);
+  } catch (e) { /* sound is optional */ }
+}
+
+function renderWheel() {
+  const svg = document.getElementById("wheel-svg");
+  const legend = document.getElementById("wheel-legend");
+  const spin = document.getElementById("wheel-spin");
+  if (!svg || !legend || !spin) return;
+  const n = drawPlayers.length;
+  const slice = sliceAngle(n);
+  const live = wheelSpinning ? sliceUnderPointer(wheelRotation, n) : drawWinner;
+  let html = '<circle cx="160" cy="160" r="156" fill="#0d1f16"/>';
+  for (let i = 0; i < n; i++) {
+    const a0 = i * slice;
+    const a1 = (i + 1) * slice;
+    const p0 = polarPoint(160, 160, 148, a0);
+    const p1 = polarPoint(160, 160, 148, a1);
+    const large = slice > 180 ? 1 : 0;
+    const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
+    const mid = a0 + slice / 2;
+    const label = polarPoint(160, 160, n === 2 ? 78 : 90, mid);
+    html += '<path d="M160 160 L' + p0[0].toFixed(2) + " " + p0[1].toFixed(2) +
+      " A148 148 0 " + large + " 1 " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) +
+      ' Z" fill="' + color.fill + '" stroke="#0d1f16" stroke-width="2"' +
+      (live === i ? ' opacity="1"' : ' opacity="0.96"') + "/>";
+    html += '<text x="' + label[0].toFixed(2) + '" y="' + label[1].toFixed(2) +
+      '" fill="' + color.text + '" font-size="' + (n > 4 ? 13 : 16) +
+      '" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(' +
+      (-wheelRotation).toFixed(2) + " " + label[0].toFixed(2) + " " + label[1].toFixed(2) + ')">' +
+      esc(shortWheelName(drawPlayers[i].name)) + "</text>";
+  }
+  svg.innerHTML = html;
+  spin.style.transform = "rotate(" + wheelRotation + "deg)";
+  legend.innerHTML = drawPlayers.map((p, i) => {
+    const color = WHEEL_COLORS[i % WHEEL_COLORS.length];
+    const cls = drawWinner === i ? " winner" : (live === i ? " live" : "");
+    return '<span class="wheel-chip' + cls + '"><span class="swatch" style="background:' + color.fill + '"></span>' + esc(p.name) + "</span>";
+  }).join("");
+}
+
+function burstConfetti() {
+  const stage = document.getElementById("wheel-stage");
+  if (!stage || prefersReducedMotion()) return;
+  const old = stage.querySelector(".confetti");
+  if (old) old.remove();
+  const wrap = document.createElement("div");
+  wrap.className = "confetti";
+  const colors = ["#c9a227", "#e8d48b", "#9b2335", "#fbf6eb", "#24543e"];
+  for (let i = 0; i < 18; i++) {
+    const bit = document.createElement("i");
+    bit.style.left = (8 + Math.random() * 84) + "%";
+    bit.style.background = colors[i % colors.length];
+    bit.style.animationDelay = (Math.random() * 0.25) + "s";
+    wrap.appendChild(bit);
+  }
+  stage.appendChild(wrap);
+  setTimeout(() => { if (wrap.parentNode) wrap.remove(); }, 1700);
+}
+
+function cancelWheelSpin() {
+  if (wheelRaf) cancelAnimationFrame(wheelRaf);
+  wheelRaf = 0;
+  wheelSpinning = false;
+}
+
+function defaultSeating(winnerIndex) {
+  const winner = drawPlayers[winnerIndex];
+  const rest = drawPlayers.filter((_, i) => i !== winnerIndex);
+  seatingOrder = [winner.setupIndex].concat(rest.map((p) => p.setupIndex));
+  selectedSeat = null;
+}
+
+function renderSeatPanel() {
+  const panel = document.getElementById("seat-panel");
+  if (!panel) return;
+  if (drawWinner == null) {
+    panel.innerHTML = '<p class="draw-wait">The first dealer is locked in Seat 1 after the wheel lands. Then arrange everyone else as you are sitting.</p>';
+    return;
+  }
+  const rows = seatingOrder.map((setupIndex, seat) => {
+    const name = drawSeatName(setupIndex);
+    const dealer = seat === 0;
+    const picked = selectedSeat === seat ? " picked" : "";
+    const moves = dealer
+      ? '<div class="seat-move" aria-hidden="true"></div>'
+      : '<div class="seat-move">' +
+        '<button type="button" data-move="' + seat + '" data-dir="-1" aria-label="Move ' + esc(name) + ' up"' + (seat <= 1 ? " disabled" : "") + ">▲</button>" +
+        '<button type="button" data-move="' + seat + '" data-dir="1" aria-label="Move ' + esc(name) + ' down"' + (seat >= seatingOrder.length - 1 ? " disabled" : "") + ">▼</button>" +
+        "</div>";
+    return '<div class="seat-row' + (dealer ? " dealer" : "") + picked + '" data-seat="' + seat + '"' + (dealer ? "" : ' role="button" tabindex="0"') + ">" +
+      '<div class="seat">' + (seat + 1) + "</div>" +
+      '<div class="who">' + (dealer ? "<small>First dealer</small>" : "") + esc(name) + "</div>" +
+      moves +
+      "</div>";
+  }).join("");
+  panel.innerHTML =
+    '<p class="seat-hint">Seat 1 stays the first dealer. Use the arrows, or tap two other seats to swap them, so the order matches how you are sitting.</p>' +
+    '<div class="seat-list">' + rows + "</div>";
+  panel.querySelectorAll("[data-move]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      moveSeat(Number(btn.getAttribute("data-move")), Number(btn.getAttribute("data-dir")));
+    });
+  });
+  panel.querySelectorAll(".seat-row[data-seat]").forEach((row) => {
+    const seat = Number(row.getAttribute("data-seat"));
+    if (seat === 0) return;
+    const pick = () => tapSeat(seat);
+    row.addEventListener("click", pick);
+    row.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pick(); }
+    });
+  });
+}
+
+function moveSeat(seat, dir) {
+  const next = seat + dir;
+  if (seat < 1 || next < 1 || next >= seatingOrder.length) return;
+  const tmp = seatingOrder[seat];
+  seatingOrder[seat] = seatingOrder[next];
+  seatingOrder[next] = tmp;
+  selectedSeat = null;
+  renderSeatPanel();
+}
+
+function tapSeat(seat) {
+  if (seat < 1) return;
+  if (selectedSeat == null) {
+    selectedSeat = seat;
+    renderSeatPanel();
+    return;
+  }
+  if (selectedSeat === seat) {
+    selectedSeat = null;
+    renderSeatPanel();
+    return;
+  }
+  const tmp = seatingOrder[selectedSeat];
+  seatingOrder[selectedSeat] = seatingOrder[seat];
+  seatingOrder[seat] = tmp;
+  selectedSeat = null;
+  renderSeatPanel();
+}
+
+function renderDraw() {
+  const status = document.getElementById("draw-status");
+  const spinBtn = document.getElementById("spin-btn");
+  const respinBtn = document.getElementById("respin-btn");
+  const startBtn = document.getElementById("draw-start-btn");
+  renderWheel();
+  renderSeatPanel();
+  if (spinBtn) spinBtn.hidden = drawWinner != null || wheelSpinning;
+  if (spinBtn) spinBtn.disabled = wheelSpinning;
+  if (respinBtn) {
+    respinBtn.hidden = drawWinner == null || wheelSpinning;
+    respinBtn.classList.toggle("btn-ghost", true);
+  }
+  if (startBtn) startBtn.hidden = drawWinner == null || wheelSpinning;
+  if (!status) return;
+  if (wheelSpinning) status.innerHTML = "Spinning…";
+  else if (drawWinner != null) {
+    status.innerHTML = '<div class="winner-reveal"><div class="badge">First dealer</div><h3>' +
+      esc(drawPlayers[drawWinner].name) + "</h3><p>Seat 1 · deals round 1</p></div>";
+  } else status.textContent = "Tap Spin roulette to pick the first dealer.";
+}
+
+function finishWheel(winner) {
+  wheelSpinning = false;
+  wheelRaf = 0;
+  drawWinner = winner;
+  defaultSeating(winner);
+  const landed = sliceUnderPointer(wheelRotation, drawPlayers.length);
+  if (landed !== winner) {
+    const slice = sliceAngle(drawPlayers.length);
+    const targetPos = winner * slice + slice / 2;
+    const targetMod = ((-targetPos % 360) + 360) % 360;
+    const turns = Math.round((wheelRotation - targetMod) / 360);
+    wheelRotation = turns * 360 + targetMod;
+  }
+  renderDraw();
+  burstConfetti();
+  window.scrollTo(0, 0);
+}
+
+function spinRoulette() {
+  if (wheelSpinning || drawPlayers.length < 2) return;
+  const n = drawPlayers.length;
+  const winner = pickFairIndex(n);
+  const extra = prefersReducedMotion() ? 2 : 5 + Math.floor(Math.random() * 3);
+  const from = wheelRotation;
+  const to = landingRotation(from, winner, n, extra);
+  const duration = prefersReducedMotion() ? 700 : 3400;
+  const started = performance.now();
+  let lastSlice = sliceUnderPointer(from, n);
+  wheelSpinning = true;
+  drawWinner = null;
+  seatingOrder = [];
+  selectedSeat = null;
+  renderDraw();
+  const step = (now) => {
+    const t = Math.min(1, (now - started) / duration);
+    wheelRotation = from + (to - from) * easeOutCubic(t);
+    const slice = sliceUnderPointer(wheelRotation, n);
+    if (slice !== lastSlice) {
+      lastSlice = slice;
+      tickWheel();
+    }
+    renderWheel();
+    if (t < 1) wheelRaf = requestAnimationFrame(step);
+    else {
+      wheelRotation = to;
+      finishWheel(winner);
+    }
+  };
+  wheelRaf = requestAnimationFrame(step);
+}
+
+function beginDealerDraw() {
+  playStarted = true;
+  const pending = pendingNameMatches();
+  if (pending) {
+    openNameMatchModal(pending.i, pending.profile);
+    return;
+  }
+  cancelWheelSpin();
+  drawPlayers = [];
+  for (let i = 0; i < setupCount; i++) {
+    const profile = ensureSeatProfile(i);
+    if (!normName(setupSeats[i].name)) setupSeats[i] = { name: profile.name, profileId: profile.id };
+    drawPlayers.push({ setupIndex: i, name: profile.name, profileId: profile.id });
+  }
+  drawWinner = null;
+  seatingOrder = [];
+  selectedSeat = null;
+  wheelRotation = 0;
+  drawActive = true;
+  save();
+  setScreen("draw");
+  renderDraw();
+  window.scrollTo(0, 0);
+}
+
+function leaveDealerDraw() {
+  cancelWheelSpin();
+  drawActive = false;
+  drawWinner = null;
+  seatingOrder = [];
+  setScreen("setup");
+  renderSetup();
+}
+
+function startGameFromDraw() {
+  if (drawWinner == null || seatingOrder.length !== setupCount) return;
+  const ordered = seatingOrder.map((setupIndex) => ({
+    name: setupSeats[setupIndex].name,
+    profileId: setupSeats[setupIndex].profileId,
+  }));
+  for (let i = 0; i < setupCount; i++) setupSeats[i] = ordered[i];
+  drawActive = false;
+  startGame();
+}
+
 function startGame() {
   playStarted = true;
   const pending = pendingNameMatches();
@@ -1882,6 +2530,7 @@ function confirmNewGame() {
   if (!game || game.phase === "done") {
     game = null;
     viewingMatchId = null;
+    drawActive = false;
     save();
     setScreen("setup");
     renderSetup();
@@ -2719,7 +3368,11 @@ ui.slider.addEventListener("input", () => setCount(Number(ui.slider.value)));
 ui.peakMinus.addEventListener("click", () => setPeak(setupPeak - 1));
 ui.peakPlus.addEventListener("click", () => setPeak(setupPeak + 1));
 ui.peakSlider.addEventListener("input", () => setPeak(Number(ui.peakSlider.value)));
-ui.start.addEventListener("click", startGame);
+ui.start.addEventListener("click", beginDealerDraw);
+document.getElementById("spin-btn").addEventListener("click", spinRoulette);
+document.getElementById("respin-btn").addEventListener("click", spinRoulette);
+document.getElementById("draw-start-btn").addEventListener("click", startGameFromDraw);
+document.getElementById("draw-back").addEventListener("click", leaveDealerDraw);
 ui.resume.addEventListener("click", () => {
   if (!game) return;
   viewingMatchId = null;
@@ -2768,6 +3421,9 @@ function showInitial() {
     renderSetup();
     if (game.phase === "done") { setScreen("results"); renderResults(); }
     else { setScreen("game"); renderGame(); }
+  } else if (drawActive) {
+    setScreen("draw");
+    renderDraw();
   } else {
     renderSetup();
   }
@@ -2791,8 +3447,14 @@ window.__rt = {
   setProfiles(p) { profiles = p; },
   setMatches(m) { matches = m; },
   setSetupSeats(s) { setupSeats = s; },
-  startGame, save, load, renderGame, renderSetup, renderResults, renderHistory, renderProfile, renderBackup,
+  startGame, beginDealerDraw, startGameFromDraw, spinRoulette, save, load, renderGame, renderSetup, renderDraw, renderResults, renderHistory, renderProfile, renderBackup,
   setScreen, setCount, setPeak,
+  sliceUnderPointer, landingRotation, pickFairIndex,
+  get drawPlayers() { return drawPlayers; },
+  get drawWinner() { return drawWinner; },
+  get seatingOrder() { return seatingOrder; },
+  get wheelRotation() { return wheelRotation; },
+  setSeatingOrder(order) { seatingOrder = order.slice(); renderSeatPanel(); },
   get setupPeak() { return setupPeak; },
   setSetupPeak(n) { setupPeak = Rikki.clampPeak(n, setupCount); },
   openHistory, openProfile, openMatch, openNameMatchModal, showNewProfileForm,
