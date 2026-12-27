@@ -104,4 +104,101 @@ const chessPractice = chessStandings(
 );
 t("a test game does not change the chess table", chessPractice.length === 0);
 
+const split = store.mergeRiki(
+  {
+    version: 2,
+    profiles: [{ id: "ipad1", name: "Boris Kovacevic", createdAt: "2026-01-01T00:00:00.000Z" }],
+    matches: [{ id: "m-local", endedAt: "2026-02-01T00:00:00.000Z", players: [{ id: "ipad1", name: "Boris Kovacevic" }, { id: "mum1", name: "Mum" }], totals: [12, 4], winnerIds: ["ipad1"] }],
+  },
+  [{ id: "ipad2", name: "Boris Kovacevic", createdAt: "2026-01-02T00:00:00.000Z" }, { id: "mum1", name: "Mum", createdAt: "2026-01-01T00:00:00.000Z" }],
+  [{ id: "m-remote", endedAt: "2026-02-02T00:00:00.000Z", players: [{ id: "ipad2", name: "Boris Kovacevic" }, { id: "mum1", name: "Mum" }], totals: [3, 15], winnerIds: ["mum1"] }],
+);
+const liveBoris = split.profiles.filter((p) => p && !p.removed && store.nameKey(p.name) === "boris kovacevic");
+t("two iPads keep one live Boris Kovacevic profile", liveBoris.length === 1 && liveBoris[0].id === "ipad1", JSON.stringify(split.profiles));
+t("matches from the other iPad point at the kept profile", split.matches.every((match) => (match.players || []).some((p) => p.id === "ipad1" && p.name === "Boris Kovacevic")), JSON.stringify(split.matches));
+
+function mockCloud(overrides = {}) {
+  const notes = [];
+  const pushed = { profiles: [], matches: [], players: [] };
+  const api = {
+    notes,
+    pushed,
+    note(state, detail = "") { notes.push({ state, detail }); },
+    async start() { return true; },
+    async pullPlayers() { return []; },
+    async pushPlayer(player) { pushed.players.push(player); },
+    async pullRikiProfiles() { return []; },
+    async pullRikiMatches() { return []; },
+    async pushProfile(profile) { pushed.profiles.push(profile); },
+    async pushMatch(match) { pushed.matches.push(match); },
+    async pullChessResults() { return []; },
+    async pushChessResult() {},
+    async pullChessSeries() { return []; },
+    async pushChessSeries() {},
+    async pullTabliceProfiles() { return []; },
+    async pullTabliceMatches() { return []; },
+    async pushTabliceProfile() {},
+    async pushTabliceMatch() {},
+    ...overrides,
+  };
+  return api;
+}
+
+localStorage.clear();
+const hanging = mockCloud({ start: () => new Promise(() => {}) });
+store.useCloudApiForTests(hanging, { timeoutMs: 30 });
+await store.loadRiki();
+t("a cloud start timeout clears Syncing", hanging.notes.some((n) => n.state === "offline" && n.detail === "timeout") && hanging.notes.at(-1).state !== "syncing", JSON.stringify(hanging.notes));
+
+localStorage.clear();
+const remoteProfile = { id: "p-remote", name: "Boris Kovacevic", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: 10 };
+const remoteMatch = { id: "m-remote", endedAt: "2026-02-01T00:00:00.000Z", players: [{ id: "p-remote", name: "Boris Kovacevic" }, { id: "p-mum", name: "Mum" }], totals: [10, 4], winnerIds: ["p-remote"], updatedAt: 11 };
+const unchanged = mockCloud({
+  pullRikiProfiles: async () => [remoteProfile, { id: "p-mum", name: "Mum", updatedAt: 10 }],
+  pullRikiMatches: async () => [remoteMatch],
+});
+store.useCloudApiForTests(unchanged);
+await store.loadRiki();
+t("unchanged remote Riki docs are not re-pushed on boot", unchanged.pushed.profiles.length === 0 && unchanged.pushed.matches.length === 0, JSON.stringify(unchanged.pushed));
+t("boot finishes as synced after a clean pull", unchanged.notes.at(-1) && unchanged.notes.at(-1).state === "synced", JSON.stringify(unchanged.notes));
+
+localStorage.clear();
+localStorage.setItem(store.STORE_KEYS.riki, JSON.stringify({
+  version: 2,
+  profiles: [
+    { id: "bad-profile", name: "Broken", updatedAt: 50 },
+    { id: "p-local", name: "Mum", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: 50 },
+  ],
+  matches: [{ id: "m-local", endedAt: "2026-03-01T00:00:00.000Z", players: [{ id: "p-local", name: "Mum" }, { id: "p-remote", name: "Boris Kovacevic" }], totals: [8, 8], winnerIds: ["p-local", "p-remote"], updatedAt: 50 }],
+}));
+const isolated = mockCloud({
+  pullRikiProfiles: async () => [remoteProfile],
+  pullRikiMatches: async () => [remoteMatch],
+  async pushProfile(profile) {
+    isolated.pushed.profiles.push(profile);
+    if (profile && profile.id === "bad-profile") throw new Error("profile rejected");
+  },
+});
+store.useCloudApiForTests(isolated);
+await store.loadRiki();
+t("a failing profile push still uploads the local match", isolated.pushed.matches.some((match) => match.id === "m-local"), JSON.stringify(isolated.pushed));
+t("boot still leaves Syncing after a partial write failure", isolated.notes.at(-1) && isolated.notes.at(-1).state === "synced", JSON.stringify(isolated.notes));
+
+await store.saveRiki({
+  version: 2,
+  profiles: [
+    { id: "bad-profile", name: "Broken", updatedAt: 50 },
+    { id: "p-local", name: "Mum", createdAt: "2026-01-01T00:00:00.000Z", updatedAt: 50 },
+    remoteProfile,
+  ],
+  matches: [
+    remoteMatch,
+    { id: "m-local", endedAt: "2026-03-01T00:00:00.000Z", players: [{ id: "p-local", name: "Mum" }, { id: "p-remote", name: "Boris Kovacevic" }], totals: [8, 8], winnerIds: ["p-local", "p-remote"], updatedAt: 50 },
+    { id: "m-new", endedAt: "2026-03-02T00:00:00.000Z", players: [{ id: "p-local", name: "Mum" }, { id: "p-remote", name: "Boris Kovacevic" }], totals: [9, 2], winnerIds: ["p-local"], updatedAt: 60 },
+  ],
+});
+t("saveRiki uploads a new match even if a profile write fails", isolated.pushed.matches.some((match) => match.id === "m-new"), JSON.stringify(isolated.pushed.matches.map((m) => m.id)));
+
+store.useCloudApiForTests(null);
+
 if (failed) process.exit(1);

@@ -46,7 +46,12 @@ function stamp(name) {
   cacheSet(STORE_KEYS.meta, next);
 }
 
+let cloudOverride = null;
+let cloudStartTimeoutMs = 8000;
+let cloudSynced = false;
+
 function cloudOn() {
+  if (cloudOverride) return true;
   return storeConfig.backend === "firebase"
     && storeConfig.firebase
     && storeConfig.firebase.projectId
@@ -55,8 +60,17 @@ function cloudOn() {
 
 let cloudApi = null;
 function firebaseApi() {
+  if (cloudOverride) return Promise.resolve(cloudOverride);
   if (!cloudApi) cloudApi = import("./firebase.js");
   return cloudApi;
+}
+
+/** Test-only: inject a fake Firebase adapter and reset boot state. */
+export function useCloudApiForTests(api, options = {}) {
+  cloudOverride = api || null;
+  bootPromise = null;
+  cloudSynced = false;
+  cloudStartTimeoutMs = options.timeoutMs || 8000;
 }
 
 function preferName(prev, next) {
@@ -116,13 +130,176 @@ function mergeTablice(local, remoteProfiles, remoteMatches) {
   return base;
 }
 
-function mergeRiki(local, remoteProfiles, remoteMatches) {
+function profileRank(profile) {
+  const created = Date.parse(profile && profile.createdAt ? profile.createdAt : "") || Number.MAX_SAFE_INTEGER;
+  return [profile && profile.removed ? 1 : 0, created, String(profile && profile.id || "")];
+}
+
+function betterProfile(a, b) {
+  const left = profileRank(a);
+  const right = profileRank(b);
+  for (let i = 0; i < left.length; i += 1) {
+    if (left[i] < right[i]) return a;
+    if (right[i] < left[i]) return b;
+  }
+  return a;
+}
+
+/** Two devices can mint different ids for the same name. Keep one live profile and point matches at it. */
+function collapseRikiByName(base) {
+  const profiles = Array.isArray(base.profiles) ? base.profiles : [];
+  const liveByKey = new Map();
+  for (const profile of profiles) {
+    if (!profile || !profile.id || !profile.name || profile.removed) continue;
+    const key = nameKey(profile.name);
+    const prev = liveByKey.get(key);
+    liveByKey.set(key, prev ? betterProfile(prev, profile) : profile);
+  }
+  const remap = new Map();
+  const now = Date.now();
+  base.profiles = profiles.map((profile) => {
+    if (!profile || !profile.id || !profile.name || profile.removed) return profile;
+    const canonical = liveByKey.get(nameKey(profile.name));
+    if (!canonical || canonical.id === profile.id) return profile;
+    remap.set(profile.id, canonical.id);
+    return { ...profile, removed: true, updatedAt: Math.max(now, (profile.updatedAt || 0) + 1) };
+  });
+  if (!remap.size) return base;
+  const mapId = (id) => (id && remap.get(id)) || id;
+  base.matches = (base.matches || []).map((match) => {
+    if (!match) return match;
+    let changed = false;
+    const players = (match.players || []).map((player) => {
+      if (!player || !player.id || !remap.has(player.id)) return player;
+      changed = true;
+      return { ...player, id: remap.get(player.id) };
+    });
+    const winnerIds = Array.isArray(match.winnerIds)
+      ? match.winnerIds.map((id) => {
+        const next = mapId(id);
+        if (next !== id) changed = true;
+        return next;
+      })
+      : match.winnerIds;
+    if (!changed) return match;
+    return { ...match, players, winnerIds, updatedAt: Math.max(now, (match.updatedAt || 0) + 1) };
+  });
+  if (Array.isArray(base.setupSeats)) {
+    base.setupSeats = base.setupSeats.map((seat) => {
+      if (!seat || !seat.profileId || !remap.has(seat.profileId)) return seat;
+      return { ...seat, profileId: remap.get(seat.profileId) };
+    });
+  }
+  if (base.game && Array.isArray(base.game.profileIds)) {
+    base.game = { ...base.game, profileIds: base.game.profileIds.map(mapId) };
+  }
+  return base;
+}
+
+export function mergeRiki(local, remoteProfiles, remoteMatches) {
   const base = local && typeof local === "object" ? { ...local } : { version: 2, profiles: [], matches: [] };
   base.profiles = mergeById(base.profiles, remoteProfiles).filter((p) => p && p.id && p.name);
   base.matches = mergeById(base.matches, remoteMatches).filter((m) => m && m.id && !m.removed);
+  collapseRikiByName(base);
   base.matches.sort((a, b) => String(b.endedAt || "").localeCompare(String(a.endedAt || "")));
   if (!base.version) base.version = 2;
   return base;
+}
+
+function withStamp(item) {
+  if (!item || item.updatedAt) return item;
+  return { ...item, updatedAt: Date.now() };
+}
+
+function stampPlayer(player) {
+  return withStamp(player);
+}
+
+function stableStringify(value) {
+  if (Array.isArray(value)) return "[" + value.map(stableStringify).join(",") + "]";
+  if (value && typeof value === "object") {
+    return "{" + Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + stableStringify(value[key])).join(",") + "}";
+  }
+  return JSON.stringify(value);
+}
+
+function indexBy(list, key) {
+  const map = new Map();
+  for (const item of list || []) {
+    if (item && item[key]) map.set(item[key], item);
+  }
+  return map;
+}
+
+function payloadOf(item) {
+  if (!item || typeof item !== "object") return item;
+  const copy = { ...item };
+  delete copy.updatedAt;
+  return copy;
+}
+
+function shouldPush(item, previous) {
+  if (!item) return false;
+  if (!previous) return true;
+  const nextAt = item.updatedAt || 0;
+  const prevAt = previous.updatedAt || 0;
+  if (nextAt > prevAt) return true;
+  if (nextAt < prevAt) return false;
+  return stableStringify(item) !== stableStringify(previous);
+}
+
+function changedItems(items, previousList, key = "id") {
+  const previous = indexBy(previousList, key);
+  const out = [];
+  for (const item of items || []) {
+    if (!item || !item[key]) continue;
+    const stamped = withStamp(item);
+    if (shouldPush(stamped, previous.get(stamped[key]))) out.push(stamped);
+  }
+  return out;
+}
+
+function saveDirty(items, previousList, key = "id") {
+  const previous = indexBy(previousList, key);
+  const out = [];
+  for (const item of items || []) {
+    if (!item || !item[key]) continue;
+    const prev = previous.get(item[key]);
+    if (!prev) {
+      out.push(withStamp(item));
+      continue;
+    }
+    if ((item.updatedAt || 0) > (prev.updatedAt || 0) || stableStringify(payloadOf(item)) !== stableStringify(payloadOf(prev))) {
+      out.push(item.updatedAt ? item : { ...item, updatedAt: Date.now() });
+    }
+  }
+  return out;
+}
+
+async function pushChanged(items, previousList, pushFn, key = "id") {
+  const writes = changedItems(items, previousList, key).map((item) => Promise.resolve().then(() => pushFn(item)));
+  return Promise.allSettled(writes);
+}
+
+function flattenResults(groups) {
+  return groups.flatMap((group) => (Array.isArray(group) ? group : []));
+}
+
+function isOnline() {
+  return typeof navigator === "undefined" || navigator.onLine !== false;
+}
+
+function noteCloudResult(fb, results) {
+  const list = flattenResults(results);
+  const failed = list.filter((row) => row && row.status === "rejected");
+  if (list.length && failed.length === list.length) {
+    const error = failed[0].reason;
+    cloudSynced = false;
+    fb.note("offline", error && error.code ? error.code : "sync");
+    return;
+  }
+  cloudSynced = failed.length === 0;
+  fb.note(isOnline() ? "synced" : "offline");
 }
 
 let bootPromise = null;
@@ -138,27 +315,38 @@ async function cloudBoot() {
 async function runCloudBoot() {
   const fb = await firebaseApi();
   fb.note("syncing");
+  let timedOut = false;
+  let timer = null;
   const online = await Promise.race([
     fb.start(),
-    new Promise((resolve) => setTimeout(() => resolve(false), 8000)),
+    new Promise((resolve) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve(false);
+      }, cloudStartTimeoutMs);
+    }),
   ]);
-  if (!online) return;
+  if (timer) clearTimeout(timer);
+  if (!online) {
+    cloudSynced = false;
+    bootPromise = null;
+    fb.note("offline", timedOut ? "timeout" : "offline");
+    return;
+  }
   try {
     const remotePlayers = await fb.pullPlayers();
     const localPlayers = Array.isArray(cacheGet(STORE_KEYS.players)) ? cacheGet(STORE_KEYS.players) : [];
     const players = mergePlayers(localPlayers, remotePlayers).map(stampPlayer);
     cacheSet(STORE_KEYS.players, players);
-    for (const player of players) await fb.pushPlayer(player);
 
     const remoteProfiles = await fb.pullRikiProfiles();
     const remoteMatches = await fb.pullRikiMatches();
     const localRiki = cacheGet(STORE_KEYS.riki) || cacheGet(STORE_KEYS.rikiV1);
+    let mergedRiki = null;
     if (localRiki || remoteProfiles.length || remoteMatches.length) {
-      const merged = mergeRiki(localRiki, remoteProfiles, remoteMatches);
-      cacheSet(STORE_KEYS.riki, merged);
+      mergedRiki = mergeRiki(localRiki, remoteProfiles, remoteMatches);
+      cacheSet(STORE_KEYS.riki, mergedRiki);
       stamp("riki");
-      for (const profile of merged.profiles || []) await fb.pushProfile(withStamp(profile));
-      for (const match of merged.matches || []) await fb.pushMatch(withStamp(match));
     }
 
     const remoteChess = await fb.pullChessResults();
@@ -166,38 +354,38 @@ async function runCloudBoot() {
     const chess = mergeById(localChess, remoteChess).map(withStamp);
     cacheSet(STORE_KEYS.chessResults, chess);
     stamp("chessResults");
-    for (const game of chess) await fb.pushChessResult(game);
 
     const remoteSeries = await fb.pullChessSeries();
     const localSeries = Array.isArray(cacheGet(STORE_KEYS.chessSeries)) ? cacheGet(STORE_KEYS.chessSeries) : [];
     const series = mergeById(localSeries, remoteSeries).map(withStamp);
     cacheSet(STORE_KEYS.chessSeries, series);
     stamp("chessSeries");
-    for (const row of series) await fb.pushChessSeries(row);
 
     const remoteTabliceProfiles = await fb.pullTabliceProfiles();
     const remoteTabliceMatches = await fb.pullTabliceMatches();
     const localTablice = cacheGet(STORE_KEYS.tablice);
+    let mergedTablice = null;
     if (localTablice || remoteTabliceProfiles.length || remoteTabliceMatches.length) {
-      const merged = mergeTablice(localTablice, remoteTabliceProfiles, remoteTabliceMatches);
-      cacheSet(STORE_KEYS.tablice, merged);
+      mergedTablice = mergeTablice(localTablice, remoteTabliceProfiles, remoteTabliceMatches);
+      cacheSet(STORE_KEYS.tablice, mergedTablice);
       stamp("tablice");
-      for (const profile of merged.profiles || []) await fb.pushTabliceProfile(withStamp(profile));
-      for (const match of merged.matches || []) await fb.pushTabliceMatch(withStamp(match));
     }
-    fb.note(navigator.onLine ? "synced" : "offline");
+
+    const results = await Promise.all([
+      pushChanged(players, remotePlayers, (player) => fb.pushPlayer(player), "nameKey"),
+      pushChanged(mergedRiki && mergedRiki.profiles, remoteProfiles, (profile) => fb.pushProfile(profile)),
+      pushChanged(mergedRiki && mergedRiki.matches, remoteMatches, (match) => fb.pushMatch(match)),
+      pushChanged(chess, remoteChess, (game) => fb.pushChessResult(game)),
+      pushChanged(series, remoteSeries, (row) => fb.pushChessSeries(row)),
+      pushChanged(mergedTablice && mergedTablice.profiles, remoteTabliceProfiles, (profile) => fb.pushTabliceProfile(profile)),
+      pushChanged(mergedTablice && mergedTablice.matches, remoteTabliceMatches, (match) => fb.pushTabliceMatch(match)),
+    ]);
+    noteCloudResult(fb, results);
   } catch (error) {
+    cloudSynced = false;
+    bootPromise = null;
     fb.note("offline", error && error.code ? error.code : "sync");
   }
-}
-
-function withStamp(item) {
-  if (!item || item.updatedAt) return item;
-  return { ...item, updatedAt: Date.now() };
-}
-
-function stampPlayer(player) {
-  return withStamp(player);
 }
 
 export function ensureCloud() {
@@ -211,9 +399,9 @@ export function peekPlayers() {
 
 export function peekRiki() {
   const current = cacheGet(STORE_KEYS.riki);
-  if (current && typeof current === "object") return current;
+  if (current && typeof current === "object") return mergeRiki(current, [], []);
   const legacy = cacheGet(STORE_KEYS.rikiV1);
-  return legacy && typeof legacy === "object" ? legacy : null;
+  return legacy && typeof legacy === "object" ? mergeRiki(legacy, [], []) : null;
 }
 
 export async function listPlayers() {
@@ -224,14 +412,17 @@ export async function listPlayers() {
 
 export async function savePlayers(list) {
   const rows = Array.isArray(list) ? list : [];
+  const previous = Array.isArray(cacheGet(STORE_KEYS.players)) ? cacheGet(STORE_KEYS.players) : [];
   cacheSet(STORE_KEYS.players, rows);
   stamp("players");
   if (cloudOn()) {
     try {
       const fb = await firebaseApi();
-      for (const player of rows) await fb.pushPlayer(player);
-      fb.note(navigator.onLine ? "synced" : "offline");
+      const toPush = cloudSynced ? saveDirty(rows, previous, "nameKey") : rows.map(stampPlayer);
+      const results = await Promise.allSettled(toPush.map((player) => Promise.resolve().then(() => fb.pushPlayer(player))));
+      noteCloudResult(fb, results);
     } catch (e) {
+      cloudSynced = false;
       try { (await firebaseApi()).note("offline"); } catch (err) { /* ignore */ }
     }
   }
@@ -274,25 +465,35 @@ export async function rememberPlayer(name, patch = {}) {
 export async function loadRiki() {
   await cloudBoot();
   const current = cacheGet(STORE_KEYS.riki);
-  if (current && typeof current === "object") return current;
+  if (current && typeof current === "object") {
+    const merged = mergeRiki(current, [], []);
+    cacheSet(STORE_KEYS.riki, merged);
+    return merged;
+  }
   const legacy = cacheGet(STORE_KEYS.rikiV1);
-  return legacy && typeof legacy === "object" ? legacy : null;
+  return legacy && typeof legacy === "object" ? mergeRiki(legacy, [], []) : null;
 }
 
 export async function saveRiki(snapshot) {
+  const previous = cacheGet(STORE_KEYS.riki);
   cacheSet(STORE_KEYS.riki, snapshot);
   stamp("riki");
   if (cloudOn() && snapshot) {
     try {
       const fb = await firebaseApi();
-      for (const profile of snapshot.profiles || []) {
-        if (profile && profile.id && profile.name) await fb.pushProfile(withStamp(profile));
-      }
-      for (const match of snapshot.matches || []) {
-        if (match && match.id) await fb.pushMatch(withStamp(match));
-      }
-      fb.note(navigator.onLine ? "synced" : "offline");
+      const prevProfiles = previous && Array.isArray(previous.profiles) ? previous.profiles : [];
+      const prevMatches = previous && Array.isArray(previous.matches) ? previous.matches : [];
+      const profiles = (snapshot.profiles || []).filter((profile) => profile && profile.id && profile.name);
+      const matches = (snapshot.matches || []).filter((match) => match && match.id);
+      const profilesToPush = cloudSynced ? saveDirty(profiles, prevProfiles) : profiles.map(withStamp);
+      const matchesToPush = cloudSynced ? saveDirty(matches, prevMatches) : matches.map(withStamp);
+      const results = await Promise.all([
+        Promise.allSettled(profilesToPush.map((profile) => Promise.resolve().then(() => fb.pushProfile(profile)))),
+        Promise.allSettled(matchesToPush.map((match) => Promise.resolve().then(() => fb.pushMatch(match)))),
+      ]);
+      noteCloudResult(fb, results);
     } catch (e) {
+      cloudSynced = false;
       try { (await firebaseApi()).note("offline"); } catch (err) { /* ignore */ }
     }
   }
@@ -306,19 +507,25 @@ export async function loadTablice() {
 }
 
 export async function saveTablice(snapshot) {
+  const previous = cacheGet(STORE_KEYS.tablice);
   cacheSet(STORE_KEYS.tablice, snapshot);
   stamp("tablice");
   if (cloudOn() && snapshot) {
     try {
       const fb = await firebaseApi();
-      for (const profile of snapshot.profiles || []) {
-        if (profile && profile.id && profile.name) await fb.pushTabliceProfile(withStamp(profile));
-      }
-      for (const match of snapshot.matches || []) {
-        if (match && match.id) await fb.pushTabliceMatch(withStamp(match));
-      }
-      fb.note(navigator.onLine ? "synced" : "offline");
+      const prevProfiles = previous && Array.isArray(previous.profiles) ? previous.profiles : [];
+      const prevMatches = previous && Array.isArray(previous.matches) ? previous.matches : [];
+      const profiles = (snapshot.profiles || []).filter((profile) => profile && profile.id && profile.name);
+      const matches = (snapshot.matches || []).filter((match) => match && match.id);
+      const profilesToPush = cloudSynced ? saveDirty(profiles, prevProfiles) : profiles.map(withStamp);
+      const matchesToPush = cloudSynced ? saveDirty(matches, prevMatches) : matches.map(withStamp);
+      const results = await Promise.all([
+        Promise.allSettled(profilesToPush.map((profile) => Promise.resolve().then(() => fb.pushTabliceProfile(profile)))),
+        Promise.allSettled(matchesToPush.map((match) => Promise.resolve().then(() => fb.pushTabliceMatch(match)))),
+      ]);
+      noteCloudResult(fb, results);
     } catch (e) {
+      cloudSynced = false;
       try { (await firebaseApi()).note("offline"); } catch (err) { /* ignore */ }
     }
   }
@@ -332,14 +539,17 @@ export async function listChessResults() {
 }
 
 async function writeChess(list) {
+  const previous = Array.isArray(cacheGet(STORE_KEYS.chessResults)) ? cacheGet(STORE_KEYS.chessResults) : [];
   cacheSet(STORE_KEYS.chessResults, list);
   stamp("chessResults");
   if (!cloudOn()) return;
   try {
     const fb = await firebaseApi();
-    for (const game of list) await fb.pushChessResult(withStamp(game));
-    fb.note(navigator.onLine ? "synced" : "offline");
+    const toPush = cloudSynced ? saveDirty(list, previous) : (list || []).map(withStamp);
+    const results = await Promise.allSettled(toPush.map((game) => Promise.resolve().then(() => fb.pushChessResult(game))));
+    noteCloudResult(fb, results);
   } catch (e) {
+    cloudSynced = false;
     try { (await firebaseApi()).note("offline"); } catch (err) { /* ignore */ }
   }
 }
@@ -376,7 +586,7 @@ export async function saveChessSeries(row) {
     try {
       const fb = await firebaseApi();
       await fb.pushChessSeries(stamped);
-      fb.note(navigator.onLine ? "synced" : "offline");
+      fb.note(isOnline() ? "synced" : "offline");
     } catch (e) {
       try { (await firebaseApi()).note("offline"); } catch (err) { /* ignore */ }
     }
