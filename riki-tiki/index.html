@@ -463,6 +463,25 @@
       vertical-align: middle;
     }
     .player-input .tag.last { background: #f3e3a4; color: var(--gold-deep); }
+    .player-input .tag.bid-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 8px;
+      min-width: 1.15em;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: var(--felt);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1;
+      white-space: nowrap;
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
     .player-input.forbidden-row .who { color: var(--ink); }
     .num-step { display: flex; align-items: center; gap: 8px; }
     .num-step .val {
@@ -2814,7 +2833,7 @@ function renderCollecting(idx) {
   html += "<p class='action-hint'>After the round, enter how many tricks each person actually won. They must add up to " + cards + ".</p>";
   order.forEach((pi) => {
     html += '<div class="player-input"><div class="who">' + dealerMark(game.players[pi], pi === lastIndexFor(idx)) +
-      '<span class="tag">bid ' + res.predictions[pi] + "</span></div>";
+      '<span class="tag bid-tag" aria-label="bid ' + res.predictions[pi] + '">' + res.predictions[pi] + "</span></div>";
     html += stepperHtml("got", pi, res.collected[pi] || 0, cards, null);
     html += "</div>";
   });
