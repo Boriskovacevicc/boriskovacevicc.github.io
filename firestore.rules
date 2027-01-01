@@ -315,6 +315,13 @@ service cloud.firestore {
       allow update: if false;
     }
 
+    // Private 2027 resolutions board. The document id is a long unguessable sync code.
+    match /resolutionBoards/{boardId} {
+      allow get: if signedIn() && boardId.size() >= 24;
+      allow create, update: if signedIn() && boardId.size() >= 24;
+      allow list, delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

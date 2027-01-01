@@ -1,6 +1,8 @@
 (() => {
   const YEAR = 2027;
   const STORE_KEY = "resolutions-2027-v1";
+  const BOARD_KEY = "resolutions-2027-board";
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const KINDS = [
     { id: "avoid", title: "Avoid", blurb: "Don't do this" },
     { id: "count", title: "Count goal", blurb: "Hit a number this year" },
@@ -17,10 +19,15 @@
 
   let state = load();
   let sheet = null;
+  let boardId = loadBoardId();
+  let cloud = null;
+  let applyingRemote = false;
+  let pushTimer = null;
 
   persistStorage();
   registerWorker();
   render();
+  startCloud();
 
   addBtn.addEventListener("click", () => openAdd());
   menuBtn.addEventListener("click", () => openMenu());
@@ -41,6 +48,22 @@
 
   function uid() {
     return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  }
+
+  function newBoardId() {
+    const bytes = new Uint8Array(24);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function loadBoardId() {
+    try {
+      const existing = localStorage.getItem(BOARD_KEY);
+      if (existing && existing.length >= 24) return existing;
+    } catch (e) {}
+    const id = newBoardId();
+    localStorage.setItem(BOARD_KEY, id);
+    return id;
   }
 
   function todayDate() {
@@ -98,7 +121,7 @@
   }
 
   function emptyState() {
-    return { version: 1, resolutions: [] };
+    return { version: 2, updatedAt: 0, resolutions: [] };
   }
 
   function load() {
@@ -111,14 +134,17 @@
     }
   }
 
-  function save() {
+  function save(options = {}) {
+    if (!options.keepStamp) state.updatedAt = Date.now();
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    if (!options.skipCloud) queuePush();
   }
 
   function normalize(data) {
     const list = Array.isArray(data && data.resolutions) ? data.resolutions : [];
     return {
-      version: 1,
+      version: 2,
+      updatedAt: Number(data && data.updatedAt) || 0,
       resolutions: list.map(normalizeItem).filter(Boolean),
     };
   }
@@ -134,33 +160,93 @@
       kind,
       name,
       emoji: String(item.emoji || "").trim().slice(0, 4),
+      note: String(item.note || "").trim().slice(0, 180),
     };
     if (kind === "avoid") {
       const slips = Array.isArray(item.slips) ? item.slips : [];
       base.slips = [...new Set(slips.map(String).filter(isYearDate))].sort();
+      const allowed = Number(item.allowedPerMonth);
+      base.allowedPerMonth = Number.isFinite(allowed) && allowed > 0 ? Math.round(allowed) : null;
     } else if (kind === "count") {
-      const target = Math.max(1, Math.round(Number(item.target) || 1));
+      const target = Number(item.target);
       const log = Array.isArray(item.log) ? item.log : [];
-      base.target = target;
+      base.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
+      base.unit = String(item.unit || "").trim().slice(0, 16);
       base.log = log
         .map((entry) => ({
           date: String(entry && entry.date || ""),
-          n: Math.round(Number(entry && entry.n) || 0),
+          n: roundAmount(Number(entry && entry.n)),
         }))
-        .filter((entry) => isYearDate(entry.date) && entry.n !== 0);
+        .filter((entry) => isYearDate(entry.date) && Number.isFinite(entry.n) && entry.n !== 0);
     } else {
-      const done = item.completedAt ? String(item.completedAt).slice(0, 10) : "";
-      base.completedAt = isYearDate(done) ? done : null;
+      const doneDate = item.completedAt ? String(item.completedAt).slice(0, 10) : "";
+      base.completedAt = isYearDate(doneDate) ? doneDate : null;
+      base.done = Boolean(item.done) || Boolean(base.completedAt);
+      if (base.done && !base.completedAt) base.completedAt = ymd(clampDateToYear(todayDate()));
+      if (!base.done) base.completedAt = null;
+      const target = Number(item.target);
+      base.target = Number.isFinite(target) ? target : null;
+      base.direction = item.direction === "lower" ? "lower" : (item.direction === "higher" ? "higher" : null);
+      base.valueLabel = String(item.valueLabel || "").trim().slice(0, 24);
+      base.history = normalizeHistory(item);
     }
     return base;
   }
 
+  function normalizeHistory(item) {
+    const rows = Array.isArray(item.history) ? item.history : [];
+    const map = new Map();
+    for (const entry of rows) {
+      const date = String(entry && entry.date || "").slice(0, 10);
+      const value = Number(entry && entry.value);
+      if (!isYearDate(date) || !Number.isFinite(value)) continue;
+      map.set(date, { date, value });
+    }
+    if (!map.size && item.currentValue != null && item.currentValue !== "") {
+      const value = Number(item.currentValue);
+      if (Number.isFinite(value)) {
+        const date = ymd(clampDateToYear(todayDate()));
+        map.set(date, { date, value });
+      }
+    }
+    return [...map.values()].sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   function isYearDate(value) {
-    return /^\d{4}-\d{2}-\d{2}$/.test(value);
+    return /^\d{4}-\d{2}-\d{2}$/.test(value) && String(value).startsWith(String(YEAR));
+  }
+
+  function roundAmount(n) {
+    return Math.round(Number(n) * 100) / 100;
+  }
+
+  function formatAmount(n) {
+    const x = roundAmount(n);
+    return Number.isInteger(x) ? String(x) : String(x);
   }
 
   function countTotal(item) {
-    return Math.max(0, (item.log || []).reduce((sum, entry) => sum + entry.n, 0));
+    return Math.max(0, roundAmount((item.log || []).reduce((sum, entry) => sum + entry.n, 0)));
+  }
+
+  function latestValue(item) {
+    const history = item.history || [];
+    return history.length ? history[history.length - 1] : null;
+  }
+
+  function tracksValue(item) {
+    return item.kind === "bucket" && (
+      (item.history && item.history.length)
+      || item.target != null
+      || item.direction
+      || item.valueLabel
+    );
+  }
+
+  function targetReached(item, value) {
+    if (item.target == null || !Number.isFinite(value)) return false;
+    if (item.direction === "lower") return value <= item.target;
+    return value >= item.target;
   }
 
   function avoidStats(item, today = todayDate()) {
@@ -193,6 +279,12 @@
     };
   }
 
+  function monthUsed(item, today = todayDate()) {
+    const point = clampDateToYear(today);
+    const prefix = `${point.getFullYear()}-${String(point.getMonth() + 1).padStart(2, "0")}`;
+    return (item.slips || []).filter((day) => day.startsWith(prefix)).length;
+  }
+
   function paceInfo(item, today = todayDate()) {
     const total = countTotal(item);
     if (total >= item.target) return { label: "Done", state: "done", total };
@@ -200,10 +292,12 @@
       ? new Date(YEAR, 0, 1)
       : (today > new Date(YEAR, 11, 31) ? new Date(YEAR, 11, 31) : today);
     const expected = item.target * dayOfYear(point) / daysInYear(YEAR);
-    const delta = Math.round(total - expected);
-    if (delta === 0) return { label: "On pace", state: "ok", total };
-    if (delta > 0) return { label: `${delta} ahead`, state: "ahead", total };
-    return { label: `${-delta} behind`, state: "behind", total };
+    const delta = roundAmount(total - expected);
+    const shown = Math.abs(delta) >= 10 ? Math.round(delta) : delta;
+    if (Math.abs(delta) < 0.05) return { label: "On pace", state: "ok", total };
+    if (shown === 0) return { label: "On pace", state: "ok", total };
+    if (delta > 0) return { label: `${formatAmount(Math.abs(shown))} ahead`, state: "ahead", total };
+    return { label: `${formatAmount(Math.abs(shown))} behind`, state: "behind", total };
   }
 
   function formatDay(value) {
@@ -215,8 +309,8 @@
     const items = state.resolutions.filter((item) => item.kind === kind);
     if (kind !== "bucket") return items;
     return [
-      ...items.filter((item) => !item.completedAt),
-      ...items.filter((item) => item.completedAt),
+      ...items.filter((item) => !item.done),
+      ...items.filter((item) => item.done),
     ];
   }
 
@@ -253,18 +347,54 @@
     });
   }
 
+  function noteHtml(item) {
+    return item.note ? `<p class="meta">${escapeHtml(item.note)}</p>` : "";
+  }
+
   function cardHtml(item) {
     const emoji = item.emoji ? `<span class="emoji">${escapeHtml(item.emoji)}</span>` : "";
     const more = `<button type="button" class="more-btn" data-action="menu" data-id="${item.id}" aria-label="Edit ${escapeHtml(item.name)}">⋯</button>`;
     if (item.kind === "avoid") {
+      const allowance = item.allowedPerMonth;
+      if (allowance) {
+        const used = monthUsed(item);
+        const over = used > allowance;
+        const today = ymd(clampDateToYear(todayDate()));
+        const loggedToday = (item.slips || []).includes(today);
+        return `
+          <article class="card${over ? " warn" : ""}" data-id="${item.id}">
+            <div class="card-head">
+              <button type="button" class="card-open" data-action="calendar" data-id="${item.id}">
+                ${emoji}
+                <span>
+                  <span class="card-title">${escapeHtml(item.name)}</span>
+                  ${noteHtml(item)}
+                </span>
+              </button>
+              ${more}
+            </div>
+            <div class="stat-row">
+              <div class="big-stat">${used} <small>of ${allowance} used this month</small></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="${loggedToday ? "btn grow" : "btn accent grow"}" data-action="slip" data-id="${item.id}">${loggedToday ? "Undo today's use" : "Log use"}</button>
+              <button type="button" class="btn" data-action="slip-date" data-id="${item.id}">Date</button>
+            </div>
+          </article>`;
+      }
       const stats = avoidStats(item);
       const slipLabel = stats.todaySlip ? "Undo today's slip" : "Log slip";
       const slipClass = stats.todaySlip ? "btn grow" : "btn accent grow";
       return `
         <article class="card" data-id="${item.id}">
           <div class="card-head">
-            ${emoji}
-            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            <button type="button" class="card-open" data-action="calendar" data-id="${item.id}">
+              ${emoji}
+              <span>
+                <span class="card-title">${escapeHtml(item.name)}</span>
+                ${noteHtml(item)}
+              </span>
+            </button>
             ${more}
           </div>
           <div class="stat-row">
@@ -280,41 +410,54 @@
     if (item.kind === "count") {
       const pace = paceInfo(item);
       const pct = Math.max(0, Math.min(100, (pace.total / item.target) * 100));
+      const unit = item.unit ? ` ${escapeHtml(item.unit)}` : "";
       return `
         <article class="card" data-id="${item.id}">
           <div class="card-head">
             ${emoji}
-            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            <span>
+              <h3 class="card-title">${escapeHtml(item.name)}</h3>
+              ${noteHtml(item)}
+            </span>
             ${more}
           </div>
           <div class="stat-row">
-            <div class="big-stat">${pace.total} <small>/ ${item.target}</small></div>
+            <div class="big-stat">${formatAmount(pace.total)}${unit} <small>/ ${formatAmount(item.target)}${unit}</small></div>
             <div class="pace ${pace.state}">${pace.label}</div>
           </div>
           <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
           <div class="actions">
             <button type="button" class="btn square" data-action="dec" data-id="${item.id}" aria-label="Minus one">−</button>
             <button type="button" class="btn accent grow" data-action="inc" data-id="${item.id}">+1</button>
-            <button type="button" class="btn" data-action="edit-count" data-id="${item.id}">Edit</button>
+            <button type="button" class="btn" data-action="amount" data-id="${item.id}">Amount</button>
           </div>
         </article>`;
     }
-    const done = Boolean(item.completedAt);
+    const done = Boolean(item.done);
+    const latest = latestValue(item);
+    const valueLine = tracksValue(item)
+      ? `<p class="meta">${escapeHtml(item.valueLabel || "Current")}: ${latest ? formatAmount(latest.value) : "—"}</p>`
+      : "";
     return `
       <article class="card${done ? " done" : ""}" data-id="${item.id}">
         <div class="card-head">
-          <button type="button" class="bucket-row" data-action="toggle-bucket" data-id="${item.id}">
-            <span class="check">${done ? "✓" : ""}</span>
+          <button type="button" class="check" data-action="toggle-bucket" data-id="${item.id}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? "✓" : ""}</button>
+          <button type="button" class="card-open" data-action="${tracksValue(item) ? "chart" : "toggle-bucket"}" data-id="${item.id}">
             ${emoji}
-            <span class="card-title">${escapeHtml(item.name)}</span>
+            <span>
+              <span class="card-title">${escapeHtml(item.name)}</span>
+              ${valueLine}
+              ${noteHtml(item)}
+            </span>
           </button>
           ${more}
         </div>
-        ${done ? `<p class="meta">Done ${formatDay(item.completedAt)}</p>` : ""}
+        ${done && item.completedAt ? `<p class="meta">Done ${formatDay(item.completedAt)}</p>` : ""}
       </article>`;
   }
 
   function onAction(event) {
+    event.stopPropagation();
     const el = event.currentTarget;
     const id = el.getAttribute("data-id");
     const action = el.getAttribute("data-action");
@@ -323,24 +466,30 @@
     if (action === "menu") openItemMenu(item);
     if (action === "slip") toggleTodaySlip(item);
     if (action === "slip-date") openSlipDate(item);
+    if (action === "calendar") openCalendar(item);
     if (action === "inc") bumpCount(item, 1);
     if (action === "dec") bumpCount(item, -1);
-    if (action === "edit-count") openCountEdit(item);
+    if (action === "amount") openAmount(item);
     if (action === "toggle-bucket") toggleBucket(item);
+    if (action === "chart") openChart(item);
   }
 
-  function toggleTodaySlip(item) {
-    const today = ymd(clampDateToYear(todayDate()));
-    const slips = new Set(item.slips);
-    if (slips.has(today)) slips.delete(today);
-    else slips.add(today);
+  function toggleDay(item, day) {
+    if (!isYearDate(day)) return;
+    const slips = new Set(item.slips || []);
+    if (slips.has(day)) slips.delete(day);
+    else slips.add(day);
     item.slips = [...slips].sort();
     save();
     render();
   }
 
+  function toggleTodaySlip(item) {
+    toggleDay(item, ymd(clampDateToYear(todayDate())));
+  }
+
   function bumpCount(item, delta) {
-    const next = countTotal(item) + delta;
+    const next = roundAmount(countTotal(item) + delta);
     if (next < 0) return;
     item.log.push({ date: ymd(clampDateToYear(todayDate())), n: delta });
     save();
@@ -348,15 +497,50 @@
   }
 
   function toggleBucket(item) {
-    item.completedAt = item.completedAt ? null : ymd(clampDateToYear(todayDate()));
+    item.done = !item.done;
+    item.completedAt = item.done ? ymd(clampDateToYear(todayDate())) : null;
+    save();
+    render();
+  }
+
+  function setCurrentValue(item, value, date) {
+    const day = isYearDate(date) ? date : ymd(clampDateToYear(todayDate()));
+    const history = (item.history || []).filter((entry) => entry.date !== day);
+    history.push({ date: day, value: Number(value) });
+    history.sort((a, b) => a.date.localeCompare(b.date));
+    item.history = history;
+    const latest = latestValue(item);
+    if (latest && targetReached(item, latest.value)) {
+      item.done = true;
+      item.completedAt = item.completedAt || day;
+    }
     save();
     render();
   }
 
   function openAdd(existing) {
     const draft = existing
-      ? { ...existing }
-      : { kind: "avoid", name: "", emoji: "", target: 12 };
+      ? { ...existing, history: existing.history ? existing.history.slice() : [] }
+      : {
+        kind: "avoid",
+        name: "",
+        emoji: "",
+        note: "",
+        target: 12,
+        unit: "",
+        allowedPerMonth: "",
+        valueLabel: "",
+        direction: "higher",
+        trackValue: false,
+      };
+    if (existing && existing.kind === "bucket") {
+      draft.trackValue = tracksValue(existing);
+      draft.target = existing.target == null ? "" : existing.target;
+      draft.direction = existing.direction || "higher";
+    }
+    if (existing && existing.kind === "avoid") {
+      draft.allowedPerMonth = existing.allowedPerMonth || "";
+    }
     sheet = { type: "form", draft, editing: Boolean(existing) };
     drawSheet();
   }
@@ -376,8 +560,19 @@
     drawSheet();
   }
 
-  function openCountEdit(item) {
-    sheet = { type: "count-edit", id: item.id, value: String(countTotal(item)), showLog: false };
+  function openAmount(item) {
+    sheet = { type: "amount", id: item.id, amount: "", date: ymd(clampDateToYear(todayDate())) };
+    drawSheet();
+  }
+
+  function openCalendar(item) {
+    const today = clampDateToYear(todayDate());
+    sheet = { type: "calendar", id: item.id, month: today.getMonth() };
+    drawSheet();
+  }
+
+  function openChart(item) {
+    sheet = { type: "chart", id: item.id, value: "", date: ymd(clampDateToYear(todayDate())) };
     drawSheet();
   }
 
@@ -407,18 +602,102 @@
     bindSheet();
   }
 
+  function calendarHtml(item, month) {
+    const first = new Date(YEAR, month, 1);
+    const pad = (first.getDay() + 6) % 7;
+    const days = new Date(YEAR, month + 1, 0).getDate();
+    const logged = new Set(item.slips || []);
+    const today = ymd(todayDate());
+    const cells = [];
+    for (let i = 0; i < pad; i += 1) cells.push(`<span class="cal-empty"></span>`);
+    for (let day = 1; day <= days; day += 1) {
+      const key = `${YEAR}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const on = logged.has(key);
+      cells.push(`<button type="button" class="cal-day${on ? " on" : ""}${key === today ? " today" : ""}" data-day="${key}">${day}</button>`);
+    }
+    return `
+      <div class="cal-nav">
+        <button type="button" class="btn square" data-sheet="prev-month" ${month <= 0 ? "disabled" : ""} aria-label="Previous month">‹</button>
+        <strong>${MONTHS[month]} 2027</strong>
+        <button type="button" class="btn square" data-sheet="next-month" ${month >= 11 ? "disabled" : ""} aria-label="Next month">›</button>
+      </div>
+      <div class="cal-week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="cal-grid" id="calGrid">${cells.join("")}</div>`;
+  }
+
+  function chartSvg(item) {
+    const history = item.history || [];
+    const w = 320;
+    const h = 160;
+    const padL = 36;
+    const padR = 10;
+    const padT = 12;
+    const padB = 24;
+    const values = history.map((entry) => entry.value);
+    if (item.target != null) values.push(item.target);
+    if (!values.length) values.push(0, 1);
+    let min = Math.min(...values);
+    let max = Math.max(...values);
+    if (min === max) {
+      min -= 1;
+      max += 1;
+    }
+    const span = max - min;
+    min -= span * 0.18;
+    max += span * 0.18;
+    const xOf = (date) => {
+      const t = (dayOfYear(parseYmd(date)) - 1) / (daysInYear(YEAR) - 1);
+      return padL + t * (w - padL - padR);
+    };
+    const yOf = (value) => padT + (1 - (value - min) / (max - min)) * (h - padT - padB);
+    const points = history.map((entry) => `${xOf(entry.date).toFixed(1)},${yOf(entry.value).toFixed(1)}`).join(" ");
+    const target = item.target == null ? "" : `<line x1="${padL}" x2="${w - padR}" y1="${yOf(item.target).toFixed(1)}" y2="${yOf(item.target).toFixed(1)}" class="chart-target" />`;
+    const dots = history.map((entry) => `<circle cx="${xOf(entry.date).toFixed(1)}" cy="${yOf(entry.value).toFixed(1)}" r="3.5" class="chart-dot" />`).join("");
+    const line = history.length > 1 ? `<polyline points="${points}" class="chart-line" />` : "";
+    return `
+      <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Value history for 2027">
+        <text x="4" y="${(yOf(max) + 4).toFixed(1)}" class="chart-label">${formatAmount(Math.round(max))}</text>
+        <text x="4" y="${yOf(min).toFixed(1)}" class="chart-label">${formatAmount(Math.round(min))}</text>
+        <text x="${padL}" y="${h - 6}" class="chart-label">Jan</text>
+        <text x="${w - padR}" y="${h - 6}" text-anchor="end" class="chart-label">Dec</text>
+        ${target}
+        ${line}
+        ${dots}
+      </svg>`;
+  }
+
   function sheetBody() {
     if (sheet.type === "settings") {
       return `
         <div class="handle"></div>
         <h2>Settings</h2>
-        <p class="hint">Everything stays on this device.</p>
+        <p class="hint">Everything stays on this device, and syncs with your sync code.</p>
+        <div class="sync-box">
+          <p class="meta">Sync code</p>
+          <p class="sync-code" id="syncCode">${escapeHtml(boardId)}</p>
+          <button type="button" class="btn" data-sheet="copy">Copy</button>
+        </div>
         <div class="menu-list">
+          <button type="button" class="btn" data-sheet="enter-code">Enter sync code</button>
           <button type="button" class="btn" data-sheet="export">Export backup</button>
           <button type="button" class="btn" data-sheet="import">Import backup</button>
           <button type="button" class="btn ghost" data-sheet="close">Close</button>
         </div>
         <input type="file" id="importFile" accept="application/json,.json" hidden />`;
+    }
+    if (sheet.type === "enter-code") {
+      return `
+        <div class="handle"></div>
+        <h2>Enter sync code</h2>
+        <p class="hint">Use the code from the other device. The newer copy wins.</p>
+        <div class="field">
+          <label for="codeInput">Sync code</label>
+          <input id="codeInput" maxlength="80" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-sheet="close">Cancel</button>
+          <button type="button" class="btn accent" data-sheet="save-code">Link</button>
+        </div>`;
     }
     if (sheet.type === "item") {
       const item = findItem(sheet.id);
@@ -432,8 +711,10 @@
           <button type="button" class="btn" data-sheet="edit">Edit</button>
           <button type="button" class="btn" data-sheet="up" ${index <= 0 ? "disabled" : ""}>Move up</button>
           <button type="button" class="btn" data-sheet="down" ${index >= group.length - 1 ? "disabled" : ""}>Move down</button>
-          ${item.kind === "avoid" ? `<button type="button" class="btn" data-sheet="slips">Slip history</button>` : ""}
+          ${item.kind === "avoid" ? `<button type="button" class="btn" data-sheet="calendar">Calendar</button>` : ""}
           ${item.kind === "count" ? `<button type="button" class="btn" data-sheet="log">Dated log</button>` : ""}
+          ${item.kind === "count" ? `<button type="button" class="btn" data-sheet="edit-count">Set total</button>` : ""}
+          ${tracksValue(item) ? `<button type="button" class="btn" data-sheet="chart">Value history</button>` : ""}
           <button type="button" class="btn danger" data-sheet="delete">Delete</button>
           <button type="button" class="btn ghost" data-sheet="close">Close</button>
         </div>`;
@@ -459,11 +740,42 @@
           <label for="emojiInput">Emoji (optional)</label>
           <input id="emojiInput" maxlength="4" value="${escapeAttr(d.emoji || "")}" placeholder="🍔" />
         </div>
+        <div class="field">
+          <label for="noteInput">Note (optional)</label>
+          <input id="noteInput" maxlength="180" value="${escapeAttr(d.note || "")}" />
+        </div>
+        ${d.kind === "avoid" ? `
+          <div class="field">
+            <label for="allowInput">Allowed per month (optional)</label>
+            <input id="allowInput" type="number" min="1" inputmode="numeric" value="${escapeAttr(d.allowedPerMonth || "")}" placeholder="Leave empty for a streak" />
+          </div>` : ""}
         ${d.kind === "count" ? `
           <div class="field">
             <label for="targetInput">Target for 2027</label>
-            <input id="targetInput" type="number" min="1" inputmode="numeric" value="${escapeAttr(String(d.target || 12))}" />
+            <input id="targetInput" type="number" min="0.01" step="any" inputmode="decimal" value="${escapeAttr(String(d.target || 12))}" />
+          </div>
+          <div class="field">
+            <label for="unitInput">Unit (optional)</label>
+            <input id="unitInput" maxlength="16" value="${escapeAttr(d.unit || "")}" placeholder="km" />
           </div>` : ""}
+        ${d.kind === "bucket" ? `
+          <label class="check-line"><input id="trackInput" type="checkbox" ${d.trackValue ? "checked" : ""} /> Track a current value</label>
+          ${d.trackValue ? `
+            <div class="field">
+              <label for="labelInput">Value label</label>
+              <input id="labelInput" maxlength="24" value="${escapeAttr(d.valueLabel || "")}" placeholder="Current rank" />
+            </div>
+            <div class="field">
+              <label for="bucketTarget">Target (optional)</label>
+              <input id="bucketTarget" type="number" step="any" inputmode="decimal" value="${escapeAttr(d.target == null ? "" : String(d.target))}" />
+            </div>
+            <div class="field">
+              <label for="directionInput">Direction</label>
+              <select id="directionInput">
+                <option value="higher" ${d.direction !== "lower" ? "selected" : ""}>Higher is better</option>
+                <option value="lower" ${d.direction === "lower" ? "selected" : ""}>Lower is better</option>
+              </select>
+            </div>` : ""}` : ""}
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Cancel</button>
           <button type="button" class="btn accent" data-sheet="save">Save</button>
@@ -471,9 +783,10 @@
     }
     if (sheet.type === "slip-date") {
       const item = findItem(sheet.id);
+      const use = item && item.allowedPerMonth;
       return `
         <div class="handle"></div>
-        <h2>Log a slip</h2>
+        <h2>${use ? "Log a use" : "Log a slip"}</h2>
         <p class="hint">${escapeHtml(item ? item.name : "")}</p>
         <div class="field">
           <label for="slipDate">Date</label>
@@ -481,35 +794,48 @@
         </div>
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Cancel</button>
-          <button type="button" class="btn accent" data-sheet="save-slip">Save slip</button>
+          <button type="button" class="btn accent" data-sheet="save-slip">${use ? "Save use" : "Save slip"}</button>
         </div>`;
     }
-    if (sheet.type === "slips") {
+    if (sheet.type === "calendar") {
       const item = findItem(sheet.id);
-      const slips = (item && item.slips) || [];
+      if (!item) return "";
       return `
         <div class="handle"></div>
-        <h2>Slip history</h2>
-        ${slips.length ? `<ul class="log">${slips.slice().reverse().map((day) => `
-          <li><span>${formatDay(day)}</span><button type="button" data-undo-slip="${day}">Undo</button></li>
-        `).join("")}</ul>` : `<p class="hint">No slips yet.</p>`}
+        <h2>${escapeHtml(item.name)}</h2>
+        <p class="hint">Tap a day to log or undo it.</p>
+        ${calendarHtml(item, sheet.month)}
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Close</button>
         </div>`;
     }
-    if (sheet.type === "count-edit") {
+    if (sheet.type === "amount") {
       const item = findItem(sheet.id);
-      const log = (item && item.log) || [];
       return `
         <div class="handle"></div>
-        <h2>Edit count</h2>
+        <h2>Log amount</h2>
+        <p class="hint">${escapeHtml(item ? item.name : "")}</p>
         <div class="field">
-          <label for="countInput">Current count</label>
-          <input id="countInput" type="number" min="0" inputmode="numeric" value="${escapeAttr(sheet.value)}" />
+          <label for="amountInput">Amount</label>
+          <input id="amountInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(sheet.amount)}" placeholder="3.2" />
         </div>
-        ${sheet.showLog ? (log.length ? `<ul class="log">${log.slice().reverse().map((entry, i) => `
-          <li><span>${formatDay(entry.date)} · ${entry.n > 0 ? "+" : ""}${entry.n}</span></li>
-        `).join("")}</ul>` : `<p class="hint">No entries yet.</p>`) : ""}
+        <div class="field">
+          <label for="amountDate">Date</label>
+          <input id="amountDate" type="date" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${escapeAttr(sheet.date)}" />
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-sheet="close">Cancel</button>
+          <button type="button" class="btn accent" data-sheet="save-amount">Save</button>
+        </div>`;
+    }
+    if (sheet.type === "count-edit") {
+      return `
+        <div class="handle"></div>
+        <h2>Set total</h2>
+        <div class="field">
+          <label for="countInput">Current total</label>
+          <input id="countInput" type="number" min="0" step="any" inputmode="decimal" value="${escapeAttr(sheet.value)}" />
+        </div>
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Cancel</button>
           <button type="button" class="btn accent" data-sheet="save-count">Save</button>
@@ -518,14 +844,37 @@
     if (sheet.type === "log") {
       const item = findItem(sheet.id);
       const log = (item && item.log) || [];
+      const unit = item && item.unit ? ` ${item.unit}` : "";
       return `
         <div class="handle"></div>
         <h2>Dated log</h2>
         ${log.length ? `<ul class="log">${log.slice().reverse().map((entry) => `
-          <li><span>${formatDay(entry.date)}</span><span>${entry.n > 0 ? "+" : ""}${entry.n}</span></li>
+          <li><span>${formatDay(entry.date)}</span><span>${entry.n > 0 ? "+" : ""}${formatAmount(entry.n)}${escapeHtml(unit)}</span></li>
         `).join("")}</ul>` : `<p class="hint">No entries yet.</p>`}
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Close</button>
+        </div>`;
+    }
+    if (sheet.type === "chart") {
+      const item = findItem(sheet.id);
+      if (!item) return "";
+      const latest = latestValue(item);
+      return `
+        <div class="handle"></div>
+        <h2>${escapeHtml(item.name)}</h2>
+        <p class="hint">${escapeHtml(item.valueLabel || "Current")}: ${latest ? formatAmount(latest.value) : "—"}</p>
+        ${chartSvg(item)}
+        <div class="field">
+          <label for="valueInput">New value</label>
+          <input id="valueInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(sheet.value)}" />
+        </div>
+        <div class="field">
+          <label for="valueDate">Date</label>
+          <input id="valueDate" type="date" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${escapeAttr(sheet.date)}" />
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-sheet="close">Close</button>
+          <button type="button" class="btn accent" data-sheet="save-value">Save value</button>
         </div>`;
     }
     if (sheet.type === "confirm") {
@@ -544,34 +893,80 @@
   function bindSheet() {
     sheetRoot.querySelectorAll("[data-kind]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        captureDraft();
         sheet.draft.kind = btn.getAttribute("data-kind");
-        const name = sheetRoot.querySelector("#nameInput");
-        const emoji = sheetRoot.querySelector("#emojiInput");
-        if (name) sheet.draft.name = name.value;
-        if (emoji) sheet.draft.emoji = emoji.value;
         drawSheet();
       });
     });
+    const track = sheetRoot.querySelector("#trackInput");
+    if (track) {
+      track.addEventListener("change", () => {
+        captureDraft();
+        sheet.draft.trackValue = track.checked;
+        drawSheet();
+      });
+    }
     sheetRoot.querySelectorAll("[data-sheet]").forEach((btn) => {
       btn.addEventListener("click", () => onSheet(btn.getAttribute("data-sheet")));
     });
-    sheetRoot.querySelectorAll("[data-undo-slip]").forEach((btn) => {
+    sheetRoot.querySelectorAll("[data-day]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const item = findItem(sheet.id);
         if (!item) return;
-        item.slips = item.slips.filter((day) => day !== btn.getAttribute("data-undo-slip"));
-        save();
-        render();
+        toggleDay(item, btn.getAttribute("data-day"));
         drawSheet();
       });
     });
+    const grid = sheetRoot.querySelector("#calGrid");
+    if (grid) {
+      let startX = 0;
+      grid.addEventListener("touchstart", (event) => {
+        startX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      grid.addEventListener("touchend", (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) < 40) return;
+        if (dx < 0) onSheet("next-month");
+        else onSheet("prev-month");
+      });
+    }
     const nameInput = sheetRoot.querySelector("#nameInput");
     if (nameInput) nameInput.focus();
+  }
+
+  function captureDraft() {
+    if (!sheet || sheet.type !== "form") return;
+    const name = sheetRoot.querySelector("#nameInput");
+    const emoji = sheetRoot.querySelector("#emojiInput");
+    const note = sheetRoot.querySelector("#noteInput");
+    const allow = sheetRoot.querySelector("#allowInput");
+    const target = sheetRoot.querySelector("#targetInput");
+    const unit = sheetRoot.querySelector("#unitInput");
+    const track = sheetRoot.querySelector("#trackInput");
+    const label = sheetRoot.querySelector("#labelInput");
+    const bucketTarget = sheetRoot.querySelector("#bucketTarget");
+    const direction = sheetRoot.querySelector("#directionInput");
+    if (name) sheet.draft.name = name.value;
+    if (emoji) sheet.draft.emoji = emoji.value;
+    if (note) sheet.draft.note = note.value;
+    if (allow) sheet.draft.allowedPerMonth = allow.value;
+    if (target) sheet.draft.target = target.value;
+    if (unit) sheet.draft.unit = unit.value;
+    if (track) sheet.draft.trackValue = track.checked;
+    if (label) sheet.draft.valueLabel = label.value;
+    if (bucketTarget) sheet.draft.target = bucketTarget.value;
+    if (direction) sheet.draft.direction = direction.value;
   }
 
   function onSheet(action) {
     if (action === "close") return closeSheet();
     if (action === "export") return exportBackup();
+    if (action === "copy") return copyCode();
+    if (action === "enter-code") {
+      sheet = { type: "enter-code" };
+      return drawSheet();
+    }
+    if (action === "save-code") return applySyncCode();
     if (action === "import") {
       const input = sheetRoot.querySelector("#importFile");
       input.onchange = () => importBackup(input.files && input.files[0]);
@@ -580,7 +975,17 @@
     }
     if (action === "save") return saveForm();
     if (action === "save-slip") return saveSlipDate();
+    if (action === "save-amount") return saveAmount();
     if (action === "save-count") return saveCountEdit();
+    if (action === "save-value") return saveValue();
+    if (action === "prev-month" && sheet && sheet.type === "calendar") {
+      sheet.month = Math.max(0, sheet.month - 1);
+      return drawSheet();
+    }
+    if (action === "next-month" && sheet && sheet.type === "calendar") {
+      sheet.month = Math.min(11, sheet.month + 1);
+      return drawSheet();
+    }
     if (action === "confirm-yes") {
       const fn = sheet.onYes;
       closeSheet();
@@ -592,50 +997,72 @@
     if (action === "edit") return openAdd(item);
     if (action === "up") return moveItem(item, -1);
     if (action === "down") return moveItem(item, 1);
-    if (action === "slips") {
-      sheet = { type: "slips", id: item.id };
-      return drawSheet();
-    }
+    if (action === "calendar") return openCalendar(item);
+    if (action === "chart") return openChart(item);
     if (action === "log") {
       sheet = { type: "log", id: item.id };
       return drawSheet();
     }
+    if (action === "edit-count") {
+      sheet = { type: "count-edit", id: item.id, value: String(countTotal(item)) };
+      return drawSheet();
+    }
     if (action === "delete") {
-        openConfirm(`Delete “${item.name}”? This cannot be undone.`, () => {
-          state.resolutions = state.resolutions.filter((entry) => entry.id !== item.id);
-          save();
-          render();
-        });
+      openConfirm(`Delete “${item.name}”? This cannot be undone.`, () => {
+        state.resolutions = state.resolutions.filter((entry) => entry.id !== item.id);
+        save();
+        render();
+      });
     }
   }
 
   function saveForm() {
-    const name = (sheetRoot.querySelector("#nameInput").value || "").trim();
-    const emoji = (sheetRoot.querySelector("#emojiInput").value || "").trim();
+    captureDraft();
+    const name = String(sheet.draft.name || "").trim();
     if (!name) {
-      sheetRoot.querySelector("#nameInput").focus();
+      const input = sheetRoot.querySelector("#nameInput");
+      if (input) input.focus();
       return;
     }
     const kind = sheet.draft.kind;
-    let target = sheet.draft.target;
-    if (kind === "count") {
-      target = Math.max(1, Math.round(Number(sheetRoot.querySelector("#targetInput").value) || 1));
-    }
+    const emoji = String(sheet.draft.emoji || "").trim().slice(0, 4);
+    const note = String(sheet.draft.note || "").trim().slice(0, 180);
     if (sheet.editing) {
       const item = findItem(sheet.draft.id);
       if (item) {
         item.name = name;
-        item.emoji = emoji.slice(0, 4);
-        if (item.kind === "count") item.target = target;
+        item.emoji = emoji;
+        item.note = note;
+        if (item.kind === "avoid") {
+          const allowed = Number(sheet.draft.allowedPerMonth);
+          item.allowedPerMonth = Number.isFinite(allowed) && allowed > 0 ? Math.round(allowed) : null;
+        }
+        if (item.kind === "count") {
+          const target = Number(sheet.draft.target);
+          item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : item.target;
+          item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
+        }
+        if (item.kind === "bucket") applyBucketDraft(item, sheet.draft);
       }
     } else {
-      const item = { id: uid(), kind, name, emoji: emoji.slice(0, 4) };
-      if (kind === "avoid") item.slips = [];
+      const item = { id: uid(), kind, name, emoji, note };
+      if (kind === "avoid") {
+        item.slips = [];
+        const allowed = Number(sheet.draft.allowedPerMonth);
+        item.allowedPerMonth = Number.isFinite(allowed) && allowed > 0 ? Math.round(allowed) : null;
+      }
       if (kind === "count") {
-        item.target = target;
+        const target = Number(sheet.draft.target);
+        item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
+        item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
         item.log = [];
       }
-      if (kind === "bucket") item.completedAt = null;
+      if (kind === "bucket") {
+        item.completedAt = null;
+        item.done = false;
+        item.history = [];
+        applyBucketDraft(item, sheet.draft);
+      }
       state.resolutions.push(item);
     }
     save();
@@ -643,13 +1070,40 @@
     render();
   }
 
+  function applyBucketDraft(item, draft) {
+    if (!draft.trackValue) {
+      item.target = null;
+      item.direction = null;
+      item.valueLabel = "";
+      return;
+    }
+    item.valueLabel = String(draft.valueLabel || "").trim().slice(0, 24);
+    const target = Number(draft.target);
+    item.target = draft.target === "" || draft.target == null || !Number.isFinite(target) ? null : target;
+    item.direction = draft.direction === "lower" ? "lower" : "higher";
+    if (!Array.isArray(item.history)) item.history = [];
+  }
+
   function saveSlipDate() {
     const item = findItem(sheet.id);
     const value = sheetRoot.querySelector("#slipDate").value;
-    if (!item || !isYearDate(value) || !value.startsWith(String(YEAR))) return;
-    const slips = new Set(item.slips);
+    if (!item || !isYearDate(value)) return;
+    const slips = new Set(item.slips || []);
     slips.add(value);
     item.slips = [...slips].sort();
+    save();
+    closeSheet();
+    render();
+  }
+
+  function saveAmount() {
+    const item = findItem(sheet.id);
+    if (!item) return;
+    const amount = roundAmount(Number(sheetRoot.querySelector("#amountInput").value));
+    const date = sheetRoot.querySelector("#amountDate").value;
+    if (!Number.isFinite(amount) || amount === 0 || !isYearDate(date)) return;
+    if (countTotal(item) + amount < 0) return;
+    item.log.push({ date, n: amount });
     save();
     closeSheet();
     render();
@@ -658,13 +1112,23 @@
   function saveCountEdit() {
     const item = findItem(sheet.id);
     if (!item) return;
-    const next = Math.max(0, Math.round(Number(sheetRoot.querySelector("#countInput").value) || 0));
-    const current = countTotal(item);
-    const delta = next - current;
+    const next = Math.max(0, roundAmount(Number(sheetRoot.querySelector("#countInput").value) || 0));
+    const delta = roundAmount(next - countTotal(item));
     if (delta !== 0) item.log.push({ date: ymd(clampDateToYear(todayDate())), n: delta });
     save();
     closeSheet();
     render();
+  }
+
+  function saveValue() {
+    const item = findItem(sheet.id);
+    if (!item) return;
+    const value = Number(sheetRoot.querySelector("#valueInput").value);
+    const date = sheetRoot.querySelector("#valueDate").value;
+    if (!Number.isFinite(value) || !isYearDate(date)) return;
+    setCurrentValue(item, value, date);
+    sheet.value = "";
+    drawSheet();
   }
 
   function moveItem(item, dir) {
@@ -700,7 +1164,8 @@
         const next = normalize(JSON.parse(String(reader.result)));
         openConfirm("Replace everything on this device with the backup?", () => {
           state = next;
-          save();
+          state.updatedAt = Date.now();
+          save({ keepStamp: true });
           render();
         }, { title: "Import backup?", yes: "Replace", no: "Cancel" });
       } catch (e) {
@@ -712,6 +1177,89 @@
       }
     };
     reader.readAsText(file);
+  }
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(boardId);
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = boardId;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+  }
+
+  async function applySyncCode() {
+    const input = sheetRoot.querySelector("#codeInput");
+    const code = String(input && input.value || "").trim();
+    if (code.length < 24) {
+      if (input) input.focus();
+      return;
+    }
+    boardId = code;
+    localStorage.setItem(BOARD_KEY, boardId);
+    closeSheet();
+    await connectBoard();
+  }
+
+  function queuePush() {
+    if (applyingRemote) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => { pushBoard(); }, 250);
+  }
+
+  async function startCloud() {
+    try {
+      cloud = await import("./cloud.js");
+      await connectBoard();
+    } catch (e) {
+      cloud = null;
+    }
+  }
+
+  async function connectBoard() {
+    if (!cloud) return;
+    try {
+      const remote = await cloud.pullBoard(boardId);
+      if (!remote) {
+        if (state.resolutions.length || state.updatedAt) await cloud.pushBoard(boardId, cloudPayload());
+      } else if ((Number(remote.updatedAt) || 0) > (state.updatedAt || 0)) {
+        applyRemote(remote);
+      } else if ((state.updatedAt || 0) > (Number(remote.updatedAt) || 0)) {
+        await cloud.pushBoard(boardId, cloudPayload());
+      }
+      await cloud.listenBoard(boardId, applyRemote);
+    } catch (e) {}
+  }
+
+  function cloudPayload() {
+    return {
+      version: 2,
+      updatedAt: state.updatedAt || Date.now(),
+      resolutions: state.resolutions,
+    };
+  }
+
+  function applyRemote(remote) {
+    const next = normalize(remote);
+    if ((next.updatedAt || 0) <= (state.updatedAt || 0)) return;
+    applyingRemote = true;
+    state = next;
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    applyingRemote = false;
+    render();
+    if (sheet && sheet.id && !findItem(sheet.id) && sheet.type !== "settings") closeSheet();
+    else if (sheet) drawSheet();
+  }
+
+  async function pushBoard() {
+    if (!cloud || applyingRemote) return;
+    try {
+      await cloud.pushBoard(boardId, cloudPayload());
+    } catch (e) {}
   }
 
   function escapeHtml(value) {
