@@ -663,18 +663,19 @@
       return padL + t * (w - padL - padR);
     };
     const lowerBetter = item.direction === "lower";
-    const yOf = (value) => {
-      const t = (value - min) / (max - min);
-      return padT + (lowerBetter ? t : 1 - t) * (h - padT - padB);
-    };
+    const yOf = lowerBetter
+      ? (value) => padT + ((value - min) / (max - min)) * (h - padT - padB)
+      : (value) => padT + (1 - (value - min) / (max - min)) * (h - padT - padB);
+    const topValue = lowerBetter ? min : max;
+    const bottomValue = lowerBetter ? max : min;
     const points = history.map((entry) => `${xOf(entry.date).toFixed(1)},${yOf(entry.value).toFixed(1)}`).join(" ");
     const target = item.target == null ? "" : `<line x1="${padL}" x2="${w - padR}" y1="${yOf(item.target).toFixed(1)}" y2="${yOf(item.target).toFixed(1)}" class="chart-target" />`;
     const dots = history.map((entry) => `<circle cx="${xOf(entry.date).toFixed(1)}" cy="${yOf(entry.value).toFixed(1)}" r="3.5" class="chart-dot" />`).join("");
     const line = history.length > 1 ? `<polyline points="${points}" class="chart-line" />` : "";
     return `
       <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Value history for 2027">
-        <text x="4" y="${(yOf(max) + 4).toFixed(1)}" class="chart-label">${formatAmount(Math.round(max))}</text>
-        <text x="4" y="${yOf(min).toFixed(1)}" class="chart-label">${formatAmount(Math.round(min))}</text>
+        <text x="4" y="${(yOf(topValue) + 4).toFixed(1)}" class="chart-label">${formatAmount(Math.round(topValue))}</text>
+        <text x="4" y="${yOf(bottomValue).toFixed(1)}" class="chart-label">${formatAmount(Math.round(bottomValue))}</text>
         <text x="${padL}" y="${h - 6}" class="chart-label">Jan</text>
         <text x="${w - padR}" y="${h - 6}" text-anchor="end" class="chart-label">Dec</text>
         ${target}
