@@ -171,6 +171,8 @@
       const target = Number(item.target);
       const log = Array.isArray(item.log) ? item.log : [];
       base.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
+      const start = item.start === "" || item.start == null ? 0 : Number(item.start);
+      base.start = Number.isFinite(start) ? roundAmount(start) : 0;
       base.unit = String(item.unit || "").trim().slice(0, 16);
       base.log = log
         .map((entry) => ({
@@ -225,8 +227,14 @@
     return Number.isInteger(x) ? String(x) : String(x);
   }
 
+  function countStart(item) {
+    const start = Number(item && item.start);
+    return Number.isFinite(start) ? start : 0;
+  }
+
   function countTotal(item) {
-    return Math.max(0, roundAmount((item.log || []).reduce((sum, entry) => sum + entry.n, 0)));
+    const logged = (item.log || []).reduce((sum, entry) => sum + entry.n, 0);
+    return Math.max(0, roundAmount(countStart(item) + logged));
   }
 
   function latestValue(item) {
@@ -291,7 +299,8 @@
     const point = today < new Date(YEAR, 0, 1)
       ? new Date(YEAR, 0, 1)
       : (today > new Date(YEAR, 11, 31) ? new Date(YEAR, 11, 31) : today);
-    const expected = item.target * dayOfYear(point) / daysInYear(YEAR);
+    const start = countStart(item);
+    const expected = start + (item.target - start) * dayOfYear(point) / daysInYear(YEAR);
     const delta = total - expected;
     const shown = Math.abs(delta) >= 10 ? Math.round(delta) : roundAmount(delta);
     if (Math.abs(delta) < 0.5) return { label: "On pace", state: "ok", total };
@@ -408,7 +417,11 @@
     }
     if (item.kind === "count") {
       const pace = paceInfo(item);
-      const pct = Math.max(0, Math.min(100, (pace.total / item.target) * 100));
+      const start = countStart(item);
+      const span = item.target - start;
+      const pct = span === 0
+        ? (pace.total >= item.target ? 100 : 0)
+        : Math.max(0, Math.min(100, ((pace.total - start) / span) * 100));
       const unit = item.unit ? ` ${escapeHtml(item.unit)}` : "";
       return `
         <article class="card" data-id="${item.id}">
@@ -526,6 +539,7 @@
         emoji: "",
         note: "",
         target: 12,
+        start: "",
         unit: "",
         allowedPerMonth: "",
         valueLabel: "",
@@ -756,6 +770,10 @@
           <div class="field">
             <label for="unitInput">Unit (optional)</label>
             <input id="unitInput" maxlength="16" value="${escapeAttr(d.unit || "")}" placeholder="km" />
+          </div>
+          <div class="field">
+            <label for="startInput">Starting value (optional)</label>
+            <input id="startInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(d.start == null || d.start === "" ? "" : String(d.start))}" placeholder="0" />
           </div>` : ""}
         ${d.kind === "bucket" ? `
           <label class="check-line"><input id="trackInput" type="checkbox" ${d.trackValue ? "checked" : ""} /> Track a current value</label>
@@ -941,6 +959,7 @@
     const allow = sheetRoot.querySelector("#allowInput");
     const target = sheetRoot.querySelector("#targetInput");
     const unit = sheetRoot.querySelector("#unitInput");
+    const start = sheetRoot.querySelector("#startInput");
     const track = sheetRoot.querySelector("#trackInput");
     const label = sheetRoot.querySelector("#labelInput");
     const bucketTarget = sheetRoot.querySelector("#bucketTarget");
@@ -951,6 +970,7 @@
     if (allow) sheet.draft.allowedPerMonth = allow.value;
     if (target) sheet.draft.target = target.value;
     if (unit) sheet.draft.unit = unit.value;
+    if (start) sheet.draft.start = start.value;
     if (track) sheet.draft.trackValue = track.checked;
     if (label) sheet.draft.valueLabel = label.value;
     if (bucketTarget) sheet.draft.target = bucketTarget.value;
@@ -1040,6 +1060,7 @@
           const target = Number(sheet.draft.target);
           item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : item.target;
           item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
+          item.start = readStart(sheet.draft.start);
         }
         if (item.kind === "bucket") applyBucketDraft(item, sheet.draft);
       }
@@ -1054,6 +1075,7 @@
         const target = Number(sheet.draft.target);
         item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
         item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
+        item.start = readStart(sheet.draft.start);
         item.log = [];
       }
       if (kind === "bucket") {
@@ -1067,6 +1089,12 @@
     save();
     closeSheet();
     render();
+  }
+
+  function readStart(value) {
+    if (value === "" || value == null) return 0;
+    const start = Number(value);
+    return Number.isFinite(start) ? roundAmount(start) : 0;
   }
 
   function applyBucketDraft(item, draft) {
