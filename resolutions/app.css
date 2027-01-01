@@ -46,7 +46,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   padding:
     calc(14px + var(--safe-t))
     calc(16px + var(--safe-r))
-    calc(108px + var(--safe-b))
+    calc(128px + var(--safe-b))
     calc(16px + var(--safe-l));
 }
 
@@ -140,6 +140,20 @@ h1 {
 .card.done {
   opacity: 0.48;
 }
+.card.warn {
+  border-color: #f0c36a;
+  box-shadow: inset 0 0 0 1px rgba(240, 195, 106, 0.35);
+}
+.card-open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  padding: 0;
+}
+.card-open .card-title { display: block; }
 .card-head {
   display: flex;
   align-items: flex-start;
@@ -327,7 +341,7 @@ h1 {
 }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
 .field label { color: var(--muted); font-size: 14px; }
-.field input, .field select {
+.field input, .field select, .field textarea {
   min-height: 52px;
   border-radius: 16px;
   border: 1px solid var(--line);
@@ -391,6 +405,89 @@ h1 {
   margin: 0 0 12px;
   color: var(--muted);
   font-size: 15px;
+}
+
+.sync-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.sync-code {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-bottom: 12px;
+}
+.check-line input { width: 22px; height: 22px; }
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cal-nav strong { font-size: 18px; }
+.cal-week, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-week {
+  margin-bottom: 6px;
+  color: var(--faint);
+  font-size: 13px;
+  text-align: center;
+}
+.cal-day, .cal-empty {
+  min-height: 40px;
+  border-radius: 12px;
+}
+.cal-day {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 800;
+}
+.cal-day.today { box-shadow: inset 0 0 0 1px #3f3f46; }
+.cal-day.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 0 12px;
+  background: #0c0c0c;
+  border-radius: 16px;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart-dot { fill: var(--accent); }
+.chart-target {
+  stroke: #a1a1aa;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.chart-label {
+  fill: #71717a;
+  font-size: 11px;
+  font-family: "Baloo 2", system-ui, sans-serif;
 }
 
 @media (min-width: 700px) {

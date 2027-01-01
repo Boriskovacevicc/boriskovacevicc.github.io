@@ -1,9 +1,10 @@
-const CACHE = "resolutions-2027-v1";
+const CACHE = "resolutions-2027-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.css",
   "./app.js",
+  "./cloud.js",
   "./fonts.css",
   "./fonts/baloo-2-600.woff2",
   "./fonts/baloo-2-800.woff2",
