@@ -292,10 +292,9 @@
       ? new Date(YEAR, 0, 1)
       : (today > new Date(YEAR, 11, 31) ? new Date(YEAR, 11, 31) : today);
     const expected = item.target * dayOfYear(point) / daysInYear(YEAR);
-    const delta = roundAmount(total - expected);
-    const shown = Math.abs(delta) >= 10 ? Math.round(delta) : delta;
-    if (Math.abs(delta) < 0.05) return { label: "On pace", state: "ok", total };
-    if (shown === 0) return { label: "On pace", state: "ok", total };
+    const delta = total - expected;
+    const shown = Math.abs(delta) >= 10 ? Math.round(delta) : roundAmount(delta);
+    if (Math.abs(delta) < 0.5) return { label: "On pace", state: "ok", total };
     if (delta > 0) return { label: `${formatAmount(Math.abs(shown))} ahead`, state: "ahead", total };
     return { label: `${formatAmount(Math.abs(shown))} behind`, state: "behind", total };
   }
