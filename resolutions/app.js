@@ -662,7 +662,11 @@
       const t = (dayOfYear(parseYmd(date)) - 1) / (daysInYear(YEAR) - 1);
       return padL + t * (w - padL - padR);
     };
-    const yOf = (value) => padT + (1 - (value - min) / (max - min)) * (h - padT - padB);
+    const lowerBetter = item.direction === "lower";
+    const yOf = (value) => {
+      const t = (value - min) / (max - min);
+      return padT + (lowerBetter ? t : 1 - t) * (h - padT - padB);
+    };
     const points = history.map((entry) => `${xOf(entry.date).toFixed(1)},${yOf(entry.value).toFixed(1)}`).join(" ");
     const target = item.target == null ? "" : `<line x1="${padL}" x2="${w - padR}" y1="${yOf(item.target).toFixed(1)}" y2="${yOf(item.target).toFixed(1)}" class="chart-target" />`;
     const dots = history.map((entry) => `<circle cx="${xOf(entry.date).toFixed(1)}" cy="${yOf(entry.value).toFixed(1)}" r="3.5" class="chart-dot" />`).join("");
