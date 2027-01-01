@@ -184,7 +184,7 @@
       base.done = Boolean(item.done) || Boolean(base.completedAt);
       if (base.done && !base.completedAt) base.completedAt = ymd(clampDateToYear(todayDate()));
       if (!base.done) base.completedAt = null;
-      const target = Number(item.target);
+      const target = item.target === "" || item.target == null ? NaN : Number(item.target);
       base.target = Number.isFinite(target) ? target : null;
       base.direction = item.direction === "lower" ? "lower" : (item.direction === "higher" ? "higher" : null);
       base.valueLabel = String(item.valueLabel || "").trim().slice(0, 24);
