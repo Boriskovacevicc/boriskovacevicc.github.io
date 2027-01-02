@@ -433,11 +433,10 @@
         return `
           <article class="card${over ? " warn" : ""}" data-id="${item.id}">
             <div class="card-head">
-              <button type="button" class="card-open" data-action="calendar" data-id="${item.id}">
+              <button type="button" class="card-open" data-action="detail" data-id="${item.id}">
                 ${emoji}
                 <span>
                   <span class="card-title">${escapeHtml(item.name)}</span>
-                  ${noteHtml(item)}
                 </span>
               </button>
               ${more}
@@ -457,11 +456,10 @@
       return `
         <article class="card" data-id="${item.id}">
           <div class="card-head">
-            <button type="button" class="card-open" data-action="calendar" data-id="${item.id}">
+            <button type="button" class="card-open" data-action="detail" data-id="${item.id}">
               ${emoji}
               <span>
                 <span class="card-title">${escapeHtml(item.name)}</span>
-                ${noteHtml(item)}
               </span>
             </button>
             ${more}
@@ -469,7 +467,6 @@
           <div class="stat-row">
             <div class="big-stat">${stats.current} <small>day${stats.current === 1 ? "" : "s"} clean</small></div>
           </div>
-          <p class="meta">Longest ${stats.longest} · ${stats.slips} slip${stats.slips === 1 ? "" : "s"}</p>
           <div class="actions">
             <button type="button" class="${slipClass}" data-action="slip" data-id="${item.id}">${slipLabel}</button>
             <button type="button" class="btn" data-action="slip-date" data-id="${item.id}">Date</button>
@@ -487,11 +484,12 @@
       return `
         <article class="card" data-id="${item.id}">
           <div class="card-head">
-            ${emoji}
-            <span>
-              <h3 class="card-title">${escapeHtml(item.name)}</h3>
-              ${noteHtml(item)}
-            </span>
+            <button type="button" class="card-open" data-action="detail" data-id="${item.id}">
+              ${emoji}
+              <span>
+                <span class="card-title">${escapeHtml(item.name)}</span>
+              </span>
+            </button>
             ${more}
           </div>
           <div class="stat-row">
@@ -512,11 +510,10 @@
       return `
         <article class="card" data-id="${item.id}">
           <div class="card-head">
-            <button type="button" class="card-open" data-action="chart" data-id="${item.id}">
+            <button type="button" class="card-open" data-action="detail" data-id="${item.id}">
               ${emoji}
               <span>
                 <span class="card-title">${escapeHtml(item.name)}</span>
-                ${noteHtml(item)}
               </span>
             </button>
             ${more}
@@ -532,25 +529,18 @@
         </article>`;
     }
     const done = Boolean(item.done);
-    const latest = latestValue(item);
-    const valueLine = tracksValue(item)
-      ? `<p class="meta">${escapeHtml(item.valueLabel || "Current")}: ${latest ? formatAmount(latest.value) : "—"}</p>`
-      : "";
     return `
       <article class="card${done ? " done" : ""}" data-id="${item.id}">
         <div class="card-head">
           <button type="button" class="check" data-action="toggle-bucket" data-id="${item.id}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? "✓" : ""}</button>
-          <button type="button" class="card-open" data-action="${tracksValue(item) ? "chart" : "toggle-bucket"}" data-id="${item.id}">
+          <button type="button" class="card-open" data-action="detail" data-id="${item.id}">
             ${emoji}
             <span>
               <span class="card-title">${escapeHtml(item.name)}</span>
-              ${valueLine}
-              ${noteHtml(item)}
             </span>
           </button>
           ${more}
         </div>
-        ${done && item.completedAt ? `<p class="meta">Done ${formatDay(item.completedAt)}</p>` : ""}
       </article>`;
   }
 
@@ -570,6 +560,7 @@
     if (action === "amount") openAmount(item);
     if (action === "toggle-bucket") toggleBucket(item);
     if (action === "chart") openChart(item);
+    if (action === "detail") openDetail(item);
     if (action === "set-value") openSetValue(item);
   }
 
@@ -677,6 +668,12 @@
     drawSheet();
   }
 
+  function openDetail(item) {
+    const today = clampDateToYear(todayDate());
+    sheet = { type: "detail", id: item.id, month: today.getMonth() };
+    drawSheet();
+  }
+
   function openSetValue(item) {
     sheet = { type: "set-value", id: item.id, value: "" };
     drawSheet();
@@ -729,6 +726,56 @@
       </div>
       <div class="cal-week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
       <div class="cal-grid" id="calGrid">${cells.join("")}</div>`;
+  }
+
+  function countChartSvg(item) {
+    const start = countStart(item);
+    const byDate = new Map();
+    for (const entry of item.log || []) {
+      byDate.set(entry.date, roundAmount((byDate.get(entry.date) || 0) + entry.n));
+    }
+    let total = start;
+    const history = [];
+    if (!byDate.has(`${YEAR}-01-01`)) history.push({ date: `${YEAR}-01-01`, value: start });
+    for (const date of [...byDate.keys()].sort()) {
+      total = Math.max(0, roundAmount(total + byDate.get(date)));
+      history.push({ date, value: total });
+    }
+    const w = 320;
+    const h = 160;
+    const padL = 36;
+    const padR = 10;
+    const padT = 12;
+    const padB = 24;
+    const values = history.map((entry) => entry.value).concat([item.target, start]);
+    let min = Math.min(...values);
+    let max = Math.max(...values);
+    if (min === max) {
+      min -= 1;
+      max += 1;
+    }
+    const span = max - min;
+    min -= span * 0.18;
+    max += span * 0.18;
+    const xOfDay = (day) => padL + ((day - 1) / (daysInYear(YEAR) - 1)) * (w - padL - padR);
+    const xOf = (date) => xOfDay(dayOfYear(parseYmd(date)));
+    const yOf = (value) => padT + (1 - (value - min) / (max - min)) * (h - padT - padB);
+    const points = history.map((entry) => `${xOf(entry.date).toFixed(1)},${yOf(entry.value).toFixed(1)}`).join(" ");
+    const targetLine = `<line x1="${padL}" x2="${w - padR}" y1="${yOf(item.target).toFixed(1)}" y2="${yOf(item.target).toFixed(1)}" class="chart-target" />`;
+    const pace = `<line x1="${xOfDay(1).toFixed(1)}" y1="${yOf(start).toFixed(1)}" x2="${xOfDay(daysInYear(YEAR)).toFixed(1)}" y2="${yOf(item.target).toFixed(1)}" class="chart-target" />`;
+    const dots = history.map((entry) => `<circle cx="${xOf(entry.date).toFixed(1)}" cy="${yOf(entry.value).toFixed(1)}" r="3.5" class="chart-dot" />`).join("");
+    const line = history.length > 1 ? `<polyline points="${points}" class="chart-line" />` : "";
+    return `
+      <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Progress for 2027">
+        <text x="4" y="${(yOf(max) + 4).toFixed(1)}" class="chart-label">${formatAmount(Math.round(max))}</text>
+        <text x="4" y="${yOf(min).toFixed(1)}" class="chart-label">${formatAmount(Math.round(min))}</text>
+        <text x="${padL}" y="${h - 6}" class="chart-label">Jan</text>
+        <text x="${w - padR}" y="${h - 6}" text-anchor="end" class="chart-label">Dec</text>
+        ${targetLine}
+        ${pace}
+        ${line}
+        ${dots}
+      </svg>`;
   }
 
   function chartSvg(item) {
@@ -918,6 +965,23 @@
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Cancel</button>
           <button type="button" class="btn accent" data-sheet="save-slip">${use ? "Save use" : "Save slip"}</button>
+        </div>`;
+    }
+    if (sheet.type === "detail") {
+      const item = findItem(sheet.id);
+      if (!item) return "";
+      const note = item.note ? `<p class="hint">${escapeHtml(item.note)}</p>` : "";
+      let body = "";
+      if (item.kind === "avoid") body = calendarHtml(item, sheet.month);
+      else if (item.kind === "count") body = countChartSvg(item);
+      else if (tracksValue(item)) body = chartSvg(item);
+      return `
+        <div class="handle"></div>
+        <h2>${escapeHtml(item.name)}</h2>
+        ${note}
+        ${body}
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-sheet="close">Close</button>
         </div>`;
     }
     if (sheet.type === "calendar") {
@@ -1122,11 +1186,11 @@
     if (action === "save-count") return saveCountEdit();
     if (action === "save-value") return saveValue();
     if (action === "save-set-value") return saveSetValue();
-    if (action === "prev-month" && sheet && sheet.type === "calendar") {
+    if (action === "prev-month" && sheet && (sheet.type === "calendar" || sheet.type === "detail")) {
       sheet.month = Math.max(0, sheet.month - 1);
       return drawSheet();
     }
-    if (action === "next-month" && sheet && sheet.type === "calendar") {
+    if (action === "next-month" && sheet && (sheet.type === "calendar" || sheet.type === "detail")) {
       sheet.month = Math.min(11, sheet.month + 1);
       return drawSheet();
     }
