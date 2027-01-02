@@ -173,6 +173,7 @@
       base.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
       const start = item.start === "" || item.start == null ? 0 : Number(item.start);
       base.start = Number.isFinite(start) ? roundAmount(start) : 0;
+      base.step = readStep(item);
       base.unit = String(item.unit || "").trim().slice(0, 16);
       base.log = log
         .map((entry) => ({
@@ -439,8 +440,8 @@
           </div>
           <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
           <div class="actions">
-            <button type="button" class="btn square" data-action="dec" data-id="${item.id}" aria-label="Minus one">−</button>
-            <button type="button" class="btn accent grow" data-action="inc" data-id="${item.id}">+1</button>
+            <button type="button" class="btn square" data-action="dec" data-id="${item.id}" aria-label="Minus ${formatAmount(countStep(item))}">−</button>
+            <button type="button" class="btn accent grow" data-action="inc" data-id="${item.id}">+${formatAmount(countStep(item))}</button>
             <button type="button" class="btn" data-action="amount" data-id="${item.id}">Amount</button>
           </div>
         </article>`;
@@ -479,8 +480,8 @@
     if (action === "slip") toggleTodaySlip(item);
     if (action === "slip-date") openSlipDate(item);
     if (action === "calendar") openCalendar(item);
-    if (action === "inc") bumpCount(item, 1);
-    if (action === "dec") bumpCount(item, -1);
+    if (action === "inc") bumpCount(item, countStep(item));
+    if (action === "dec") bumpCount(item, -countStep(item));
     if (action === "amount") openAmount(item);
     if (action === "toggle-bucket") toggleBucket(item);
     if (action === "chart") openChart(item);
@@ -503,7 +504,7 @@
   function bumpCount(item, delta) {
     const next = roundAmount(countTotal(item) + delta);
     if (next < 0) return;
-    item.log.push({ date: ymd(clampDateToYear(todayDate())), n: delta });
+    item.log.push({ date: ymd(clampDateToYear(todayDate())), n: roundAmount(delta) });
     save();
     render();
   }
@@ -540,6 +541,7 @@
         note: "",
         target: 12,
         start: "",
+        step: "",
         unit: "",
         allowedPerMonth: "",
         valueLabel: "",
@@ -779,6 +781,10 @@
           <div class="field">
             <label for="startInput">Starting value (optional)</label>
             <input id="startInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(d.start == null || d.start === "" ? "" : String(d.start))}" placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="stepInput">Step (optional)</label>
+            <input id="stepInput" type="number" min="0.01" step="any" inputmode="decimal" value="${escapeAttr(d.step == null || d.step === "" ? "" : String(d.step))}" placeholder="1" />
           </div>` : ""}
         ${d.kind === "bucket" ? `
           <label class="check-line"><input id="trackInput" type="checkbox" ${d.trackValue ? "checked" : ""} /> Track a current value</label>
@@ -965,6 +971,7 @@
     const target = sheetRoot.querySelector("#targetInput");
     const unit = sheetRoot.querySelector("#unitInput");
     const start = sheetRoot.querySelector("#startInput");
+    const step = sheetRoot.querySelector("#stepInput");
     const track = sheetRoot.querySelector("#trackInput");
     const label = sheetRoot.querySelector("#labelInput");
     const bucketTarget = sheetRoot.querySelector("#bucketTarget");
@@ -976,6 +983,7 @@
     if (target) sheet.draft.target = target.value;
     if (unit) sheet.draft.unit = unit.value;
     if (start) sheet.draft.start = start.value;
+    if (step) sheet.draft.step = step.value;
     if (track) sheet.draft.trackValue = track.checked;
     if (label) sheet.draft.valueLabel = label.value;
     if (bucketTarget) sheet.draft.target = bucketTarget.value;
@@ -1066,6 +1074,7 @@
           item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : item.target;
           item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
           item.start = readStart(sheet.draft.start);
+          item.step = readStep({ id: item.id, step: sheet.draft.step });
         }
         if (item.kind === "bucket") applyBucketDraft(item, sheet.draft);
       }
@@ -1081,6 +1090,7 @@
         item.target = Number.isFinite(target) && target > 0 ? roundAmount(target) : 1;
         item.unit = String(sheet.draft.unit || "").trim().slice(0, 16);
         item.start = readStart(sheet.draft.start);
+        item.step = readStep({ id: item.id, step: sheet.draft.step });
         item.log = [];
       }
       if (kind === "bucket") {
@@ -1100,6 +1110,18 @@
     if (value === "" || value == null) return 0;
     const start = Number(value);
     return Number.isFinite(start) ? roundAmount(start) : 0;
+  }
+
+  function readStep(item) {
+    const missing = !item || item.step === "" || item.step == null;
+    if (missing) return item && item.id === "count-duolingo-spanish" ? 0.1 : 1;
+    const step = roundAmount(Number(item.step));
+    if (!Number.isFinite(step) || step <= 0) return item.id === "count-duolingo-spanish" ? 0.1 : 1;
+    return step;
+  }
+
+  function countStep(item) {
+    return readStep(item);
   }
 
   function applyBucketDraft(item, draft) {
