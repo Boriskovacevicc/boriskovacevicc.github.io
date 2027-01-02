@@ -192,6 +192,7 @@
       base.direction = item.direction === "lower" ? "lower" : (item.direction === "higher" ? "higher" : null);
       base.valueLabel = String(item.valueLabel || "").trim().slice(0, 24);
       base.history = normalizeHistory(item);
+      base.start = readBucketStart(item);
     }
     return base;
   }
@@ -241,6 +242,58 @@
   function latestValue(item) {
     const history = item.history || [];
     return history.length ? history[history.length - 1] : null;
+  }
+
+  function readBucketStart(item) {
+    const missing = !item || item.start === "" || item.start == null;
+    if (missing) return item && item.id === "bucket-chess-blitz-1400" ? 1250 : null;
+    const start = Number(item.start);
+    if (!Number.isFinite(start)) return item.id === "bucket-chess-blitz-1400" ? 1250 : null;
+    return start;
+  }
+
+  function usesValueProgress(item) {
+    return tracksValue(item) && item.start != null && Number.isFinite(Number(item.start)) && item.target != null;
+  }
+
+  function valueCurrent(item) {
+    const latest = latestValue(item);
+    if (latest) return latest.value;
+    return Number(item.start);
+  }
+
+  function valueProgress(item) {
+    const start = Number(item.start);
+    const current = valueCurrent(item);
+    const target = Number(item.target);
+    const span = item.direction === "lower" ? start - target : target - start;
+    const moved = item.direction === "lower" ? start - current : current - start;
+    if (!span) return current === target ? 1 : 0;
+    return Math.max(0, Math.min(1, moved / span));
+  }
+
+  function valuePace(item, today = todayDate()) {
+    const current = valueCurrent(item);
+    const start = Number(item.start);
+    const target = Number(item.target);
+    const reached = item.direction === "lower" ? current <= target : current >= target;
+    if (reached) return { label: "Done", state: "done", current };
+    const point = today < new Date(YEAR, 0, 1)
+      ? new Date(YEAR, 0, 1)
+      : (today > new Date(YEAR, 11, 31) ? new Date(YEAR, 11, 31) : today);
+    const expected = start + (target - start) * dayOfYear(point) / daysInYear(YEAR);
+    const delta = item.direction === "lower" ? expected - current : current - expected;
+    const shown = Math.abs(delta) >= 10 ? Math.round(delta) : roundAmount(delta);
+    if (Math.abs(delta) < 0.5) return { label: "On pace", state: "ok", current };
+    if (delta > 0) return { label: `${formatAmount(Math.abs(shown))} ahead`, state: "ahead", current };
+    return { label: `${formatAmount(Math.abs(shown))} behind`, state: "behind", current };
+  }
+
+  function setButtonLabel(item) {
+    if (item.id === "bucket-chess-blitz-1400") return "Set rating";
+    const label = String(item.valueLabel || "").trim();
+    if (!label) return "Set value";
+    return /^set\s/i.test(label) ? label : `Set ${label}`;
   }
 
   function tracksValue(item) {
@@ -446,6 +499,31 @@
           </div>
         </article>`;
     }
+    if (usesValueProgress(item)) {
+      const pace = valuePace(item);
+      const pct = valueProgress(item) * 100;
+      return `
+        <article class="card" data-id="${item.id}">
+          <div class="card-head">
+            <button type="button" class="card-open" data-action="chart" data-id="${item.id}">
+              ${emoji}
+              <span>
+                <span class="card-title">${escapeHtml(item.name)}</span>
+                ${noteHtml(item)}
+              </span>
+            </button>
+            ${more}
+          </div>
+          <div class="stat-row">
+            <div class="big-stat">${formatAmount(pace.current)} <small>/ ${formatAmount(item.target)}</small></div>
+            <div class="pace ${pace.state}">${pace.label}</div>
+          </div>
+          <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+          <div class="actions">
+            <button type="button" class="btn accent grow" data-action="set-value" data-id="${item.id}">${escapeHtml(setButtonLabel(item))}</button>
+          </div>
+        </article>`;
+    }
     const done = Boolean(item.done);
     const latest = latestValue(item);
     const valueLine = tracksValue(item)
@@ -485,6 +563,7 @@
     if (action === "amount") openAmount(item);
     if (action === "toggle-bucket") toggleBucket(item);
     if (action === "chart") openChart(item);
+    if (action === "set-value") openSetValue(item);
   }
 
   function toggleDay(item, day) {
@@ -588,6 +667,11 @@
 
   function openChart(item) {
     sheet = { type: "chart", id: item.id, value: "", date: ymd(clampDateToYear(todayDate())) };
+    drawSheet();
+  }
+
+  function openSetValue(item) {
+    sheet = { type: "set-value", id: item.id, value: "" };
     drawSheet();
   }
 
@@ -798,6 +882,10 @@
               <input id="bucketTarget" type="number" step="any" inputmode="decimal" value="${escapeAttr(d.target == null ? "" : String(d.target))}" />
             </div>
             <div class="field">
+              <label for="bucketStartInput">Start value (optional)</label>
+              <input id="bucketStartInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(d.start == null || d.start === "" ? "" : String(d.start))}" />
+            </div>
+            <div class="field">
               <label for="directionInput">Direction</label>
               <select id="directionInput">
                 <option value="higher" ${d.direction !== "lower" ? "selected" : ""}>Higher is better</option>
@@ -881,6 +969,20 @@
         `).join("")}</ul>` : `<p class="hint">No entries yet.</p>`}
         <div class="sheet-actions">
           <button type="button" class="btn" data-sheet="close">Close</button>
+        </div>`;
+    }
+    if (sheet.type === "set-value") {
+      const item = findItem(sheet.id);
+      return `
+        <div class="handle"></div>
+        <h2>${escapeHtml(item ? setButtonLabel(item) : "Set value")}</h2>
+        <div class="field">
+          <label for="setValueInput">Value</label>
+          <input id="setValueInput" type="number" step="any" inputmode="decimal" value="${escapeAttr(sheet.value)}" />
+        </div>
+        <div class="sheet-actions">
+          <button type="button" class="btn" data-sheet="close">Cancel</button>
+          <button type="button" class="btn accent" data-sheet="save-set-value">Save</button>
         </div>`;
     }
     if (sheet.type === "chart") {
@@ -975,6 +1077,7 @@
     const track = sheetRoot.querySelector("#trackInput");
     const label = sheetRoot.querySelector("#labelInput");
     const bucketTarget = sheetRoot.querySelector("#bucketTarget");
+    const bucketStart = sheetRoot.querySelector("#bucketStartInput");
     const direction = sheetRoot.querySelector("#directionInput");
     if (name) sheet.draft.name = name.value;
     if (emoji) sheet.draft.emoji = emoji.value;
@@ -987,6 +1090,7 @@
     if (track) sheet.draft.trackValue = track.checked;
     if (label) sheet.draft.valueLabel = label.value;
     if (bucketTarget) sheet.draft.target = bucketTarget.value;
+    if (bucketStart) sheet.draft.start = bucketStart.value;
     if (direction) sheet.draft.direction = direction.value;
   }
 
@@ -1010,6 +1114,7 @@
     if (action === "save-amount") return saveAmount();
     if (action === "save-count") return saveCountEdit();
     if (action === "save-value") return saveValue();
+    if (action === "save-set-value") return saveSetValue();
     if (action === "prev-month" && sheet && sheet.type === "calendar") {
       sheet.month = Math.max(0, sheet.month - 1);
       return drawSheet();
@@ -1129,12 +1234,14 @@
       item.target = null;
       item.direction = null;
       item.valueLabel = "";
+      item.start = null;
       return;
     }
     item.valueLabel = String(draft.valueLabel || "").trim().slice(0, 24);
     const target = Number(draft.target);
     item.target = draft.target === "" || draft.target == null || !Number.isFinite(target) ? null : target;
     item.direction = draft.direction === "lower" ? "lower" : "higher";
+    item.start = readBucketStart({ id: item.id, start: draft.start });
     if (!Array.isArray(item.history)) item.history = [];
   }
 
@@ -1183,6 +1290,15 @@
     setCurrentValue(item, value, date);
     sheet.value = "";
     drawSheet();
+  }
+
+  function saveSetValue() {
+    const item = findItem(sheet.id);
+    if (!item) return;
+    const value = Number(sheetRoot.querySelector("#setValueInput").value);
+    if (!Number.isFinite(value)) return;
+    setCurrentValue(item, value, ymd(clampDateToYear(todayDate())));
+    closeSheet();
   }
 
   function moveItem(item, dir) {
