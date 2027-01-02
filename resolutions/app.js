@@ -188,8 +188,8 @@
       if (base.done && !base.completedAt) base.completedAt = ymd(clampDateToYear(todayDate()));
       if (!base.done) base.completedAt = null;
       const target = item.target === "" || item.target == null ? NaN : Number(item.target);
-      base.target = Number.isFinite(target) ? target : null;
-      base.direction = item.direction === "lower" ? "lower" : (item.direction === "higher" ? "higher" : null);
+      base.target = Number.isFinite(target) ? target : (item.id === "bucket-padel-top-250" ? 250 : null);
+      base.direction = item.direction === "lower" ? "lower" : (item.direction === "higher" ? "higher" : (item.id === "bucket-padel-top-250" ? "lower" : null));
       base.valueLabel = String(item.valueLabel || "").trim().slice(0, 24);
       base.history = normalizeHistory(item);
       base.start = readBucketStart(item);
@@ -246,10 +246,16 @@
 
   function readBucketStart(item) {
     const missing = !item || item.start === "" || item.start == null;
-    if (missing) return item && item.id === "bucket-chess-blitz-1400" ? 1250 : null;
+    if (missing) return defaultBucketStart(item && item.id);
     const start = Number(item.start);
-    if (!Number.isFinite(start)) return item.id === "bucket-chess-blitz-1400" ? 1250 : null;
+    if (!Number.isFinite(start)) return defaultBucketStart(item.id);
     return start;
+  }
+
+  function defaultBucketStart(id) {
+    if (id === "bucket-chess-blitz-1400") return 1250;
+    if (id === "bucket-padel-top-250") return 498;
+    return null;
   }
 
   function usesValueProgress(item) {
@@ -291,6 +297,7 @@
 
   function setButtonLabel(item) {
     if (item.id === "bucket-chess-blitz-1400") return "Set rating";
+    if (item.id === "bucket-padel-top-250") return "Set rank";
     const label = String(item.valueLabel || "").trim();
     if (!label) return "Set value";
     return /^set\s/i.test(label) ? label : `Set ${label}`;
@@ -410,7 +417,7 @@
   }
 
   function noteHtml(item) {
-    return item.note ? `<p class="meta">${escapeHtml(item.note)}</p>` : "";
+    return "";
   }
 
   function cardHtml(item) {

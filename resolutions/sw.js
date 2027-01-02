@@ -1,4 +1,4 @@
-const CACHE = "resolutions-2027-v8";
+const CACHE = "resolutions-2027-v9";
 const ASSETS = [
   "./",
   "./index.html",

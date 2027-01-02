@@ -44,13 +44,13 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   width: min(560px, 100%);
   margin: 0 auto;
   padding:
-    calc(14px + var(--safe-t))
+    calc(10px + var(--safe-t))
     calc(16px + var(--safe-r))
     calc(128px + var(--safe-b))
     calc(16px + var(--safe-l));
 }
 
-.top { margin-bottom: 18px; }
+.top { margin-bottom: 10px; }
 .top-row {
   display: flex;
   align-items: center;
@@ -83,7 +83,7 @@ h1 {
 }
 
 .year-line {
-  margin-top: 14px;
+  margin-top: 8px;
   height: 3px;
   border-radius: 99px;
   background: #222;
@@ -101,7 +101,7 @@ h1 {
   font-size: 15px;
 }
 
-.main { display: flex; flex-direction: column; gap: 22px; }
+.main { display: flex; flex-direction: column; gap: 12px; }
 
 .empty {
   margin-top: 8vh;
@@ -122,20 +122,20 @@ h1 {
 }
 
 .group h2 {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: var(--faint);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.cards { display: flex; flex-direction: column; gap: 10px; }
+.cards { display: flex; flex-direction: column; gap: 6px; }
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 14px 12px;
+  padding: 10px 12px 8px;
 }
 .card.done {
   opacity: 0.48;
@@ -191,7 +191,7 @@ h1 {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: 6px;
 }
 .big-stat {
   font-size: 28px;
@@ -217,7 +217,7 @@ h1 {
 }
 
 .bar {
-  margin-top: 10px;
+  margin-top: 6px;
   height: 4px;
   border-radius: 99px;
   background: #262626;
@@ -233,7 +233,7 @@ h1 {
 .actions {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .btn {
   min-height: 48px;
